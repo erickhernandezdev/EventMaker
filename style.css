@@ -64,8 +64,8 @@ nav ul li a{
 }
 
 nav ul li a:hover{
-    color: #3888ff; /* Cambialo por el color que quieras */
-    transition: color 0.3s ease; /* Transición suave */
+    color: #3888ff;
+    transition: color 0.3s ease; /* Transición */
 }
 
 /*----------------Welcome---------------*/
@@ -105,6 +105,13 @@ nav ul li a:hover{
     font-weight: 600;
 }
 
+/*----------rooms-slidier----------*/
+
+/*----------about-us----------*/
+
+/*----------our-commodities----------*/
+
+/*----------our-services----------*/
 
 /*---------------Footer---------------*/
 
