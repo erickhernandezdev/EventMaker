@@ -84,8 +84,8 @@ nav ul li a{
 }
 
 .welcome-col p{
-    color: #494949;
-    margin-top: 15px;
+    color: #525252;
+    margin-top: 35px;
     font-size: 16px;
 }
 
@@ -98,6 +98,11 @@ nav ul li a{
     color:rgb(46, 46, 46);
     font-size: 30px;
     font-weight: 600;
+}
+
+nav ul li a:hover{
+    color: #3888ff; /* Cambialo por el color que quieras */
+    transition: color 0.3s ease; /* Transición suave */
 }
 
 /*---------------Footer---------------*/
