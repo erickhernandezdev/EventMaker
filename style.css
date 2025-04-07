@@ -105,7 +105,58 @@ nav ul li a:hover{
     font-weight: 600;
 }
 
-/*----------rooms-slidier----------*/
+/*----------rooms-slider----------*/
+.rooms-slider {
+    text-align: center;
+    user-select: none;
+}
+
+.card-list .card-item {
+    list-style: none;
+    padding-top: 20px;
+    padding-bottom: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-list .card-item .card-container {
+    width: 400px;
+    display: block;
+    padding: 18px;
+    border-radius: 12px;
+    text-decoration: none;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.075);
+    background-color: rgb(243, 242, 242);    
+}
+
+.card-list .card-container .card-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.card-list .card-container .card-title {
+    text-align: center;
+}
+
+.card-list .card-container .card-button {
+    height: 35px;
+    width: 100px;
+    margin: 30px 0 5px;
+    text-align: center;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background-color: rgb(100, 100, 231);
+    color: whitesmoke;
+    box-shadow: 0px 5px 5px rgba(0, 0, 0, 0.075);
+}
+
+.card-list .card-container .card-button:hover {
+    background-color: rgb(81, 81, 193);
+}
 
 /*----------about-us----------*/
 
