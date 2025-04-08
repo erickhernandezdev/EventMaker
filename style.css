@@ -29,43 +29,30 @@ body {
 }
 
 /* Navegation bar*/
-nav{
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    background: #fff;
-    padding: 15px 50px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    z-index: 1000; /* Para que esté por encima del contenido */
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); /* Agrega una sombra sutil */
-}
-
-.logo{
+.logo {
     width: 120px;
-    margin-top: 0px;
 }
 
-/*Main menu.*/
-nav ul li{
-    display: inline-block;
-    list-style: none;
-    margin: 10px 10px;
+.navbar {
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
 }
 
-nav ul li a{
-    color: #1f1f1f;
-    text-decoration: none;
+.nav-link {
+    color: #1f1f1f !important;
     font-size: 16px;
     font-weight: bold;
+    transition: color 0.3s ease;
 }
 
-nav ul li a:hover{
-    color: #3888ff;
-    transition: color 0.3s ease; /* Transición */
+.nav-link:hover {
+    color: #3888ff !important;
+}
+
+/* Ajustes para espacios */
+@media (min-width: 992px) {
+    .navbar-nav {
+        gap: 10px;
+    }
 }
 
 /*----------------Welcome---------------*/
