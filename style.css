@@ -48,7 +48,7 @@ body {
     color: #3888ff !important;
 }
 
-/* Ajustes para espacios */
+/* Drop-down menu for smaller screens. */
 @media (min-width: 992px) {
     .navbar-nav {
         gap: 10px;
@@ -152,6 +152,7 @@ body {
 .container h2{
     text-align: center;
     font-weight: bold;
+    margin-bottom: 20px;
 }
 
 .map-responsive {
@@ -166,6 +167,13 @@ body {
     height: 100%;
     width: 100%;
     position: absolute;
+}
+
+/* Taller on smaller screens. Less than 766px of width. */
+@media (max-width: 766px) {
+    .map-responsive {
+        padding-bottom: 100%;
+    }
 }
 
 /*----------our-services----------*/
