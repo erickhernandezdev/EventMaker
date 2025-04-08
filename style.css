@@ -161,6 +161,27 @@ body {
 }
 /*----------about-us----------*/
 
+.about-us .row{
+    margin-top: -50px;
+    margin-bottom: 1250px;
+}
+
+.about-p{
+    color: #000000;
+    font-weight: 500;
+    font-size: 17px;
+}
+
+.card-image {
+    width: 100%;
+    height: 100%;
+}
+
+.about-p h4{
+    font-size: 35px;
+    font-weight: bolder;
+}
+
 /*----------our-commodities----------*/
 
 .container h2{
@@ -197,6 +218,15 @@ body {
 }
 
 /*----------our-services----------*/
+
+.service-01 .content{
+    margin: 0px;
+}
+
+.service-01 .tittle{
+    font-size: 35px;
+    margin-bottom: 20px;
+}
 
 /*---------------Footer---------------*/
 
