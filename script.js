@@ -2,6 +2,8 @@ new Swiper('.card-wrapper', {
     // Optional parameters
     direction: 'horizontal',
     loop: true,
+    centeredSlides: false,
+    slidesPerView: 3,
   
     // If we need pagination
     pagination: {

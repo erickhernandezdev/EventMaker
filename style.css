@@ -96,14 +96,23 @@ body {
 }
 
 /*----------rooms-slider----------*/
+
+.card-wrapper {
+    padding-right: 60px;
+    display: flex;
+    justify-self: center;
+    align-content: center;
+    width: 1200px;
+    overflow: hidden;
+}
+
 .rooms-slider {
-    text-align: center;
     user-select: none;
+    text-align: center;
 }
 
 .card-list .card-item {
     list-style: none;
-    padding-right: 50px;
     padding-top: 20px;
     padding-bottom: 150px;
     display: flex;
@@ -112,7 +121,7 @@ body {
 }
 
 .card-list .card-item .card-container {
-    width: 400px;
+    width: 300px;
     display: block;
     padding: 18px;
     border-radius: 12px;
@@ -137,27 +146,36 @@ body {
     width: 100px;
     margin: 30px 0 5px;
     text-align: center;
-    border-radius: 10px;
     border: none;
+    border-radius: 10px;
     cursor: pointer;
-    background-color: rgba(181, 178, 178, 0.342);
+    background-color: transparent;
     color: rgb(0, 0, 0);
 }
 
+.card-list .swiper-wrapper {
+    display: flex;
+    width: 700px;
+    background-color: #3888ff;
+}
 .card-list .card-container .card-button:hover {
-    background-color: rgb(159, 159, 159);
+    border: 2px solid #3888ff;
 }
 
-.swiper-button-prev, .swiper-button-next {
+.swiper-button-prev {
+    top: 225px;
+    left: 550px;
     color: rgba(0, 0, 0, 0.358);
-    padding: 220px;
-    padding-top: 0px;
+}
+
+.swiper-button-next {
+    top: 225px;
+    right: 550px;
+    color: rgba(0, 0, 0, 0.358);
 }
 
 .swiper-button-prev:hover, .swiper-button-next:hover {
-    color: black;
-    padding: 220px;
-    padding-top: 0px;
+    color: #3888ff;
 }
 /*----------about-us----------*/
 
