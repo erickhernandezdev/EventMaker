@@ -32,6 +32,13 @@ npm install <paquete>
 
 ## Instalar dependencias
 ```
+cd backend/src
+npm install
+```
+
+Para el caso específico del `linter` en el "frontend", usar:
+```
+cd frontend/src
 npm install
 ```
 
