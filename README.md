@@ -63,4 +63,82 @@ Instalar las siguientes extensiones:
 Posteriormente, ingresar a ```Settings```, ingresar en la barra de búsqueda la palabra "Save" y seleccionar la opción ```Editor: Format On Save```.
 
 
+# Configuración de mTLS para la conexión con la base de datos Oracle
+
+## Descargar e instalar ```Oracle Instant Client```.
+
+Desde la raíz de Linux, ejecutar lo siguiente:
+```
+ cd /opt
+ sudo mkdir -p oracle
+ cd oracle
+```
+```
+ sudo wget https://download.oracle.com/otn_software/linux/instantclient/2370000/instantclient-basic-linux.x64-23.7.0.25.01.zip
+```
+```
+ sudo wget https://download.oracle.com/otn_software/linux/instantclient/2370000/instantclient-sdk-linux.x64-23.7.0.25.01.zip
+```
+```
+ sudo unzip instantclient-basic-linux.x64-23.7.0.25.01.zip   
+```
+En el último comando, introducir ```y``` las veces necesarias. 
+
+Posteriormente,
+````
+sudo apt install -y libaio1
+````
+```
+sudo sh -c "echo /opt/oracle/instantclient_23_7 > \
+      /etc/ld.so.conf.d/oracle-instantclient.conf"
+```
+```
+sudo ldconfig
+```
+```
+export LD_LIBRARY_PATH=/opt/oracle/instantclient_23_7:$LD_LIBRARY_PATH
+```
+```
+sudo rm *.zip
+```
+
+## Configurar variables de entorno a nivel de sistema 
+```
+cd
+nano .bashrc
+```
+Buscar la línea que dice ``#export GCC_COLORS='...'`` y pegar ``export LD_LIBRARY_PATH=/opt/oracle/instantclient_23_7:$LD_LIBRARY_PATH``. Posteriormente, presionar ``ctrl + s`` y ``ctrl + x``.
+
+```
+source .bashrc
+```
+
+~~Estoy sintiendo algo por Oracle y no es exactamente amor.~~
+
+## Configurar el ``wallet``
+1) Descargar el ``wallet`` u obtenerla del administrador. 
+2) Mover los credenciales del `wallet` descomprimido a la carpeta con el ``Instant Client``. En mi caso, moví el `wallet` al `Desktop`. 
+```
+cd /opt/oracle/instantclient_23_7
+sudo mkdir -p network\admin
+cd network/admin/
+sudo cp ~/Desktop/Wallet_CI0128.zip .
+sudo unzip Wallet_CI0128.zip
+```
+Para el último comando introducir `y`.
+
+```
+sudo rm Wallet_CI0128.zip
+```
+~~Todavía no han terminado, pero más sufrí yo.~~
+
+## Configurar credenciales
+Los credenciales se manejan en el archivo `.env` en la carpeta ``backend/src`. El archivo debe tener la siguiente estructura:
+
+```
+DB_USER=...
+DB_PASSWORD=...
+DB_CONNECTION_STRING=...
+DB_WALLER_LOCATION=...
+``` 
 
