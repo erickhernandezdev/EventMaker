@@ -1,7 +1,7 @@
 # PI_JSONs_2025
 
 # Configuración del entorno de desarrollo
-La sección siguiente es unicamente valida para entornos Linux. 
+La sección siguiente es únicamente válida para entornos Linux. 
 
 ## Instalar NVM (Node Version Manager):
 Descargar e instalar NVM:
@@ -37,15 +37,23 @@ npm install
 
 ## Ejecutar la aplicación 
 ```
+backend/src
 node index.js
 ```
 
-## Linter 
-Lorem ipsum. 
+## Linter (ESLint)
+Para correr el linter desde la consola, usar:
+```
+npm run lint
+```
 
 ## Visual Studio Code:   
 
 Instalar las siguientes extensiones:
-- Lorem 
+- ESLint
+- Error Lens
+
+Posteriormente, ingresar a ```Settings```, ingresar en la barra de búsqueda la palabra "Save" y seleccionar la opción ```Editor: Format On Save```.
+
 
 
