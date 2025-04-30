@@ -6,7 +6,7 @@ function Homepage() {
   return (
     <main className="homepage-main">
 
-      <h1>Hola</h1>
+      <h1>HOMEPAGE</h1>
     </main>
   );
 }

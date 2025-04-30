@@ -1,9 +1,9 @@
 import React from "react";
 import { Navbar, Nav, Container } from "react-bootstrap";
-import "./Header.css";
-import logo from "../../assets/em01.png";
+import "./AHeader.css";
+import logo from "../../../assets/em01.png";
 
-const Header = () => {
+const AHeader = () => {
   return (
     <header id="header">
       <Container>
@@ -12,13 +12,16 @@ const Header = () => {
             <Navbar.Brand href="#">
               <img src={logo} className="logo" alt="Event Maker Logo" />
             </Navbar.Brand>
+            <div class="admin-text">
+              <h1>ADMIN</h1>
+            </div>
             <Navbar.Toggle aria-controls="navbarNav" />
             <Navbar.Collapse id="navbarNav" className="justify-content-end">
               <Nav>
-                <Nav.Link href="#">Salas</Nav.Link>
-                <Nav.Link href="#">Carrito</Nav.Link>
-                <Nav.Link href="#">Contacto</Nav.Link>
-                <Nav.Link href="#">Sobre Nosotros</Nav.Link>
+                <Nav.Link href="/admin/salas">Salas</Nav.Link>
+                <Nav.Link href="#">Clientes</Nav.Link>
+                <Nav.Link href="#">Eventos</Nav.Link>
+                <Nav.Link href="/">Standard</Nav.Link>
               </Nav>
             </Navbar.Collapse>
           </Container>
@@ -29,4 +32,4 @@ const Header = () => {
   );
 };
 
-export default Header;
+export default AHeader;
