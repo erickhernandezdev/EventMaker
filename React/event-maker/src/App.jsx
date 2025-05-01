@@ -2,7 +2,7 @@ import { Routes, Route } from "react-router-dom";
 import Homepage from "./pages/Homepage/Homepage";
 import Admin from "./pages/Admin/Admin";
 import ASalas from "./pages/Admin/ASalas/ASalas";
-import Layout from "./components/layout/layout";
+import Layout from "./components/Layout/Layout";
 import Header from "./components/Header/Standard/Header";
 import AHeader from "./components/Header/Admin/AHeader";
 

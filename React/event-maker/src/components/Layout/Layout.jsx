@@ -4,9 +4,9 @@ import "./Layout.css"
 
 function Layout({ children }) {
   return (
-    <div className="layout-container">
+    <div className="Layout-container">
       <Header />
-      <main className="layout-main">{children}</main>
+      <main className="Layout-main">{children}</main>
       <Footer />
     </div>
   )
