@@ -1,20 +1,25 @@
 import { Routes, Route } from "react-router-dom";
-import Homepage from "./pages/Homepage/Homepage";
-import Admin from "./pages/Admin/Admin";
+import Homepage from "./pages/Homepage/Homepage"; {/* home */}
+import Admin from "./pages/Admin/Admin/Admin"; {/* admin */}
 import ASalas from "./pages/Admin/ASalas/ASalas";
-import Layout from "./components/layout/layout";
-import Header from "./components/Header/Standard/Header";
-import AHeader from "./components/Header/Admin/AHeader";
+import AdminLayout from "./components/Layout/AdminLayout";
+import PublicLayout from "./components/Layout/PublicLayout";
 
 function App() {
   return (
-    <Layout>
-      <Routes>
-        <Route path="/" element={<> <Homepage/> <Header/> </>}/>
-        <Route path="/Admin" element={<> <Admin/> <AHeader/> </>}/>
-        <Route path="/Admin/Salas" element={<> <ASalas/> <AHeader/> </>}/>
-      </Routes>
-    </Layout>
+    <Routes>
+      {/* Cliente */}
+      <Route element={<PublicLayout />}>
+        <Route path="/" element={<Homepage />} />
+        {/* Otras rutas públicas */}
+      </Route>
+
+      {/* Admin */}
+      <Route element={<AdminLayout />}>
+        <Route path="/Admin" element={<Admin />} />
+        <Route path="/Admin/Salas" element={<ASalas />} />
+      </Route>
+    </Routes>
   );
 }
 

@@ -1,6 +1,7 @@
 import React from "react";
 
 import "./ASalas.css";
+import "../../../assets/global.css"
 
 function ASalas() {
   return (
