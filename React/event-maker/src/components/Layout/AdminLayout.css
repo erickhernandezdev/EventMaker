@@ -1,0 +1,17 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+/* El contenedor principal se extiende a toda la altura y usa flex */
+.layout-container-admin {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* El main crece para ocupar el espacio entre el header y el footer */
+.layout-main-admin {
+  flex: 1;
+}
