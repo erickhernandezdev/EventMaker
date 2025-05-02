@@ -1,3 +1,4 @@
 backend/src/node_modules/
 frontend/src/node_modules/
+React/event-maker/node_modules/
 .env
