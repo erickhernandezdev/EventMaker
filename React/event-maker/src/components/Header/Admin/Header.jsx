@@ -22,7 +22,7 @@ const AdminHeader = () => {
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
         <Navbar.Collapse id="basic-navbar-nav" className="justify-content-end">
           <div className="d-flex gap-3">
-            <Link to="#" className="nav-link">Salas</Link>
+            <Link to="/admin/salas" className="nav-link">Salas</Link>
             <Link to="/Registro" className="nav-link">Carrito</Link>
             <Link to="#" className="nav-link">Contacto</Link>
           </div>
