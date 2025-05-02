@@ -16,3 +16,12 @@ Content-Type: application/json
   "name": "username01",
   "password": "Password014$"
 }
+
+### Registrar usuario con formato correcto
+POST http://localhost:3001/register
+Content-Type: application/json
+ 
+{
+  "name": "username01",
+  "password": "Password014$"
+}

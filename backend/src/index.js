@@ -1,5 +1,6 @@
 //import { getConnection } from './config/databaseConfig.js';
 import routerLogin from "./routes/loginRoutes.js";
+import routerRegister from "./routes/registerRoutes.js"
 import express from "express";
 
 // Si la variable de entorno `PORT` no está definida, usar el 3000
@@ -12,7 +13,8 @@ async function runApp() { // TODO: es necesario mantener esta función ???
     // Interpretar solicitudes POST, PUT o PATCH como un JSON
     app.use(express.json())
     // Agregar las rutas
-    app.use("/", routerLogin);
+    app.use("/", routerLogin)
+    app.use("/", routerRegister)
     // Evitar que Express comparta en HTTP el framework que se está utilizando
     app.disable('x-powered-by')
     // Activar el servidor
