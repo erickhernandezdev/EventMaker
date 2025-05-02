@@ -4,6 +4,7 @@ import Admin from "./pages/Admin/Admin/Admin"; {/* admin */}
 import ASalas from "./pages/Admin/ASalas/ASalas";
 import AdminLayout from "./components/Layout/AdminLayout";
 import PublicLayout from "./components/Layout/PublicLayout";
+import Registro from "./pages/Authentication/Register"
 
 function App() {
   return (
@@ -11,6 +12,7 @@ function App() {
       {/* Cliente */}
       <Route element={<PublicLayout />}>
         <Route path="/" element={<Homepage />} />
+        <Route path="/Registro" element={<Registro />} />
         {/* Otras rutas públicas */}
       </Route>
 
