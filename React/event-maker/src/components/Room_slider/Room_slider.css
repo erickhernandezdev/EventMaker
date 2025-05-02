@@ -1,0 +1,37 @@
+.rooms-slider {
+    user-select: none;
+    text-align: center;
+}
+
+.card-list {
+    padding-bottom: 40px;
+}
+
+.card-container {
+    width: 300px;
+    padding: 18px;
+    border-radius: 12px;
+    background-color: rgb(243, 242, 242);
+}
+
+.card-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.card-title {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.swiper-button-prev,
+.swiper-button-next {
+    color: rgba(0, 0, 0, 0.35);
+}
+
+.swiper-button-prev:hover,
+.swiper-button-next:hover {
+    color: #3888ff;
+}
