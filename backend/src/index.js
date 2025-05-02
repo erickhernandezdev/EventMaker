@@ -1,13 +1,36 @@
-// const fs = requiere ('fs'); // CommonJS <- no usar
-// import * as fs from 'fs'; // <- usaar
-import express from 'express';
+import { getConnection } from './config/databaseConfig.js';
 
-const app = express();
+async function runApp() {
+    let connection;
+    try {
+        // Usamos la función de conexión de config
+        connection = await getConnection();
 
-app.get('/', (req, res) => {
-  res.send('¡Hola desde Express!');
-});
+        // Crear una tabla (si no existe)
+        await connection.execute(`begin execute immediate 'drop table nodetab'; exception when others then if sqlcode <> -942 then raise; end if; end;`);
+        await connection.execute(`create table nodetab (id number, data varchar2(20))`);
 
-app.listen(3000, () => {
-  console.log('Servidor corriendo en http://localhost:3000');
-});
+        // Insertar algunas filas
+        const sql = `INSERT INTO nodetab VALUES (:1, :2)`;
+        const binds = [[1, "First"], [2, "Second"], [3, "Third"], [4, "Fourth"], [5, "Fifth"], [6, "Sixth"], [7, "Seventh"]];
+        await connection.executeMany(sql, binds);
+        // connection.commit(); // Descomentar para hacer que los datos sean persistentes
+
+        // Consultar los datos insertados
+        const result = await connection.execute(`SELECT * FROM nodetab`);
+        console.dir(result.rows, { depth: null });
+
+    } catch (err) {
+        console.error('Error:', err);
+    } finally {
+        if (connection) {
+            try {
+                await connection.close();
+            } catch (err) {
+                console.error('Error cerrando la conexión:', err);
+            }
+        }
+    }
+}
+
+runApp();
