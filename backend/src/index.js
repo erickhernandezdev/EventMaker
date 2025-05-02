@@ -1,6 +1,27 @@
-import { getConnection } from './config/databaseConfig.js';
+//import { getConnection } from './config/databaseConfig.js';
+import routerLogin from "./routes/loginRoutes.js";
+import express from "express";
 
-async function runApp() {
+// Si la variable de entorno `PORT` no está definida, usar el 3000
+const PORT = process.env.PORT ?? 3000;
+
+async function runApp() { // TODO: es necesario mantener esta función ???
+    // Crear la instancia del servidor 
+    const app = express()
+    // MIDDLEWARE
+    // Interpretar solicitudes POST, PUT o PATCH como un JSON
+    app.use(express.json())
+    // Agregar las rutas
+    app.use("/", routerLogin);
+    // Evitar que Express comparta en HTTP el framework que se está utilizando
+    app.disable('x-powered-by')
+    // Activar el servidor
+    app.listen(PORT, () => {
+        console.log(`Server listening on port http://localhost:${PORT}`)
+    })
+
+
+    /*
     let connection;
     try {
         // Usamos la función de conexión de config
@@ -31,6 +52,7 @@ async function runApp() {
             }
         }
     }
+    */
 }
 
 runApp();
