@@ -16,13 +16,17 @@ export async function getConnection() {
 }
 
 // Función para ejecutar la consulta 
-export async function executeQuery(query, value = []) {
+export async function executeQuery(query, value = [], options = {}) {
   let connection;
   try {
     connection = await getConnection();
-    const result = await connection.execute(query, value);
+    const result = await connection.execute(query, value, options);
     return result;
-  } finally {
+  } catch (error) {
+    console.error("Error al establecer la conexión con la base de datos:", error);
+    throw new Error("Error al establecer la conexión con la base de datos: " + error.message);
+  }
+  finally {
     if (connection) {
       try {
         await connection.close();
