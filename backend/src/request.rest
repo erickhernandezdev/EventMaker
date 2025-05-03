@@ -18,10 +18,20 @@ Content-Type: application/json
 }
 
 ### Registrar usuario con formato correcto
-POST http://localhost:3001/register
+POST http://localhost:3000/register
 Content-Type: application/json
  
 {
-  "name": "username01",
-  "password": "Password014$"
+  "name": "juanca01",
+  "password": "JuanCarlos4$",
+  "email": "juancarlos90@gmail.com",
+  "firstName": "Juan",
+  "middleName": "Carlos",
+  "lastName1": "Pérez",
+  "lastName2": "Gómez",
+  "documentId": "123456789",
+  "birthDate": "03-05-1990",
+  "phone": "87654321",
+  "address": "Calle 123, San José",
+  "role": "C"
 }
