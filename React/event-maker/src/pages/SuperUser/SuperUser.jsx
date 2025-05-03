@@ -10,13 +10,13 @@ export default function SuperUser() {
       id: 1,
       name: "centros",
       image: centrosImage,
-      path: "/verCentros",
+      path: "/superuser/centros",
     },
     {
       id: 2,
       name: "administradores",
       image: adminsImage,
-      path: "/verAdmins",
+      path: "/superuser/administradores",
     },
   ];
 

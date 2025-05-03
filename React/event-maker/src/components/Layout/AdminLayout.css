@@ -14,5 +14,4 @@ body {
 /* El main crece para ocupar el espacio entre el header y el footer */
 .layout-main-admin {
   flex: 1;
-  margin-top: 40px;
 }
