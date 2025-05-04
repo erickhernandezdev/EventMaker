@@ -9,6 +9,7 @@ src/
 ├── controllers/  # Lógica del negocio
 ├── models/       # Consultas SQL y operaciones de BD
 ├── routes/       # Rutas y endpoints de API
+├── utils/        # Funciones reutilizables (validaciones, etc.).
 └── index.js      # Punto de entrada del servidor
 ```
 
