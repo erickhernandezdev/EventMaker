@@ -23,8 +23,8 @@ export async function executeQuery(query, value = [], options = {}) {
     const result = await connection.execute(query, value, options);
     return result;
   } catch (error) {
-    console.error("Error al establecer la conexión con la base de datos:", error);
-    throw new Error("Error al establecer la conexión con la base de datos: " + error.message);
+    console.error("Error en la base de datos:", error);
+    throw new Error("Error en la base de datos: " + error.message);
   }
   finally {
     if (connection) {

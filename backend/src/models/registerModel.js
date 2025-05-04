@@ -11,12 +11,12 @@ export async function getUserByIdFromDB(userId) {
 export async function insertPerson(values) {
     const query = `
     INSERT INTO CENTRO_EVENTOS.PERSONAS (
-      NOMBRE_USUARIO, CORREO_ELECTRONICO, HASH_CONTRASENA,
+      CORREO_ELECTRONICO, HASH_CONTRASENA,
       PRIMER_NOMBRE, SEGUNDO_NOMBRE, PRIMER_APELLIDO, SEGUNDO_APELLIDO,
       DOCUMENTO_IDENTIDAD, FECHA_NACIMIENTO, TELEFONO_CONTACTO,
       DIRECCION_RESIDENCIA, FECHA_REGISTRO, ESTADO, ID_ROL_USUARIO
     ) VALUES (
-      :name, :email, :hash, :firstName, :middleName, :lastName1, :lastName2,
+      :email, :hash, :firstName, :middleName, :lastName1, :lastName2,
       :documentId, TO_DATE(:birthDate, 'DD-MM-YYYY'), :phone,
       :address, SYSDATE, 'A', :role
     )`;
