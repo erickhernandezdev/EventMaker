@@ -1,12 +1,23 @@
-// Función utilizada para validar que la información del usuario tenga un formato correcto.
-// Se puede usar para registrar o modificar usuarios.
-export function validateUserinformation(information, rol) {
+// Validar email y contraseña
+export function validateEmailPassword(email, password) {
+    // Email con formato válido
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email))
+        return "El correo electrónico no tiene un formato válido.";
     // Validar contraseña con mínimo 8 caracteres, 1 mayúscula, 1 número, 1 carácter especial
     // Los "?=" son para definir los 'lookahead'
     const passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>+-/])[A-Za-z\d!@#$%^&*(),.?":{}|<>+-/]{8,}$/;
-    if (!passwordRegex.test(information.password))
+    if (!passwordRegex.test(password))
         return "La contraseña debe tener al menos 8 caracteres, 1 mayúscula, 1 número y 1 carácter especial.";
+    return "valid";
+}
 
+// Función utilizada para validar que la información del usuario tenga un formato correcto.
+// Se puede usar para registrar o modificar usuarios.
+export function validateUserInformation(information, rol) {
+    const resultPassEmail = validateEmailPassword(information.email, information.password)
+    if (resultPassEmail != "valid")
+        return resultPassEmail
     // Nombres y apellidos con mínimo 2 caracteres y la primera letra en mayúscula
     const nameRegex = /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{1,}$/;
     // nombres
@@ -35,11 +46,6 @@ export function validateUserinformation(information, rol) {
     // Rol debe ser 'C' o 'a'
     if (information.role != rol)
         return `El rol debe ser '${rol}'`;
-
-    // Email con formato válido
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(information.email))
-        return "El correo electrónico no tiene un formato válido.";
 
     // Dirección con al menos 3 palabras
     if (!information.address || information.address.trim().split(/\s+/).length < 3)

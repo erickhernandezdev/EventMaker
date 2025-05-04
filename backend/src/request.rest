@@ -4,8 +4,8 @@ POST http://localhost:3000/login
 Content-Type: application/json
  
 {
-  "name": "username01@gmail.com",
-  "password": "Password014$"
+  "email": "juancarlos1992@gmail.com",
+  "password": "JuanCarlos4+"
 }
 
 ### Usuarios incorrectos
@@ -22,8 +22,8 @@ POST http://localhost:3000/register
 Content-Type: application/json
  
 {
-  "password": "JuanCarlos4$",
-  "email": "juancarlos92@gmail.com",
+  "password": "JuanCarlos4+",
+  "email": "juancarlos1992@gmail.com",
   "firstName": "Juan",
   "middleName": "Carlos",
   "lastName1": "Pérez",
