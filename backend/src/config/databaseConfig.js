@@ -14,3 +14,21 @@ export async function getConnection() {
     connectionString: process.env.DB_CONNECTION_STRING,
   });
 }
+
+// Función para ejecutar la consulta 
+export async function executeQuery(query, value = []) {
+  let connection;
+  try {
+    connection = await getConnection();
+    const result = await connection.execute(query, value);
+    return result;
+  } finally {
+    if (connection) {
+      try {
+        await connection.close();
+      } catch (closeError) {
+        console.error("Error al cerrar la conexión:", closeError);
+      }
+    }
+  }
+}
