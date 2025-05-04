@@ -12,3 +12,18 @@
     "password": "Password014$"
     }
     ```
+3) Seleccionar la opción `Send Request`.
+
+# Generar el `secreto` para JWT
+1) En el archivo `env`, agregar la siguiente opción:
+    ```
+    ACCESS_TOKEN_SECRET=...
+    REFRESH_TOKEN_SECRET=...
+    ```
+2) Para cada una de las opciones anteriores, generar un `secreto` con los siguientes comandos:
+    ```
+    node
+    require('crypto').randomBytes(64).toString('hex')
+    ```
+
+3) Pegar los `secretos` resultantes (sin las comillas simples) en el `.env`.

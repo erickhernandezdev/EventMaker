@@ -2,7 +2,7 @@ import { executeQuery } from '../config/databaseConfig.js';
 
 export async function getPasswordHash(email) {
     const query = `
-    SELECT ID_PERSONA, ID_ROL_USUARIO, HASH_CONTRASENA
+    SELECT ID_PERSONA, ID_ROL_USUARIO, HASH_CONTRASENA, ESTADO 
     FROM CENTRO_EVENTOS.PERSONAS
     WHERE CORREO_ELECTRONICO = :email`;
     const result = await executeQuery(query, email);
@@ -12,9 +12,9 @@ export async function getPasswordHash(email) {
     }
     // Usuario encontrado, devolver el hash y la información asociada
     // Desestructuración de la respuesta:
-    const [idUser, rol, hash] = result.rows[0];
+    const [idUser, rol, hash, state] = result.rows[0];
     // devolver un objeto
-    return { idUser, rol, hash };
+    return { idUser, rol, hash, state };
 }
 
 

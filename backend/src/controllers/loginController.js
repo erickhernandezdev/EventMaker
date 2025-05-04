@@ -1,4 +1,5 @@
 import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
 import { getPasswordHash } from "../models/loginModel.js";
 import { validateEmailPassword } from "../utils/validators.js";
 
@@ -12,14 +13,29 @@ export async function postLogin(req, res) {
         }
         // Obtener el hash asociada al correo y los datos del usuario
         const userInformation = await getPasswordHash({ email: req.body.email })
-
         if (!userInformation) {
             res.status(401).json({ message: "Credenciales inválidos" });
             return
         }
         // Comparar el hash con la contraseña
         if (await bcrypt.compare(req.body.password, userInformation.hash)) {
+            // revisar que el usuario este activo
+            if (userInformation.state !== 'A') {
+                res.status(403).json({ message: "Usuario inactivo" });
+                return
+            }
+            // Generar el JWT que espira en 5 min
+            const token = jwt.sign({
+                // Notar que estos son los datos que se pueden extraer el jwt, tanto el email como
+                // el user ID se pueden usar para realizar consultas a la base de datos. El rol es
+                // para verificar que el usuario tenga permisos para realizar la acción. 
+                email: req.body.email,
+                userID: userInformation.userID,
+                rol: userInformation.rol
+            }, process.env.ACCESS_TOKEN_SECRET, { expiresIn: "5m" })
+            // Responder con el JWT y la información asociada
             res.status(200).json({
+                jwt: token,
                 message: "Inicio de sesión exitoso",
                 email: req.body.email, userID: userInformation.userID,
                 rol: userInformation.rol
