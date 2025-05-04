@@ -32,7 +32,7 @@ export async function postLogin(req, res) {
                 email: req.body.email,
                 userID: userInformation.userID,
                 role: userInformation.role
-            }, process.env.ACCESS_TOKEN_SECRET, { expiresIn: "5m" })
+            }, process.env.ACCESS_TOKEN_SECRET, { expiresIn: "90min" })
             // Responder con el JWT y la información asociada
             res.status(200).json({
                 jwt: token,
