@@ -1,7 +1,7 @@
 import bcrypt from "bcrypt";
 import { insertPerson } from "../models/registerModel.js";
 import { isEmailRepeated } from "../models/commonModel.js";
-import { validateUserinformation } from "../utils/validators.js"
+import { validateUserInformation } from "../utils/validators.js"
 
 
 export async function postRegister(req, res) {
@@ -11,7 +11,7 @@ export async function postRegister(req, res) {
             lastName1, lastName2, documentId, birthDate, phone,
             address, role } = req.body;
         // validar el formato de los datos
-        const dataFormat = validateUserinformation({
+        const dataFormat = validateUserInformation({
             password, email, firstName, middleName, lastName1,
             lastName2, documentId, birthDate, phone, address, role
         }, 'C');
