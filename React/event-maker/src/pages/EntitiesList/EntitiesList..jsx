@@ -6,6 +6,7 @@ import adminImage1 from "../../assets/imgs/adminPlaceholder.jpeg";
 import adminImage2 from "../../assets/imgs/admin2Placeholder.jpg";
 import centroImage1 from "../../assets/imgs/background.jpg";
 import centroImage2 from "../../assets/imgs/background0.jpg";
+import {getAllPersonas} from "../../api/personasRequest";
 
 const EntitiesList = () => {
   const { entitie } = useParams();
@@ -71,11 +72,27 @@ const EntitiesList = () => {
   // entre los elementos por página y redondeando hacia arriba
   const totalPages = Math.ceil(entities.length / itemsPerPage);
 
+  // Función que se ejecuta al hacer clic en el botón "Agregar"
+  // Aquí se debería abrir un modal para agregar una nueva entidad
+  const handleAgregarClick = async () => {
+    try {
+      // Llamada a la API para obtener la lista de personas
+      // se llama a la funcion que realiza la solicitud de HTTP GET
+      const personas = await getAllPersonas();
+      // Mostramos en consola los datos obtenidos de la API
+      console.log("Este es el nombre del primer cliente recibido:", personas[0].PRIMER_NOMBRE);
+    } catch (error) {
+      console.error("Error al obtener clientes:", error);
+    }
+  };
+
   return (
     <div className="entity-list-container">
       <div className="entity-list-header">
         <h2>{title}</h2>
-        <button className="btn-add">Agregar</button>
+        <button className="btn-add" onClick={handleAgregarClick}>
+          Agregar
+        </button>
       </div>
 
       <div className="entity-list">

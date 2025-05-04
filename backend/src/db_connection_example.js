@@ -8,6 +8,7 @@ async function runApp() {
     let connection;
     try {
         oracledb.initOracleClient({ walletLocation: process.env.DB_WALLER_LOCATION });
+        console.log("Wallet location:", process.env.DB_WALLER_LOCATION);
         // Use the connection string copied from the cloud console
         connection = await oracledb.getConnection({
             user: process.env.DB_USER,
