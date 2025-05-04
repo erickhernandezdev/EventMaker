@@ -3,9 +3,9 @@ import { useParams } from "react-router-dom";
 import EntityCard from "../../components/ItemCard/EntityCard";
 import "./EntitiesList.css";
 import adminImage1 from "../../assets/imgs/adminPlaceholder.jpeg";
-import adminImage2 from "../../assets/imgs/admin2Placeholder.jpg";
-import centroImage1 from "../../assets/imgs/background.jpg";
-import centroImage2 from "../../assets/imgs/background0.jpg";
+import adminImage2 from "../../assets/imgs/adminPlaceholder.jpeg";
+import centroImage1 from "../../assets/imgs/centros.jpg";
+import centroImage2 from "../../assets/imgs/Sala Placeholder 1.jpg";
 
 const EntitiesList = () => {
   const { entitie } = useParams();
@@ -46,10 +46,18 @@ const EntitiesList = () => {
       { name: "Centro de eventos El Jardín", photo: centroImage2 },
     ],
     salas: [
-      { id: "1", name: "Sala1", photo: centroImage1, linkpath: "/admin/salas/".concat(1), capacity: 30, description: "Esta sala exclusiva cuenta con un espacio amplio; perfecto para todo tipo de ocasión.Es ideal para grandes cantidades de personas o eventos en los que se necesite mucho espacio extra. A pesar de su nombre; su costo no deja de ser razonable."},
-      { id: "2", name: "Sala2", photo: centroImage2, linkpath: "/admin/salas/".concat(2)},
-      { id: "3", name: "Sala3", photo: centroImage1, linkpath: "/admin/salas/".concat(3) },
-      { id: "4", name: "Sala4", photo: centroImage2, linkpath: "/admin/salas/".concat(4) },
+      { // SALA 1
+        id: "1", name: "Sala Palacio", photo: centroImage1, 
+        images: [{ img: "/images/sala2.jpg" }, { img: "/images/sala2.jpg" }, { img: "/images/sala2.jpg" },], 
+        capacity: 30, 
+        description: "Esta sala exclusiva cuenta con un espacio amplio; perfecto para todo tipo de ocasión. Es ideal para grandes cantidades de personas o eventos en los que se necesite mucho espacio extra. A pesar de su nombre; su costo no deja de ser razonable."
+      }, 
+      { // SALA 2
+        id: "2", name: "Sala Urano", photo: centroImage2, 
+        images: [{ img: "/images/sala3.jpg" }, { img: "/images/sala3.jpg" }, { img: "/images/sala4.jpg" },], 
+        capacity: 15, 
+        description: "Esta sala exclusiva cuenta con un bastante espacio; ideal para todo tipo de ocasión. Es ideal para grandes cantidades de personas o eventos en los que se necesite mucho espacio extra."
+      }
     ]
   };
 

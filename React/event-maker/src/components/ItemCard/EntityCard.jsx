@@ -6,9 +6,8 @@ import ImageSlider from "../ImageSlider/ImageSlider.jsx";
 
 import "./EntityCard.css";
 
-const EntityCard = ({ entity, type = "default" }) => {
+const EntityCard = ({ entity, type = "default"}) => {
   const [show, setShow] = useState(false);
-
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
 
@@ -71,7 +70,7 @@ const EntityCard = ({ entity, type = "default" }) => {
 
                   <div className="title"> Imagenes </div>
 
-                  <ImageSlider />
+                  <ImageSlider images={entity.images}/>
                 </>
               )}
           </div>

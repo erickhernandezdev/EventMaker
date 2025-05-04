@@ -3,7 +3,7 @@ import React from "react";
 import "./Homepage.css";
 import "../../assets/global.css"
 import backgroundImage from '../../assets/imgs/background.jpg';
-import Welcome_img from "../../components/Welcome_image/Welcome_image";
+import Welcome_img from "../../components/Welcome_image/Welcome_image.jsx";
 import WelcomeText from "../../components/Welcome/Welcome_text";
 import AboutUs from "../../components/About_us/About_us";
 import Commodities from "../../components/Commodities/Commodities";

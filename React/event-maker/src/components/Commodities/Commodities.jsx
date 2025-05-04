@@ -1,12 +1,12 @@
 import './Commodities.css';
 
 // Importar imágenes
-import sala1 from '../../assets/imgs/sala1.jpg';
-import sala2 from '../../assets/imgs/sala2.jpg';
-import sala3 from '../../assets/imgs/sala3.jpg';
-import sala4 from '../../assets/imgs/sala4.jpg';
-import sala5 from '../../assets/imgs/catering.jpg';
-import sala6 from '../../assets/imgs/sala6.jpg';
+import sala1 from '/images/sala1.jpg';
+import sala2 from '/images/sala2.jpg';
+import sala3 from '/images/sala3.jpg';
+import sala4 from '/images/sala4.jpg';
+import sala5 from '/images/sala5.jpg';
+import sala6 from '/images/sala6.jpg';
 
 export default function Commodities() {
   return (

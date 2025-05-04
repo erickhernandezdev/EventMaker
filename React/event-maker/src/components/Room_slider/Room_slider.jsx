@@ -4,12 +4,12 @@ import { Navigation } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
 
-import sala1 from '../../assets/imgs/sala1.jpg';
-import sala2 from '../../assets/imgs/sala2.jpg';
-import sala3 from '../../assets/imgs/sala3.jpg';
-import sala4 from '../../assets/imgs/sala4.jpg';
-import sala5 from '../../assets/imgs/sala5.jpg';
-import sala6 from '../../assets/imgs/sala6.jpg';
+import sala1 from '/images/sala1.jpg';
+import sala2 from '/images/sala1.jpg';
+import sala3 from '/images/sala1.jpg';
+import sala4 from '/images/sala1.jpg';
+import sala5 from '/images/sala1.jpg';
+import sala6 from '/images/sala1.jpg';
 
 const salas = [
   { img: sala1, nombre: 'Sala 1' },
