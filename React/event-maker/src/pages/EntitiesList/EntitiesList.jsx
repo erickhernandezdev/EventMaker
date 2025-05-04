@@ -1,14 +1,14 @@
 import React, { useState } from "react";
 import { useParams } from "react-router-dom";
-import EntityCard from "../../../components/ItemCard/EntityCard";
-import "../../EntitiesList/EntitiesList.css";
-import adminImage1 from "../../../assets/imgs/adminPlaceholder.jpeg";
-import adminImage2 from "../../../assets/imgs/admin2Placeholder.jpg";
-import centroImage1 from "../../../assets/imgs/background.jpg";
-import centroImage2 from "../../../assets/imgs/background0.jpg";
+import EntityCard from "../../components/ItemCard/EntityCard";
+import "./EntitiesList.css";
+import adminImage1 from "../../assets/imgs/adminPlaceholder.jpeg";
+import adminImage2 from "../../assets/imgs/admin2Placeholder.jpg";
+import centroImage1 from "../../assets/imgs/background.jpg";
+import centroImage2 from "../../assets/imgs/background0.jpg";
 
 const EntitiesList = () => {
-  const { entity } = useParams();
+  const { entitie } = useParams();
 
   // Los datos son estáticos, pero realmente se
   // deben recibir de la API, esto falta por hacer
@@ -45,12 +45,18 @@ const EntitiesList = () => {
       { name: "Centro de eventos Urano", photo: centroImage1 },
       { name: "Centro de eventos El Jardín", photo: centroImage2 },
     ],
+    salas: [
+      { id: "1", name: "Sala1", photo: centroImage1, linkpath: "/admin/salas/".concat(1), capacity: 30, description: "Esta sala exclusiva cuenta con un espacio amplio; perfecto para todo tipo de ocasión.Es ideal para grandes cantidades de personas o eventos en los que se necesite mucho espacio extra. A pesar de su nombre; su costo no deja de ser razonable."},
+      { id: "2", name: "Sala2", photo: centroImage2, linkpath: "/admin/salas/".concat(2)},
+      { id: "3", name: "Sala3", photo: centroImage1, linkpath: "/admin/salas/".concat(3) },
+      { id: "4", name: "Sala4", photo: centroImage2, linkpath: "/admin/salas/".concat(4) },
+    ]
   };
 
   // A partir del propt recibido por la url, definimos la entidad
-  const entities = dataMap[entity] || [];
-  const title = entity
-    ? entity.charAt(0).toUpperCase() + entity.slice(1)
+  const entities = dataMap[entitie] || [];
+  const title = entitie
+    ? entitie.charAt(0).toUpperCase() + entitie.slice(1)
     : "Entidad";
 
   // Esto se tiene que revisar
@@ -80,7 +86,7 @@ const EntitiesList = () => {
 
       <div className="entity-list">
         {currentItems.map((item) => (
-          <EntityCard key={item.id || item.name} entity={item} type={entity} />
+          <EntityCard key={item.id || item.name} entity={item} type={entitie} />
         ))}
       </div>
 

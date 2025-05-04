@@ -1,8 +1,8 @@
-import AdminCard from "../../../components/AdminCards/AdminCards.jsx";
+import AdminCard from "../../components/AdminCards/AdminCards.jsx";
 import "./Admin.css";
-import adminsImage from "../../../assets/imgs/admins.jpg";
-import centrosImage from "../../../assets/imgs/centros.jpg";
-import logoImage from "../../../assets/imgs/em01.png";
+import adminsImage from "../../assets/imgs/admins.jpg";
+import centrosImage from "../../assets/imgs/centros.jpg";
+import logoImage from "../../assets/imgs/em01.png";
 
 export default function Admin() {
   const cards = [
