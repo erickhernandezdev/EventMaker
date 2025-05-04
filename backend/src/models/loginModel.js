@@ -12,9 +12,9 @@ export async function getPasswordHash(email) {
     }
     // Usuario encontrado, devolver el hash y la información asociada
     // Desestructuración de la respuesta:
-    const [idUser, rol, hash, state] = result.rows[0];
+    const [idUser, role, hash, state] = result.rows[0];
     // devolver un objeto
-    return { idUser, rol, hash, state };
+    return { idUser, role, hash, state };
 }
 
 

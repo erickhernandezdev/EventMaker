@@ -31,14 +31,14 @@ export async function postLogin(req, res) {
                 // para verificar que el usuario tiene permisos para realizar la acción. 
                 email: req.body.email,
                 userID: userInformation.userID,
-                rol: userInformation.rol
+                role: userInformation.role
             }, process.env.ACCESS_TOKEN_SECRET, { expiresIn: "5m" })
             // Responder con el JWT y la información asociada
             res.status(200).json({
                 jwt: token,
                 message: "Inicio de sesión exitoso",
                 email: req.body.email, userID: userInformation.userID,
-                rol: userInformation.rol
+                role: userInformation.role
             })
             return
         }
