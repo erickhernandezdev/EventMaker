@@ -28,7 +28,7 @@ export async function postLogin(req, res) {
             const token = jwt.sign({
                 // Notar que estos son los datos que se pueden extraer el jwt, tanto el email como
                 // el user ID se pueden usar para realizar consultas a la base de datos. El rol es
-                // para verificar que el usuario tenga permisos para realizar la acción. 
+                // para verificar que el usuario tiene permisos para realizar la acción. 
                 email: req.body.email,
                 userID: userInformation.userID,
                 rol: userInformation.rol

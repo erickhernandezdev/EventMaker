@@ -34,3 +34,7 @@ Content-Type: application/json
   "address": "Calle 123, San José",
   "role": "C"
 }
+
+### Obtener perfil de usuario (agregar un token válido)
+get http://localhost:3000/profile
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Imp1YW5jYXJsb3MxOTkyQGdtYWlsLmNvbSIsInJvbCI6IkMiLCJpYXQiOjE3NDYzOTM1MjYsImV4cCI6MTc0NjM5MzgyNn0.ticnAPT5NpNl0QlAdEzs37JHM7m2TbaXZnNUu5DeqJA
