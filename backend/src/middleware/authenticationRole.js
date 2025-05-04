@@ -16,7 +16,7 @@ export function authenticateAdmin(req, res, next) {
     next()
 }
 
-// Función para validar que el usuario sea `Administrador`
+// Función para validar que el usuario sea `Cliente`
 export function authenticateClient(req, res, next) {
     if (req.user.role !== 'C') {
         return res.status(403).json({ mensaje: 'Usuario no cuenta con los permisos necesarios' });
