@@ -10,7 +10,7 @@ import sala6 from '../../assets/imgs/sala6.jpg';
 
 export default function Commodities() {
   return (
-    <div className="container my-5">
+    <div className="container my-5 map-container commodities">
       <h2>Nuestras Instalaciones</h2>
 
       {/* Mapa */}

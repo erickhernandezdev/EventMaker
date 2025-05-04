@@ -4,7 +4,7 @@ import "./Homepage.css";
 import "../../assets/global.css"
 import backgroundImage from '../../assets/imgs/background.jpg';
 import Welcome_img from "../../components/Welcome_image/Welcome_image";
-import WelcomeText from "../../components/Welcome/Welcome_text";
+import WelcomeText from "../../components/Welcome_text/Welcome_text";
 import AboutUs from "../../components/About_us/About_us";
 import Commodities from "../../components/Commodities/Commodities";
 import Services from "../../components/Services/Services";
@@ -20,7 +20,6 @@ function Homepage() {
       <AboutUs />
       <Commodities />
       <Services />
-      <h1>end</h1>
     </main>
   );
 }
