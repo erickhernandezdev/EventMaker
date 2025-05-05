@@ -37,4 +37,4 @@ Content-Type: application/json
 
 ### Obtener perfil de usuario (agregar un token válido, siempre se escribe `Bearer` antes del token)
 get http://localhost:3000/profile
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Imp1YW5jYXJsb3MxOTkyQGdtYWlsLmNvbSIsInJvbGUiOiJDIiwiaWF0IjoxNzQ2Mzk2ODQwLCJleHAiOjE3NDYzOTcxNDB9.ayh5dbRMDGFAA4tN5L3IUBOYOR0e6Ij04GfFkChKIAI
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Imp1YW5jYXJsb3MxOTkyQGdtYWlsLmNvbSIsImlkVXNlciI6MTYsInJvbGUiOiJDIiwiaWF0IjoxNzQ2Mzk5Nzk4LCJleHAiOjE3NDY0MDUxOTh9.AU1kdWc1EDUKtu1O2U4zwjJEvmFrjwvY-ve7SenrSRM

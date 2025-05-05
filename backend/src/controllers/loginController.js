@@ -30,14 +30,14 @@ export async function postLogin(req, res) {
                 // el user ID se pueden usar para realizar consultas a la base de datos. El rol es
                 // para verificar que el usuario tiene permisos para realizar la acción. 
                 email: req.body.email,
-                userID: userInformation.userID,
+                idUser: userInformation.idUser,
                 role: userInformation.role
             }, process.env.ACCESS_TOKEN_SECRET, { expiresIn: "90min" })
             // Responder con el JWT y la información asociada
             res.status(200).json({
                 jwt: token,
                 message: "Inicio de sesión exitoso",
-                email: req.body.email, userID: userInformation.userID,
+                email: req.body.email,
                 role: userInformation.role
             })
             return
