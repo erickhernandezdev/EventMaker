@@ -30,9 +30,11 @@ function Login() {
           />
         </Form.Group>
         <div className="d-flex justify-content-center pt-3 pb-3">
-          <Button variant="primary" type="submit" className="w-100">
-            Iniciar sesión
-          </Button>
+          <Link to="/">
+            <Button variant="primary" type="submit" className="w-100">
+              Iniciar sesión
+            </Button>
+          </Link>
         </div>
         <div className="d-flex justify-content-between mt-3 mb-3">
           <Link to="" className="smaller-letter-forget-password" >
