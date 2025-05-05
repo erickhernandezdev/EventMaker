@@ -1,6 +1,7 @@
 import routerLogin from "./routes/loginRoutes.js";
 import routerRegister from "./routes/registerRoutes.js";
 import personaRoutes from './routes/personaRoutes.js';
+import centroRoutes from './routes/centroRoutes.js';
 import express from "express";
 import cors from 'cors';
 
@@ -24,6 +25,7 @@ async function runApp() {
     app.use("/", routerRegister);
     // Cuando se hagan solicitudes a "/api/personas", serán manejadas por personaRoutes
     app.use("/api", personaRoutes);
+    app.use("/api", centroRoutes);
 
     // Evitar que Express comparta en HTTP el framework que se está utilizando
     app.disable('x-powered-by');

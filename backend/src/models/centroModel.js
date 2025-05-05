@@ -82,6 +82,8 @@ export async function deleteCentroModel(idCentro) {
   // Se establece conexión con la base de datos
   const connection = await getConnection();
 
+  console.log("Valor de ID centro:", idCentro);
+
   // Consulta SQL de eliminación usando el ID del centro
   const query = "DELETE FROM CENTROS_EVENTOS WHERE ID_CENTRO_EVENTOS = :1";
   // Aquí pasamos el ID del centro que se recibe desde el frontend

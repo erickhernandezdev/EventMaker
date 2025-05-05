@@ -13,8 +13,8 @@ router.get("/centros", getCentrosController);
 // Cuando la ruta /centros sea solicitada con post, se ejecutará la función 'addCentro' de controller
 router.post("/centros", addCentroController);
 // Cuando la ruta /centros/:id sea solicitada con put, se ejecutará la función 'updateCentro' de controller
-router.put("/centros/:id", updateCentroController);
+router.put("/centros/:idCentro", updateCentroController);
 // Cuando la ruta /centros/:id sea solicitada con delete, se ejecutará la función 'deleteCentro' de controller
-router.delete("/centros/:id", deleteCentroController);
+router.delete("/centros/:idCentro", deleteCentroController);
 
 export default router;

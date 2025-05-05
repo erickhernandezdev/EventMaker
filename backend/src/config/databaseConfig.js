@@ -21,7 +21,7 @@ export async function executeQuery(query, value = [], options = {}) {
   try {
     connection = await getConnection();
     // Consulta SQl en la que se pasan los valores y las opciones como parámetros
-    const result = await connection.execute(query, value, { outFormat: oracledb.OUT_FORMAT_OBJECT });
+    const result = await connection.execute(query, value, { outFormat: oracledb.OUT_FORMAT_OBJECT, autoCommit: true });
     // Se retornan las filas obtenidas de la ejecución de la consulta
     return result.rows;
   } catch (error) {

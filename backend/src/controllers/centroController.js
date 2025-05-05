@@ -22,6 +22,7 @@ export const addCentroController = async (req, res) => {
     // Se recibe un objeto con los datos del nuevo centro
     const datosCentro = req.body;
     // Se llama a la función para agregar el nuevo centro a la base de datos
+    console.log("Solicitud POST recibida");
     const resultado = await addCentroModel(datosCentro);
     // Se envia la respuesta en formato JSON con el mensaje de éxito
     res.status(201).json(resultado);
@@ -54,7 +55,7 @@ export const deleteCentroController = async (req, res) => {
   try {
     // Se recibe el ID del centro a eliminar
     const { idCentro } = req.params;
-
+    console.log("ID del centro a eliminar (estamos en el controlador):", idCentro);
     // Se llama a la función para eliminar el centro de la base de datos
     const resultado = await deleteCentroModel(idCentro);
     // Se envia la respuesta en formato JSON con el mensaje de éxito
