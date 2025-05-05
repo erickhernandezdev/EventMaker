@@ -6,7 +6,9 @@ import adminImage1 from "../../assets/imgs/adminPlaceholder.jpeg";
 import adminImage2 from "../../assets/imgs/admin2Placeholder.jpg";
 import centroImage1 from "../../assets/imgs/background.jpg";
 import centroImage2 from "../../assets/imgs/background0.jpg";
-import {getAllPersonas} from "../../api/personasRequest";
+import { insertCentro } from "../../api/centroEventos";
+import { deleteCentro } from "../../api/centroEventos";
+import { updateCentro } from "../../api/centroEventos";
 
 const EntitiesList = () => {
   const { entitie } = useParams();
@@ -75,15 +77,47 @@ const EntitiesList = () => {
   // Función que se ejecuta al hacer clic en el botón "Agregar"
   // Aquí se debería abrir un modal para agregar una nueva entidad
   const handleAgregarClick = async () => {
+    // Codigo para crear un nuevo centro de eventos
     try {
-      // Llamada a la API para obtener la lista de personas
-      // se llama a la funcion que realiza la solicitud de HTTP GET
-      const personas = await getAllPersonas();
-      // Mostramos en consola los datos obtenidos de la API
-      console.log("Este es el nombre del primer cliente recibido:", personas[0].PRIMER_NOMBRE);
+      const nuevoCentro = {
+        NOMBRE: "Centro de Eventos El Roble",
+        DESCRIPCION: "Nuestro primer centro de eventos",
+        ID_DISTRITO: 1,
+        ID_PERSONA: 1,
+      };
+
+      const resultado = await insertCentro(nuevoCentro);
+      console.log("Centro agregado:", resultado);
     } catch (error) {
-      console.error("Error al obtener clientes:", error);
+      console.error("Error al agregar centro:", error);
     }
+
+    /*
+    // Código para actualizar un centro de eventos
+    try {
+      const idCentro = 2;
+
+      const nuevosDatos = {
+        NOMBRE: "Nombre despues de update",
+        DESCRIPCION: "Descripción actualizada",
+      };
+
+      const resultado = await updateCentro(idCentro, nuevosDatos);
+      console.log("Centro actualizado con éxito:", resultado);
+    } catch (error) {
+      console.error("Error al actualizar centro:", error);
+    }
+
+    // Código para eliminar un centro
+    try {
+      const idCentro = 1;
+
+      const resultado = await deleteCentro(idCentro);
+      console.log("Centro eliminado:", resultado);
+    } catch (error) {
+      console.error("Error al eliminar centro:", error);
+    }
+    */
   };
 
   return (
