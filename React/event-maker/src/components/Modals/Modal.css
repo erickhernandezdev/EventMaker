@@ -1,0 +1,27 @@
+.modal-90w{
+    width: 50vw !important; 
+    max-width: 50vw !important;
+  }
+  
+  .modal-title {
+    font-weight: normal;
+    font-size: 0px;
+  }
+  
+  .title {
+    padding-left:  3rem;
+    font-weight: 700;
+  }
+  
+  .Modal .Title {
+    font-size: 0px;
+  }
+  
+  .text {
+    padding-left: 4rem;
+    padding-bottom: 1rem;
+  }
+  
+  .title, .text {
+    font-size: 1.25rem;
+  }

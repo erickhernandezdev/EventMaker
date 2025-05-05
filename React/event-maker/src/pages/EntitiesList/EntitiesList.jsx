@@ -8,6 +8,11 @@ import centroImage1 from "../../assets/imgs/centros.jpg";
 import centroImage2 from "../../assets/imgs/Sala Placeholder 1.jpg";
 
 const EntitiesList = () => {
+   // Update entity name function
+    const updateEntity = (updatedEntity) => {
+    setEntity(updatedEntity);
+  };
+
   const { entitie } = useParams();
 
   // Los datos son estáticos, pero realmente se
@@ -94,7 +99,7 @@ const EntitiesList = () => {
 
       <div className="entity-list">
         {currentItems.map((item) => (
-          <EntityCard key={item.id || item.name} entity={item} type={entitie} />
+          <EntityCard key={item.id || item.name} entity={item} type={entitie} updateEntity={updateEntity} />
         ))}
       </div>
 
