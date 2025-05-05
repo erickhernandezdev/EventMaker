@@ -1,13 +1,41 @@
+import { useState } from 'react';
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
+import { postLogin } from '../../api/login.js'
 // TODO: COMPLETE THE LINK TO
 import "./LoginComponent.css";
-import { Link } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 
 function Login() {
+  // Manejar los estados
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  // Iniciar el navegador de rutas
+  const navigate = useNavigate();
+
+  // Manejar el evento que sucede cuando el usuario da click en "Iniciar sesión"
+  const handleInitSesion = async (event) => {
+    // Evitar recarga de la página
+    event.preventDefault();
+    // comunicarse con la API
+    try {
+      const response = await postLogin(email, password);
+      console.log("Respuesta del backend:", response);
+      //alert(`Usuario: ${email}\nContraseña: ${password}`);
+      //TODO: borrar alert. 
+      alert(response);
+      // Navegar a la página principal
+      navigate("/")
+    } catch (error) {
+      console.error("Error en login:", error);
+      alert("Error en login:", error);
+    }
+
+  };
+
   return (
     <div className="login-container">
-      <Form>
+      <Form onSubmit={handleInitSesion}>
         <Form.Group className="mb-3 text-center" controlId="miCuenta">
           <Form.Label className="fw-bold fs-3">Mi Cuenta</Form.Label>
         </Form.Group>
@@ -18,6 +46,8 @@ function Login() {
             required
             type="email"
             placeholder="Digite su correo"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
           />
         </Form.Group>
 
@@ -27,6 +57,8 @@ function Login() {
             required
             type="password"
             placeholder="Digite su contraseña"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
           />
         </Form.Group>
         <div className="d-flex justify-content-center pt-3 pb-3">
