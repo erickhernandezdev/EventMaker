@@ -1,5 +1,5 @@
 import './Services.css';
-import sala5 from '../../assets/imgs/sala5.jpg';
+import sala5 from '/images/sala5.jpg';
 
 export default function Services() {
   return (

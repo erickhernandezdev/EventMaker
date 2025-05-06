@@ -1,10 +1,11 @@
 import { Routes, Route } from "react-router-dom";
-import Homepage from "./pages/Homepage/Homepage"; {/* home */ }
-import Admin from "./pages/Admin/Admin/Admin"; {/* admin */ }
-import ASalas from "./pages/Admin/ASalas/ASalas";
-import AdminLayout from "./components/Layout/AdminLayout";
-import PublicLayout from "./components/Layout/PublicLayout";
-import Registro from "./pages/Authentication/Register"
+import Homepage from "./pages/Homepage/Homepage";
+import Admin from "./pages/Admin/Admin";
+import AdminLayout from "./components/layout/AdminLayout";
+import PublicLayout from "./components/layout/PublicLayout";
+import Registro from "./pages/Authentication/Register";
+import SuperUsuario from "./pages/SuperUser/SuperUser";
+import EntitiesList from "./pages/EntitiesList/EntitiesList.jsx";
 import Login from "./components/Login/LoginComponent";
 
 function App() {
@@ -14,14 +15,19 @@ function App() {
       <Route element={<PublicLayout />}>
         <Route path="/" element={<Homepage />} />
         <Route path="/registro" element={<Registro />} />
-        <Route path="/login" element={<Login />} />
         {/* Otras rutas públicas */}
       </Route>
 
-      {/* Admin */}
+      {/* Admin / Superusuario */}
       <Route element={<AdminLayout />}>
         <Route path="/Admin" element={<Admin />} />
-        <Route path="/Admin/Salas" element={<ASalas />} />
+        <Route path="/superuser" element={<SuperUsuario />} />
+        {/* Rutas con el propt para recibirlo en el componente */}
+        <Route path="/admin/:entitie" element={<EntitiesList />} />
+        <Route path="/superuser/:entitie" element={<EntitiesList />} />
+        <Route path="/superuser/:entitie" element={<EntitiesList />} />
+        <Route path="/login" element={<Login />} />
+        {/* Otras rutas públicas */}
       </Route>
     </Routes>
   );

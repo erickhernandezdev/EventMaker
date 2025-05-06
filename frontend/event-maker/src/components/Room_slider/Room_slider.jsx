@@ -4,12 +4,12 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import './Room_slider.css';
 
-import sala1 from '../../assets/imgs/sala1.jpg';
-import sala2 from '../../assets/imgs/sala2.jpg';
-import sala3 from '../../assets/imgs/sala3.jpg';
-import sala4 from '../../assets/imgs/sala4.jpg';
-import sala5 from '../../assets/imgs/sala5.jpg';
-import sala6 from '../../assets/imgs/sala6.jpg';
+import sala1 from '/images/sala1.jpg';
+import sala2 from '/images/sala2.jpg';
+import sala3 from '/images/sala3.jpg';
+import sala4 from '/images/sala4.jpg';
+import sala5 from '/images/sala5.jpg';
+import sala6 from '/images/sala6.jpg';
 
 const salas = [
   { img: sala1, nombre: 'Sala 1' },
@@ -22,9 +22,9 @@ const salas = [
 
 export default function RoomsSlider() {
   return (
-    <div className="rooms-slider">
+    <div className="rooms-sliderRS">
       <div className="container">
-        <h2 className="title">Nuestras Salas</h2>
+        <h2 className="titleRS">Nuestras Salas</h2>
         <Swiper
           modules={[Navigation]}
           navigation
@@ -37,10 +37,10 @@ export default function RoomsSlider() {
         >
           {salas.map((sala, i) => (
             <SwiperSlide key={i}>
-              <div className="card-container">
-                <img src={sala.img} alt={sala.nombre} className="card-image" />
-                <h3 className="card-title">{sala.nombre}</h3>
-                <button className="card-button">Ver más</button>
+              <div className="card-containerRS">
+                <img src={sala.img} alt={sala.nombre} className="card-imageRS" />
+                <h3 className="card-titleRS">{sala.nombre}</h3>
+                <button className="card-buttonRS">Ver más</button>
               </div>
             </SwiperSlide>
           ))}
