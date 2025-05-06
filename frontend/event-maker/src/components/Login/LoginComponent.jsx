@@ -121,8 +121,15 @@ function Login() {
         </Form.Group>
 
         <div className="d-flex justify-content-center pt-3 pb-3">
-          <Button variant="primary" type="submit" className="w-100">
-            Iniciar sesión
+          <Button variant="primary" type="submit" className="w-100" disabled={loading}>
+            {loading ? (
+              <>
+                <span role="status"></span>
+                Ingresando...
+              </>
+            ) : (
+              "Iniciar sesión"
+            )}
           </Button>
         </div>
 
