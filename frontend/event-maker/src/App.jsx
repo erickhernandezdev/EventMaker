@@ -6,6 +6,7 @@ import AdminLayout from "./components/Layout/AdminLayout";
 import PublicLayout from "./components/Layout/PublicLayout";
 import Registro from "./pages/Authentication/Register"
 import Login from "./components/Login/LoginComponent";
+import Profile from "./components/Profile/Profile";
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
         <Route path="/" element={<Homepage />} />
         <Route path="/registro" element={<Registro />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/profile" element={<Profile />} />
         {/* Otras rutas públicas */}
       </Route>
 
