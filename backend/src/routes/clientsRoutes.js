@@ -7,7 +7,7 @@ const routerClient = express.Router();
 
 
 routerClient.get("/list", authenticateJWT, authenticateAdmin, getClientsList);
-routerClient.get("/:id", getClientById);
+routerClient.get("/:id", authenticateJWT, authenticateAdmin, getClientById);
 // routerClient.get("/client/:id", getClientList);
 // routerClient.post("/client/:id/modify", postModifyClient);
 

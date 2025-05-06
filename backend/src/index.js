@@ -2,6 +2,7 @@
 import routerLogin from "./routes/loginRoutes.js";
 import routerRegister from "./routes/registerRoutes.js"
 import routerProfile from "./routes/profileRoutes.js"
+import routerClient from "./routes/clientsRoutes.js"
 import express from "express";
 
 // Si la variable de entorno `PORT` no está definida, usar el 3000
@@ -17,6 +18,7 @@ async function runApp() { // TODO: es necesario mantener esta función ???
     app.use("/", routerLogin)
     app.use("/", routerRegister)
     app.use("/", routerProfile)
+    app.use("/clients", routerClient)
     // Evitar que Express comparta en HTTP el framework que se está utilizando
     app.disable('x-powered-by')
     // Activar el servidor

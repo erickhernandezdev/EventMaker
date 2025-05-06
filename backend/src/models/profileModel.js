@@ -33,3 +33,14 @@ export async function getUserById(idUser, roleUser = null) {
         userStatus, role
     };
 }
+
+// Función que se utiliza para desactivar un usuario
+export async function deactivateUser(idUser) {
+    const query = `
+    UPDATE CENTRO_EVENTOS.PERSONAS
+    SET ESTADO = 'I'
+    WHERE ID_PERSONA = :idUser
+    `;
+    const result = await executeQuery(query, idUser, { autoCommit: true });
+    return result.rowsAffected > 0;
+}
