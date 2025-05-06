@@ -1,6 +1,7 @@
 import React from "react";
 import ViewModal from "../Modals/ModalView/ModalView.jsx";
 import EditModal from "../Modals/ModalEdit/ModalEdit.jsx";
+import DeleteModal from "../Modals/ModalDelete/ModalDelete.jsx";
 import "./EntityCard.css";
 
 const EntityCard = ({ entity, type = "default", updateEntity}) => {
@@ -27,7 +28,7 @@ const EntityCard = ({ entity, type = "default", updateEntity}) => {
          {(type === "salas") && ( <ViewModal entity={entity} type={type}/>)}
 
         <EditModal entity={entity} updateEntity={updateEntity} />
-        <button className="btn-delete" disabled> Eliminar </button>
+        <DeleteModal entity={entity} type={type}/>
       </div>
 
      

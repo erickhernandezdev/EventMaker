@@ -41,7 +41,6 @@ function EditModal({entity}) {
         setInputField(value);
     };
 
-    
     // Funcion para agregar un campo de Input Field
     const handleAddFields = () => {
         setInputFields([...inputFields, {value: ""}]);
@@ -57,7 +56,7 @@ function EditModal({entity}) {
     return (
         <>
             <Button className="btn-view" onClick={handleShow}>Editar</Button>
-            <Modal show={show} onHide={handleClose} dialogClassName="modal-90w">
+            <Modal show={show} onHide={handleClose} backdrop="static" keyboard={false} dialogClassName="modal-90w">
                 <Modal.Header closeButton/>
                 <Modal.Body>
                     <div className="container">
