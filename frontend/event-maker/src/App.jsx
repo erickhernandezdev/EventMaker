@@ -1,8 +1,8 @@
 import { Routes, Route } from "react-router-dom";
 import Homepage from "./pages/Homepage/Homepage";
 import Admin from "./pages/Admin/Admin";
-import AdminLayout from "./components/layout/AdminLayout";
-import PublicLayout from "./components/layout/PublicLayout";
+import AdminLayout from "./components/Layout/AdminLayout";
+import PublicLayout from "./components/Layout/PublicLayout";
 import Registro from "./pages/Authentication/Register";
 import SuperUsuario from "./pages/SuperUser/SuperUser";
 import EntitiesList from "./pages/EntitiesList/EntitiesList.jsx";
