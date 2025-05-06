@@ -27,9 +27,7 @@ const EntityCard = ({ entity, type = "default", updateEntity}) => {
          {(type === "salas") && ( <ViewModal entity={entity} type={type}/>)}
 
         <EditModal entity={entity} updateEntity={updateEntity} />
-        <button className="btn-delete" disabled>
-          Eliminar
-        </button>
+        <button className="btn-delete" disabled> Eliminar </button>
       </div>
 
      
