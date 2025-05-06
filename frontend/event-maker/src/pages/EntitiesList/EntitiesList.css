@@ -63,3 +63,13 @@
 .pagination-info {
   font-size: 14px;
 }
+
+.description-message {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  font-size: 18px;
+  color: #555;
+  text-align: center;
+}

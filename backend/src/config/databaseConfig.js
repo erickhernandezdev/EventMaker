@@ -15,18 +15,20 @@ export async function getConnection() {
   });
 }
 
-// Función para ejecutar la consulta 
+// Función para ejecutar una consulta SQL en la base de datos
 export async function executeQuery(query, value = [], options = {}) {
   let connection;
   try {
     connection = await getConnection();
-    const result = await connection.execute(query, value, options);
-    return result;
+    // Consulta SQl en la que se pasan los valores y las opciones como parámetros
+    const result = await connection.execute(query, value, { outFormat: oracledb.OUT_FORMAT_OBJECT, autoCommit: true });
+    // Se retornan las filas obtenidas de la ejecución de la consulta
+    return result.rows;
   } catch (error) {
     console.error("Error en la base de datos:", error);
     throw new Error("Error en la base de datos: " + error.message);
-  }
-  finally {
+  } finally {
+    // Se cierra la conexión con la base de datos
     if (connection) {
       try {
         await connection.close();

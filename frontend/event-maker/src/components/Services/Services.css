@@ -1,21 +1,5 @@
 /*----------our-services----------*/
 
-<<<<<<< HEAD
-.service-01 .content {
-    margin: 0px;
-  }
-  
-  .service-01 .tittle {
-    font-size: 35px;
-    margin-bottom: 20px;
-  }
-  
-  .our-services h4 {
-    font-weight: bolder;
-    font-size: 35px;
-  }
-  
-=======
 body .our-services {
   margin-top: 70px !important;
   margin-bottom: 80px !important;
@@ -24,7 +8,7 @@ body .our-services {
 .service-01 .content {
   margin: 0px;
 }
-  
+
 .service-01 .tittle {
   font-size: 30px;
   margin-bottom: 20px;
@@ -45,4 +29,3 @@ body .our-services {
 .service-01 .col-md-6 {
   height: 100%;
 }
->>>>>>> origin/main
