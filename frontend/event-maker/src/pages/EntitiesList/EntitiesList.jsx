@@ -132,7 +132,7 @@ const EntitiesList = () => {
       {loading ? (
         <div className="description-message">Cargando datos...</div>
       ) : entities.length === 0 ? (
-        <div className="description-message">No hay centros disponibles.</div>
+        <div className="description-message">No hay {entitie} disponibles.</div>
       ) : (
         <>
           <div className="entity-list">
