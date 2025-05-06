@@ -24,3 +24,22 @@ Este archivo debe ser importado en `index.js` para registrar la ruta.
 import userRoutes from "./routes/userRoutes.js";
 app.use("/api", userRoutes);
 ```
+
+## Uso de los `middleware`
+Al momento de definir la ruta, se deben utilizar los `middleware` adecuados. El siguiente archivo muestra un ejemplo de cómo utilizar el `middleware` encargado de verificar que `JWT` es válido:
+```js
+import { authenticateJWT } from "../middleware/authenticationJWT.js";
+
+routerProfile.get("/profile", authenticateJWT, getProfile);
+export default routerProfile;
+```
+
+En algunos casos es necesario usar varios `middleware`. Por ejemplo, para verificar que `JWT` es válido y que el usuario cuenta con el rol de usuario adecuado: 
+```js
+import { authenticateJWT } from "../middleware/authenticationJWT.js";
+import { authenticateClient } from "../middleware/authenticationRole.js";
+
+routerProfile.get("/profile", authenticateJWT, authenticateClient, getProfile);
+export default routerProfile;
+```
+

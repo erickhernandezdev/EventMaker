@@ -4,8 +4,8 @@ POST http://localhost:3000/login
 Content-Type: application/json
  
 {
-  "name": "username01@gmail.com",
-  "password": "Password014$"
+  "email": "juancarlos1992@gmail.com",
+  "password": "JuanCarlos4+"
 }
 
 ### Usuarios incorrectos
@@ -18,10 +18,23 @@ Content-Type: application/json
 }
 
 ### Registrar usuario con formato correcto
-POST http://localhost:3001/register
+POST http://localhost:3000/register
 Content-Type: application/json
  
 {
-  "name": "username01",
-  "password": "Password014$"
+  "password": "JuanCarlos4+",
+  "email": "juancarlos1992@gmail.com",
+  "firstName": "Juan",
+  "middleName": "Carlos",
+  "lastName1": "Pérez",
+  "lastName2": "Gómez",
+  "documentId": "123456789",
+  "birthDate": "03-05-1990",
+  "phone": "87654321",
+  "address": "Calle 123, San José",
+  "role": "C"
 }
+
+### Obtener perfil de usuario (agregar un token válido, siempre se escribe `Bearer` antes del token)
+get http://localhost:3000/profile
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Imp1YW5jYXJsb3MxOTkyQGdtYWlsLmNvbSIsImlkVXNlciI6MTYsInJvbGUiOiJDIiwiaWF0IjoxNzQ2Mzk5Nzk4LCJleHAiOjE3NDY0MDUxOTh9.AU1kdWc1EDUKtu1O2U4zwjJEvmFrjwvY-ve7SenrSRM

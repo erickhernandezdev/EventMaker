@@ -10,12 +10,12 @@ const ClientHeader = () => {
       <Container>
         <Navbar.Brand href="#">
           <Link to="/">
-          <img
-            src={logo}
-            className="logo"
-            alt="Event Maker Logo"
-            style={{ height: "40px" }}
-          />
+            <img
+              src={logo}
+              className="logo"
+              alt="Event Maker Logo"
+              style={{ height: "40px" }}
+            />
           </Link>
         </Navbar.Brand>
 
@@ -24,7 +24,7 @@ const ClientHeader = () => {
           <div className="d-flex gap-3">
             <Link to="#" className="nav-link">Salas</Link>
             <Link to="#" className="nav-link">Carrito</Link>
-            <Link to="/Registro" className="nav-link">Acceder</Link>
+            <Link to="/login" className="nav-link">Acceder</Link>
             <Link to="#" className="nav-link">Contacto</Link>
           </div>
         </Navbar.Collapse>

@@ -6,6 +6,7 @@ import PublicLayout from "./components/layout/PublicLayout";
 import Registro from "./pages/Authentication/Register";
 import SuperUsuario from "./pages/SuperUser/SuperUser";
 import EntitiesList from "./pages/EntitiesList/EntitiesList.jsx";
+import Login from "./components/Login/LoginComponent";
 
 function App() {
   return (
@@ -13,7 +14,7 @@ function App() {
       {/* Cliente */}
       <Route element={<PublicLayout />}>
         <Route path="/" element={<Homepage />} />
-        <Route path="/Registro" element={<Registro />} />
+        <Route path="/registro" element={<Registro />} />
         {/* Otras rutas públicas */}
       </Route>
 
@@ -25,6 +26,8 @@ function App() {
         <Route path="/admin/:entitie" element={<EntitiesList />} />
         <Route path="/superuser/:entitie" element={<EntitiesList />} />
         <Route path="/superuser/:entitie" element={<EntitiesList />} />
+        <Route path="/login" element={<Login />} />
+        {/* Otras rutas públicas */}
       </Route>
     </Routes>
   );
