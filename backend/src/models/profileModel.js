@@ -1,7 +1,7 @@
 import { executeQuery } from '../config/databaseConfig.js';
 
-export async function getUserById(idUser) {
-    const query = `
+export async function getUserById(idUser, roleUser = null) {
+    let query = `
     SELECT CORREO_ELECTRONICO, PRIMER_NOMBRE, SEGUNDO_NOMBRE,
       PRIMER_APELLIDO, SEGUNDO_APELLIDO, DOCUMENTO_IDENTIDAD, 
       FECHA_NACIMIENTO, TELEFONO_CONTACTO, DIRECCION_RESIDENCIA,
@@ -9,7 +9,14 @@ export async function getUserById(idUser) {
     FROM CENTRO_EVENTOS.PERSONAS
     WHERE ID_PERSONA = :idUser
     `;
-    const result = await executeQuery(query, idUser);
+    let result;
+    if (roleUser) {
+        query += ` AND ID_ROL_USUARIO = :roleUser`;
+        result = await executeQuery(query, { idUser, roleUser });
+
+    } else {
+        result = await executeQuery(query, idUser);
+    }
     if (result.rows.length === 0) {
         return null;
     }
