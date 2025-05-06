@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
-import EntityCard from "../../components/ItemCard/EntityCard";
+import EntityCard from "../../components/ItemCardPrueba/EntityCardPrueba";
 import "./EntitiesList.css";
 import adminImage1 from "../../assets/imgs/adminPlaceholder.jpeg";
 import adminImage2 from "../../assets/imgs/admin2Placeholder.jpg";
@@ -83,7 +83,7 @@ const EntitiesList = () => {
     // Codigo para crear un nuevo centro de eventos
     try {
       const nuevoCentro = {
-        NOMBRE: "Centro de Eventos 24",
+        NOMBRE: "Centro de Eventos 30",
         DESCRIPCION: "Nuestro primer centro de eventos",
         ID_DISTRITO: 1,
         ID_PERSONA: 1,

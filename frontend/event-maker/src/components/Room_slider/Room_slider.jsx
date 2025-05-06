@@ -1,15 +1,15 @@
-import './Room_slider.css';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
+import './Room_slider.css';
 
-import sala1 from '../../assets/imgs/sala1.jpg';
-import sala2 from '../../assets/imgs/sala2.jpg';
-import sala3 from '../../assets/imgs/sala3.jpg';
-import sala4 from '../../assets/imgs/sala4.jpg';
-import sala5 from '../../assets/imgs/sala5.jpg';
-import sala6 from '../../assets/imgs/sala6.jpg';
+import sala1 from '/images/sala1.jpg';
+import sala2 from '/images/sala2.jpg';
+import sala3 from '/images/sala3.jpg';
+import sala4 from '/images/sala4.jpg';
+import sala5 from '/images/sala5.jpg';
+import sala6 from '/images/sala6.jpg';
 
 const salas = [
   { img: sala1, nombre: 'Sala 1' },
@@ -22,15 +22,13 @@ const salas = [
 
 export default function RoomsSlider() {
   return (
-    <div className="rooms-slider py-5">
+    <div className="rooms-sliderRS">
       <div className="container">
-        <h2 className="text-center fw-bold mb-4">Nuestras Salas</h2>
+        <h2 className="titleRS">Nuestras Salas</h2>
         <Swiper
           modules={[Navigation]}
           navigation
           spaceBetween={30}
-          slidesPerView={3}
-          className="card-list"
           breakpoints={{
             0: { slidesPerView: 1 },
             768: { slidesPerView: 2 },
@@ -38,11 +36,11 @@ export default function RoomsSlider() {
           }}
         >
           {salas.map((sala, i) => (
-            <SwiperSlide key={i} className="card-item d-flex justify-content-center">
-              <div className="card-container text-center shadow-sm">
-                <img src={sala.img} alt={sala.nombre} className="card-image" />
-                <h2 className="card-title mt-3">{sala.nombre}</h2>
-                <button className="btn btn-outline-secondary btn-sm mt-3">Ver Más</button>
+            <SwiperSlide key={i}>
+              <div className="card-containerRS">
+                <img src={sala.img} alt={sala.nombre} className="card-imageRS" />
+                <h3 className="card-titleRS">{sala.nombre}</h3>
+                <button className="card-buttonRS">Ver más</button>
               </div>
             </SwiperSlide>
           ))}

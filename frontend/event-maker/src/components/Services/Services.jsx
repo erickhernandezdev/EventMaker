@@ -1,5 +1,5 @@
 import './Services.css';
-import sala5 from '../../assets/imgs/sala5.jpg';
+import sala5 from '/images/sala5.jpg';
 
 export default function Services() {
   return (
@@ -10,11 +10,11 @@ export default function Services() {
       </div>
 
       {/* Servicio 1 */}
-      <div className="row mx-0 mb-5 align-items-center shadow-sm service-01">
+      <div className="row mx-0 mb-5 shadow-sm service-01">
         <div className="col-md-6 p-0">
           <img src={sala5} alt="Servicio de Catering" className="card-image" />
         </div>
-        <div className="col-md-6 p-2 content">
+        <div className="col-md-6 p-4 content service-text">
           <h5 className="fw-bold tittle ms-2">Servicio de Catering</h5>
           <p className="text-muted ms-2" style={{ minHeight: '120px' }}>
             Lorem, ipsum dolor sit amet consectetur adipisicing elit. Explicabo mollitia ut distinctio ea vitae? Ad praesentium, perferendis ipsam quaerat quis doloribus esse nostrum id minus, alias neque incidunt? Vero eos culpa, harum quae eius beatae similique possimus vitae quia facere illo quisquam ad aliquam! Animi, rem unde! Reiciendis quas numquam tenetur unde pariatur ipsam earum doloribus nisi inventore?

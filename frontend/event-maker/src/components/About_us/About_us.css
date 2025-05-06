@@ -2,7 +2,7 @@
     margin-top: -50px;
     margin-bottom: 1250px;
 }
-  
+ 
 .about-p {
 color: #000000;
 font-weight: 500;
@@ -18,4 +18,8 @@ height: 100%;
 font-size: 35px;
 font-weight: bolder;
 }
-  
+
+body .about-us {
+    margin-top: 130px !important;
+    margin-bottom: 120px !important;
+}

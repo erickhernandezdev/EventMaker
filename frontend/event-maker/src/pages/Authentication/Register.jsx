@@ -1,13 +1,17 @@
 import React from 'react';
 
 import { Link } from "react-router-dom";
-
 import "./Register.css";
+import "../../assets/global.css"
+import RegisterComponent from "../../components/Register/RegisterComponent";
 
-export default function Register() {
+function Register() {
   return (
-    <div className="register-container">
-        <h2>Registro</h2>
-    </div>
+    <main className="register-main">
+      {/* poner Slider, AboutUs, etc */}
+      <RegisterComponent />
+    </main>
   );
 }
+
+export default Register;
