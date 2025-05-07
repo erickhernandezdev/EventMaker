@@ -1,7 +1,7 @@
 import { executeQueryGetAll } from '../config/databaseConfig.js';
 
-export async function getUserById(idUser) {
-    const query = `
+export async function getUserById(idUser, roleUser = null) {
+    let query = `
     SELECT CORREO_ELECTRONICO, PRIMER_NOMBRE, SEGUNDO_NOMBRE,
       PRIMER_APELLIDO, SEGUNDO_APELLIDO, DOCUMENTO_IDENTIDAD, 
       FECHA_NACIMIENTO, TELEFONO_CONTACTO, DIRECCION_RESIDENCIA,
@@ -9,7 +9,14 @@ export async function getUserById(idUser) {
     FROM CENTRO_EVENTOS.PERSONAS
     WHERE ID_PERSONA = :idUser
     `;
-    const result = await executeQueryGetAll(query, idUser);
+    let result;
+    if (roleUser) {
+        query += ` AND ID_ROL_USUARIO = :roleUser`;
+        result = await executeQueryGetAll(query, { idUser, roleUser });
+
+    } else {
+        result = await executeQueryGetAll(query, idUser);
+    }
     if (result.rows.length === 0) {
         return null;
     }
@@ -25,4 +32,49 @@ export async function getUserById(idUser) {
         identityDocument, birthDate, phone, address, registrationDate,
         userStatus, role
     };
+}
+
+// Función que se utiliza para desactivar un usuario
+export async function deactivateUser(idUser) {
+    const query = `
+    UPDATE CENTRO_EVENTOS.PERSONAS
+    SET ESTADO = 'I'
+    WHERE ID_PERSONA = :idUser
+    `;
+    const result = await executeQueryGetAll(query, idUser, { autoCommit: true });
+    return result.rowsAffected > 0;
+
+
+}
+
+// Función utilizada para actualizar un usuario
+export async function updateUser(values) {
+    const query = `
+      UPDATE CENTRO_EVENTOS.PERSONAS SET
+        CORREO_ELECTRONICO = :email,
+        PRIMER_NOMBRE = :firstName,
+        SEGUNDO_NOMBRE = :middleName,
+        PRIMER_APELLIDO = :lastName1,
+        SEGUNDO_APELLIDO = :lastName2,
+        DOCUMENTO_IDENTIDAD = :documentId,
+        FECHA_NACIMIENTO = TO_DATE(:birthDate, 'DD-MM-YYYY'),
+        TELEFONO_CONTACTO = :phone,
+        DIRECCION_RESIDENCIA = :address
+      WHERE ID_PERSONA = :idUser
+    `;
+
+    const result = await executeQueryGetAll(query, values, { autoCommit: true });
+    return result.rowsAffected > 0;
+}
+
+
+// Función utilizada para actualizar la contraseña de un usuario
+export async function updateUserPassword(values) {
+    const query = `
+      UPDATE CENTRO_EVENTOS.PERSONAS SET
+        HASH_CONTRASENA = :hash
+      WHERE ID_PERSONA = :idUser
+    `;
+    const result = await executeQueryGetAll(query, values, { autoCommit: true });
+    return result.rowsAffected > 0;
 }
