@@ -1,4 +1,4 @@
-import { executeQuery } from '../config/databaseConfig.js';
+import { executeQueryGetAll } from '../config/databaseConfig.js';
 
 export async function getUserById(idUser) {
     const query = `
@@ -9,7 +9,7 @@ export async function getUserById(idUser) {
     FROM CENTRO_EVENTOS.PERSONAS
     WHERE ID_PERSONA = :idUser
     `;
-    const result = await executeQuery(query, idUser);
+    const result = await executeQueryGetAll(query, idUser);
     if (result.rows.length === 0) {
         return null;
     }
