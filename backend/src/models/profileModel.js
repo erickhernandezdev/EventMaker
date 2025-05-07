@@ -66,3 +66,15 @@ export async function updateUser(values) {
     const result = await executeQuery(query, values, { autoCommit: true });
     return result.rowsAffected > 0;
 }
+
+
+// Función utilizada para actualizar la contraseña de un usuario
+export async function updateUserPassword(values) {
+    const query = `
+      UPDATE CENTRO_EVENTOS.PERSONAS SET
+        HASH_CONTRASENA = :hash
+      WHERE ID_PERSONA = :idUser
+    `;
+    const result = await executeQuery(query, values, { autoCommit: true });
+    return result.rowsAffected > 0;
+}

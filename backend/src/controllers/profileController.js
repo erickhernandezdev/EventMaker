@@ -1,4 +1,4 @@
-import { getUserById, deactivateUser, updateUser } from "../models/profileModel.js";
+import { getUserById, deactivateUser, updateUser, updateUserPassword } from "../models/profileModel.js";
 import { getPasswordHash } from "../models/loginModel.js";
 import bcrypt from "bcrypt";
 import { validateUserInformation } from "../utils/validators.js";
@@ -69,7 +69,7 @@ export async function putUpdateUser(req, res) {
         })) {
             res.status(200).json({ message: "Usuario actualizado correctamente" });
         } else {
-            res.status(500).json({ error: "Error inesperado al actualizar el usuario" });
+            res.status(500).json({ error: "Error inesperado" });
         }
 
     } catch (error) {
@@ -77,3 +77,37 @@ export async function putUpdateUser(req, res) {
     }
 }
 
+// Función que se utiliza para actualizar la contraseña
+export async function putUpdatePassword(req, res) {
+    try {
+        const { currentPassword, newPassword } = req.body;
+        // Validar el formato de la nueva contraseña
+        const passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>+-/])[A-Za-z\d!@#$%^&*(),.?":{}|<>+-/]{8,}$/;
+        if (!passwordRegex.test(newPassword)) {
+            res.status(400).json({ message: "Formato de la nueva contraseña no válido" })
+            return
+        }
+        // Obtener el hash actual del usuario
+        const userInformation = await getPasswordHash({ email: req.user.email })
+        // Verificar contraseña actual
+        const passwordMatch = await bcrypt.compare(currentPassword, userInformation.hash)
+        if (!passwordMatch) {
+            res.status(401).json({ message: "Contraseña actual incorrecta" })
+            return
+        }
+        // Hashear la nueva contraseña
+        const newHash = await bcrypt.hash(newPassword, 10);
+        // Actualizar contraseña en la base de datos
+        const updated = await updateUserPassword({
+            idUser: req.user.idUser,
+            hash: newHash
+        });
+        if (updated) {
+            res.status(200).json({ message: "Contraseña actualizada correctamente" });
+        } else {
+            res.status(500).json({ error: "Error inesperado" });
+        }
+    } catch (error) {
+        res.status(500).json({ error: "Error del servidor", message: error.message });
+    }
+}

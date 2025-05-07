@@ -76,3 +76,14 @@ Content-Type: application/json
   "phone": "11111111",
   "address": "Calle 123 #45-67"
 }
+
+
+### Cambiar la contraseña de un usuario
+POST http://localhost:3000/profile/change_password
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Imp1YW5jYXJsb3M5N0BnbWFpbC5jb20iLCJpZFVzZXIiOjIzLCJyb2xlIjoiQyIsImlhdCI6MTc0NjU4MDI0NSwiZXhwIjoxNzQ2NTg1NjQ1fQ.EObdvnDPeOgtSwlx4Zy_kwHzPOjUwuNRYboWgOprPQg
+Content-Type: application/json
+
+{
+  "currentPassword": "JuanCarlos4+",
+  "newPassword": "newPassword123+"
+}
