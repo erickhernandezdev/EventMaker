@@ -182,6 +182,7 @@ function Register() {
         </Form.Group>
 
         <Form.Group className="mb-3" controlId="formId">
+          <Form.Label>Documento de identidad</Form.Label>
           <Form.Control
             required
             type="text"
