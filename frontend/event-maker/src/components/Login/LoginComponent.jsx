@@ -40,15 +40,15 @@ function Login() {
         role: response.role
       }));
       // TODO: borrar alerta
-      alert("Inicio de sesión exitoso.\nEmail: " + response.email + "\nRol: " + response.role);
+      // alert("Inicio de sesión exitoso.\nEmail: " + response.email + "\nRol: " + response.role);
       // Navegar a la página principal
       // TODO: redireccionar al usuario según el rol 
       if (response.role === 'C') {
         navigate("/")
       } else if (response.role === 'A') {
-        navigate("/")
+        navigate("/admin")
       } else if (response.role === 'S') {
-        navigate("/")
+        navigate("/superuser")
       }
     } catch (error) {
       if (error.response) {
