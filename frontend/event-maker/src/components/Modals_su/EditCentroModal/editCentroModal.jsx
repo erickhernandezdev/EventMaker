@@ -1,12 +1,21 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import "./editCentroModal.css";
 
-const EditCentroModal = ({
-  formData,
-  onChange,
-  onClose,
-  onSave
-}) => {
+const EditCentroModal = ({ entity, onClose, onSave }) => {
+  const [localEntity, setLocalEntity] = useState({ ...entity });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setLocalEntity((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleSave = () => {
+    onSave(localEntity);
+  };
+
   return (
     <div className="edit-modal-overlay">
       <div className="edit-modal-card">
@@ -23,8 +32,8 @@ const EditCentroModal = ({
               type="text"
               id="nombre"
               name="NOMBRE"
-              value={formData.NOMBRE}
-              onChange={onChange}
+              value={localEntity.NOMBRE || ""}
+              onChange={handleChange}
             />
           </div>
           <div className="edit-form-group">
@@ -33,11 +42,11 @@ const EditCentroModal = ({
               type="text"
               id="descripcion"
               name="DESCRIPCION"
-              value={formData.DESCRIPCION}
-              onChange={onChange}
+              value={localEntity.DESCRIPCION || ""}
+              onChange={handleChange}
             />
           </div>
-          <button onClick={onSave} className="edit-save-button">
+          <button onClick={handleSave} className="edit-save-button">
             Guardar
           </button>
         </div>
