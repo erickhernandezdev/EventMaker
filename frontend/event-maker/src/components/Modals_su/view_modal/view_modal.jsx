@@ -2,9 +2,9 @@ import Modal from 'react-bootstrap/Modal';
 import { Button } from 'react-bootstrap';
 import "./view_modal.css"
 
-function ViewModal({ entity, show, handleClose }) {
+function ViewModal({ entity, onClose }) {
     return (
-        <Modal show={show} dialogClassName="modal-90w" onHide={handleClose} backdrop="static" keyboard={false}>
+        <Modal show onHide={onClose} backdrop="static" keyboard={false}>
             <Modal.Header closeButton>
                 <Modal.Title>Detalles del Centro</Modal.Title>
             </Modal.Header>

@@ -1,7 +1,7 @@
 import React from "react";
 import "./EntityCard.css";
 
-const EntityCard = ({ entity, type = "default", onEdit, onDelete }) => {
+const EntityCard = ({ entity, type = "default", onView, onEdit, onDelete }) => {
   return (
     <div className="entity-item">
       <div className="entity-photo">
@@ -21,7 +21,7 @@ const EntityCard = ({ entity, type = "default", onEdit, onDelete }) => {
       </div>
 
       <div className="entity-actions">
-        <button className="btn-add" disabled>
+        <button className="btn-add" onClick={onView}>
           Ver
         </button>
         <button className="btn-edit" onClick={onEdit}>

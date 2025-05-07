@@ -13,6 +13,7 @@ import { updateCentro } from "../../api/centroEventos";
 import EditCentroModal from "../../components/Modals_su/EditCentroModal/editCentroModal";
 import DeleteCentroModal from "../../components/Modals_su/DeleteCentroModal/deleteCentroModal";
 import Add_modal from "../../components/Modals_su/add_modal/add_modal";
+import ViewModal from "../../components/Modals_su/view_modal/view_modal";
 
 // Imágenes de los centros de eventos
 const imagenesCentros = [centroImage1, centroImage2];
@@ -109,6 +110,12 @@ const EntitiesList = () => {
     }
   };
 
+  // Función para abrir el modal de visualización
+  const openViewModal = (centro) => {
+    setSelectedEntity(centro);
+    setViewModalOpen(true);
+  };
+
   // Función para abrir el modal de editar
   const openEditModal = (centro) => {
     setSelectedEntity(centro);
@@ -170,6 +177,7 @@ const EntitiesList = () => {
                 key={item.id}
                 entity={item}
                 type={entitie}
+                onView={() => openViewModal(item)}
                 onEdit={() => openEditModal(item)}
                 onDelete={() => openDeleteModal(item)}
               />
@@ -220,6 +228,12 @@ const EntitiesList = () => {
         <Add_modal
           onClose={() => setAddModalOpen(false)}
           onCreate={handleCrearCentro}
+        />
+      )}
+      {ViewModalOpen && SelectedEntity && (
+        <ViewModal
+          entity={SelectedEntity}
+          onClose={() => setViewModalOpen(false)}
         />
       )}
     </div>
