@@ -1,18 +1,24 @@
-import { useState } from 'react';
+import { useForm } from 'react-hook-form';
 import Modal from 'react-bootstrap/Modal';
 import { Button, Form } from 'react-bootstrap';
 import "./add_modal.css";
 
 function Add_modal({ onClose, onCreate }) {
-  const [nombre, setNombre] = useState('');
-  const [descripcion, setDescripcion] = useState('');
-  const [distrito, setDistrito] = useState('');
+  const {
+    // Registra cada campo del formulario
+    register,
+    // Maneja la validación del formulario
+    handleSubmit,
+    // Maneja el estado del formulario
+    formState: { errors, isSubmitted }
+  } = useForm();
 
-  const handleSubmit = async () => {
+  // Maneja el evento de envío del formulario
+  const onSubmit = async (data) => {
     const nuevoCentro = {
-      NOMBRE: nombre,
-      DESCRIPCION: descripcion,
-      ID_DISTRITO: distrito,
+      NOMBRE: data.nombre,
+      DESCRIPCION: data.descripcion,
+      ID_DISTRITO: data.distrito,
       ID_PERSONA: 1
     };
     await onCreate(nuevoCentro);
@@ -24,16 +30,28 @@ function Add_modal({ onClose, onCreate }) {
       <Modal.Header closeButton>
         <Modal.Title>Añadir Centro</Modal.Title>
       </Modal.Header>
+
       <Modal.Body>
-        <Form className='full-form'>
+        <Form className="full-form" onSubmit={handleSubmit(onSubmit)} noValidate>
           <Form.Group controlId="nombre">
             <Form.Label>Nombre</Form.Label>
             <Form.Control
               type="text"
-              value={nombre}
-              onChange={(e) => setNombre(e.target.value)}
               placeholder="Ingrese el nombre del centro"
+              {...register("nombre", {
+                required: "Se requiere un nombre.",
+                pattern: {
+                  value: /^[a-zA-Z0-9 ]{8,20}$/,
+                  message: "Debe tener entre 8 y 20 caracteres alfanuméricos."
+                }
+              })}
+              isInvalid={isSubmitted && !!errors.nombre}
             />
+            {isSubmitted && errors.nombre && (
+              <Form.Text className="text-danger">
+                {errors.nombre.message}
+              </Form.Text>
+            )}
           </Form.Group>
 
           <Form.Group controlId="descripcion" className="mt-3">
@@ -41,20 +59,38 @@ function Add_modal({ onClose, onCreate }) {
             <Form.Control
               as="textarea"
               rows={3}
-              value={descripcion}
-              onChange={(e) => setDescripcion(e.target.value)}
               placeholder="Ingrese una descripción"
+              {...register("descripcion", {
+                required: "Se requiere una descripción."
+              })}
+              isInvalid={isSubmitted && !!errors.descripcion}
             />
+            {isSubmitted && errors.descripcion && (
+              <Form.Text className="text-danger">
+                {errors.descripcion.message}
+              </Form.Text>
+            )}
           </Form.Group>
 
           <Form.Group controlId="distrito" className="mt-3">
             <Form.Label>ID Distrito</Form.Label>
             <Form.Control
               type="text"
-              value={distrito}
-              onChange={(e) => setDistrito(e.target.value)}
               placeholder="Ingrese el ID del distrito"
+              {...register("distrito", {
+                required: "Se requiere el ID del distrito.",
+                pattern: {
+                  value: /^[0-9]+$/,
+                  message: "Debe ser un número válido."
+                }
+              })}
+              isInvalid={isSubmitted && !!errors.distrito}
             />
+            {isSubmitted && errors.distrito && (
+              <Form.Text className="text-danger">
+                {errors.distrito.message}
+              </Form.Text>
+            )}
           </Form.Group>
         </Form>
       </Modal.Body>
@@ -63,7 +99,7 @@ function Add_modal({ onClose, onCreate }) {
         <Button variant="secondary" onClick={onClose}>
           Cancelar
         </Button>
-        <Button variant="primary" onClick={handleSubmit}>
+        <Button variant="primary" onClick={() => document.querySelector('form').requestSubmit()}>
           Crear
         </Button>
       </Modal.Footer>
