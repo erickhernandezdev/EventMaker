@@ -121,15 +121,17 @@ function Profile() {
       {/* Left Panel with options of the actions */}
       <Container fluid>
         <Row>
-          <Col md={3} className="sidebar">
+          <Col md={3} className="sidebar mt-3">
             <ListGroup variant="flush">
               <ListGroup.Item action onClick={() => setView('info')}>Información General</ListGroup.Item>
               <ListGroup.Item action onClick={() => setView('edit')}>Editar Perfil</ListGroup.Item>
+              <ListGroup.Item action onClick={() => setView('changePassword')}>Cambiar Contraseña</ListGroup.Item>
               <ListGroup.Item action onClick={() => setView('delete')}>Eliminar cuenta</ListGroup.Item>
               <ListGroup.Item action onClick={() => setView('logout')}>Cerrar sesión</ListGroup.Item>
             </ListGroup>
           </Col>
           <Col md={9}>
+            {/* Vista del perfil de usuario */}
             {view === 'info' && (
               <Form
                 style={{
@@ -279,10 +281,28 @@ function Profile() {
 
               </Form>
             )}
+
+            {/* Vista de cerrar sesión */}
+            {view === 'logout' && (
+              <Container className=" w-80 p-4 bg-light rounded shadow-sm mt-3 mb-5">
+                <p>¿Deseas cerrar sesión?</p>
+                <Button
+                  variant="secondary"
+                  onClick={() => {
+                    localStorage.removeItem("authData");
+                    navigate("/login");
+                  }}
+                >
+                  Aceptar
+                </Button>
+              </Container>
+
+            )}
+
           </Col>
         </Row>
       </Container>
-    </div>
+    </div >
   );
 }
 
