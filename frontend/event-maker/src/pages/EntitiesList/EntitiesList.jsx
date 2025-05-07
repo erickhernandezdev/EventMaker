@@ -10,6 +10,8 @@ import { getAllCentros } from "../../api/centroEventos";
 import { insertCentro } from "../../api/centroEventos";
 import { deleteCentro } from "../../api/centroEventos";
 import { updateCentro } from "../../api/centroEventos";
+import EditCentroModal from "../../components/Modals_su/EditCentroModal/editCentroModal";
+import DeleteCentroModal from "../../components/Modals_su/DeleteCentroModal/deleteCentroModal";
 
 // Imágenes de los centros de eventos
 const imagenesCentros = [centroImage1, centroImage2];
@@ -201,69 +203,20 @@ const EntitiesList = () => {
       {/* Modal de edición */}
       {/* Se muestra si EditModalOpen es verdadero */}
       {EditModalOpen && (
-        <div className="edit-modal-overlay">
-          <div className="edit-modal-card">
-            <div className="edit-modal-header">
-              <h2>Modificar centro</h2>
-              <button
-                className="edit-close-button"
-                onClick={() => setEditModalOpen(false)}
-              >
-                ×
-              </button>
-            </div>
-            <div className="edit-modal-form">
-              <div className="edit-form-group">
-                <label htmlFor="nombre">Nombre</label>
-                <input
-                  type="text"
-                  id="nombre"
-                  name="NOMBRE"
-                  value={EditFormData.NOMBRE}
-                  onChange={handleEditChange}
-                />
-              </div>
-              <div className="edit-form-group">
-                <label htmlFor="descripcion">Descripción</label>
-                <input
-                  type="text"
-                  id="descripcion"
-                  name="DESCRIPCION"
-                  value={EditFormData.DESCRIPCION}
-                  onChange={handleEditChange}
-                />
-              </div>
-              <button onClick={handleEditSave} className="edit-save-button">
-                Guardar
-              </button>
-            </div>
-          </div>
-        </div>
+        <EditCentroModal
+          formData={EditFormData}
+          onChange={handleEditChange}
+          onClose={() => setEditModalOpen(false)}
+          onSave={handleEditSave}
+        />
       )}
       {/* Modal de eliminación */}
       {/* Se muestra si DeleteModalOpen es verdadero */}
       {DeleteModalOpen && (
-        <div className="delete-modal-overlay">
-          <div className="delete-modal-card">
-            <h2 className="delete-modal-title">
-              Seguro que desea eliminar el centro?
-            </h2>
-            <div className="delete-modal-buttons">
-              <button
-                className="delete-modal-button"
-                onClick={() => setDeleteModalOpen(false)}
-              >
-                No
-              </button>
-              <button
-                className="delete-modal-button"
-                onClick={handleDeleteConfirm}
-              >
-                Sí
-              </button>
-            </div>
-          </div>
-        </div>
+        <DeleteCentroModal
+          onClose={() => setDeleteModalOpen(false)}
+          onConfirm={handleDeleteConfirm}
+        />
       )}
     </div>
   );
