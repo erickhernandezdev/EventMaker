@@ -43,4 +43,26 @@ export async function deactivateUser(idUser) {
     `;
     const result = await executeQuery(query, idUser, { autoCommit: true });
     return result.rowsAffected > 0;
+
+
+}
+
+// Función utilizada para actualizar un usuario
+export async function updateUser(values) {
+    const query = `
+      UPDATE CENTRO_EVENTOS.PERSONAS SET
+        CORREO_ELECTRONICO = :email,
+        PRIMER_NOMBRE = :firstName,
+        SEGUNDO_NOMBRE = :middleName,
+        PRIMER_APELLIDO = :lastName1,
+        SEGUNDO_APELLIDO = :lastName2,
+        DOCUMENTO_IDENTIDAD = :documentId,
+        FECHA_NACIMIENTO = TO_DATE(:birthDate, 'DD-MM-YYYY'),
+        TELEFONO_CONTACTO = :phone,
+        DIRECCION_RESIDENCIA = :address
+      WHERE ID_PERSONA = :idUser
+    `;
+
+    const result = await executeQuery(query, values, { autoCommit: true });
+    return result.rowsAffected > 0;
 }

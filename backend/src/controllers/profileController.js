@@ -1,6 +1,7 @@
-import { getUserById, deactivateUser } from "../models/profileModel.js";
+import { getUserById, deactivateUser, updateUser } from "../models/profileModel.js";
 import { getPasswordHash } from "../models/loginModel.js";
 import bcrypt from "bcrypt";
+import { validateUserInformation } from "../utils/validators.js";
 
 // Función que se usa para obtener la información del usuario
 export async function getProfile(req, res) {
@@ -30,8 +31,49 @@ export async function putDeactivateUser(req, res) {
         } else {
             res.status(500).json({ error: "Error inesperado" })
         }
+    } catch (error) {
+        res.status(500).json({ error: "Error del servidor", message: error.message });
+    }
+}
+
+
+export async function putUpdateUser(req, res) {
+    try {
+        const {
+            password, email, firstName, middleName,
+            lastName1, lastName2, documentId, birthDate,
+            phone, address
+        } = req.body;
+        // Validar el formato de los datos antes de verificar contraseña
+        const dataFormat = validateUserInformation({
+            password: "Formato123+", email, firstName, middleName, lastName1,
+            lastName2, documentId, birthDate, phone, address, role: 'C'
+        }, 'C'); // 'U' para operación de actualización
+        if (dataFormat !== "valid") {
+            res.status(400).json({ message: "Datos con formato no válido", details: dataFormat });
+            return;
+        }
+        // Obtener el hash asociada al correo 
+        const userInformation = await getPasswordHash({ email: req.user.email });
+        // Verificar que la contraseña actual sea correcta
+        if (!(await bcrypt.compare(password, userInformation.hash))) {
+            res.status(401).json({ message: "Contraseña incorrecta" });
+            return;
+        }
+        // Ejecutar la actualización
+        if (await updateUser({
+            idUser: req.user.idUser,
+            email, firstName, middleName,
+            lastName1, lastName2, documentId,
+            birthDate, phone, address
+        })) {
+            res.status(200).json({ message: "Usuario actualizado correctamente" });
+        } else {
+            res.status(500).json({ error: "Error inesperado al actualizar el usuario" });
+        }
 
     } catch (error) {
         res.status(500).json({ error: "Error del servidor", message: error.message });
     }
 }
+

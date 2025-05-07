@@ -37,7 +37,7 @@ Content-Type: application/json
 
 ### Obtener perfil de usuario (agregar un token válido, siempre se escribe `Bearer` antes del token)
 get http://localhost:3000/profile
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Imp1YW5jYXJsb3MxOTkyQGdtYWlsLmNvbSIsImlkVXNlciI6MTYsInJvbGUiOiJBIiwiaWF0IjoxNzQ2NTU2MTQ5LCJleHAiOjE3NDY1NjE1NDl9.kDdhrdxpzBJ9rOSVvrb3xsq3ZVMCFIBstx6gh8bvQxM
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Imp1YW5jYXJsb3M5N0BnbWFpbC5jb20iLCJpZFVzZXIiOjIzLCJyb2xlIjoiQyIsImlhdCI6MTc0NjU3ODUxMCwiZXhwIjoxNzQ2NTgzOTEwfQ.mGppTmboO_l3LmYQAiF9WeseF0Iwcpb32-yL62b1vd8
 
 
 ### Obtener la lista de clientes, se necesita permisos de administrador
@@ -47,14 +47,32 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Imp1YW5jY
 
 ### Obtener un perfil en especifico 
 get http://localhost:3000/clients/15
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Imp1YW5jYXJsb3MxOTkyQGdtYWlsLmNvbSIsImlkVXNlciI6MTYsInJvbGUiOiJBIiwiaWF0IjoxNzQ2NTU2MTQ5LCJleHAiOjE3NDY1NjE1NDl9.kDdhrdxpzBJ9rOSVvrb3xsq3ZVMCFIBstx6gh8bvQxM
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Imp1YW5jYXJsb3M5N0BnbWFpbC5jb20iLCJpZFVzZXIiOjIzLCJyb2xlIjoiQyIsImlhdCI6MTc0NjU3ODUxMCwiZXhwIjoxNzQ2NTgzOTEwfQ.mGppTmboO_l3LmYQAiF9WeseF0Iwcpb32-yL62b1vd8
 
 
 ### Desactivar un usuario
 POST http://localhost:3000/profile/deactivate
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Imp1YW5jYXJsb3MyMDAwQGdtYWlsLmNvbSIsImlkVXNlciI6MTgsInJvbGUiOiJDIiwiaWF0IjoxNzQ2NTY3OTE0LCJleHAiOjE3NDY1NzMzMTR9.eUAwabXqUWQiOrBoLiKhBztGqnbfeXfOQTAaSYBIIco
 Content-Type: application/json
- 
 {
   "password": "JuanCarlos4+"
+}
+
+
+### Modificar un usuario
+POST http://localhost:3000/profile/modify
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Imp1YW5jYXJsb3M5N0BnbWFpbC5jb20iLCJpZFVzZXIiOjIzLCJyb2xlIjoiQyIsImlhdCI6MTc0NjU3ODUxMCwiZXhwIjoxNzQ2NTgzOTEwfQ.mGppTmboO_l3LmYQAiF9WeseF0Iwcpb32-yL62b1vd8
+Content-Type: application/json
+
+{
+  "password": "JuanCarlos4+",
+  "email": "juancarlos97@gmail.com",
+  "firstName": "Juan",
+  "middleName": "Carlos",
+  "lastName1": "Pérez",
+  "lastName2": "Ramírez",
+  "documentId": "123456789",
+  "birthDate": "01-01-1990",
+  "phone": "11111111",
+  "address": "Calle 123 #45-67"
 }
