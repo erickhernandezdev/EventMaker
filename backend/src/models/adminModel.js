@@ -5,7 +5,7 @@ export async function getAdminsModel() {
   // Se establece conexión con la base de datos
   const connection = await getConnection();
   // Consulta SQL que queremos ejecutar
-  const query = "SELECT * FROM AdminS_EVENTOS";
+  const query = "SELECT * FROM PERSONAS WHERE ID_ROL_USUARIO = 1";
   console.log("LLEGO LA SOLICITUD");
   // 'executeQuery' se encarga de enviar la consulta a la base de datos
   const result = await executeQuery(query);
@@ -29,16 +29,28 @@ export async function addAdminModel(datosAdmin) {
   const connection = await getConnection();
   // Consulta SQL que queremos ejecutar
   const query = `
-    INSERT INTO AdminS_EVENTOS (NOMBRE, DESCRIPCION, ID_DISTRITO, ID_PERSONA)
-    VALUES (:1, :2, :3, :4)
+    INSERT INTO AdminS_EVENTOS (CORREO_ELECTRONICO, HASH_CONTRASENA, PRIMER_NOMBRE, 
+    SEGUNDO_NOMBRE, PRIMER_APELLIDO, SEGUNDO_APELLIDO, DOCUMENTO_IDENTIDAD, 
+    FECHA_NACIMIENTO, TELEFONO_CONTACTO, DIRECCION_RESIDENCIA, FECHA_REGISTRO, 
+    ESTADO, ID_ROL_USUARIO)
+    VALUES (:1, :2, :3, :4, :5, :6, :7, :8, :9, :10, :11, :12, :13)
   `;
 
   // Aquí pasamos los valores que se reciben desde el frontend
   const params = [
-    datosAdmin.NOMBRE,
-    datosAdmin.DESCRIPCION,
-    datosAdmin.ID_DISTRITO,
-    datosAdmin.ID_PERSONA,
+    datosAdmin.CORREO_ELECTRONICO,
+    datosAdmin.HASH_CONTRASENA,
+    datosAdmin.PRIMER_NOMBRE,
+    datosAdmin.SEGUNDO_NOMBRE,
+    datosAdmin.PRIMER_APELLIDO,
+    datosAdmin.SEGUNDO_APELLIDO,
+    datosAdmin.DOCUMENTO_IDENTIDAD,
+    datosAdmin.FECHA_NACIMIENTO,
+    datosAdmin.TELEFONO_CONTACTO,
+    datosAdmin.DIRECCION_RESIDENCIA,
+    datosAdmin.FECHA_REGISTRO,
+    datosAdmin.ESTADO,
+    datosAdmin.ID_ROL_USUARIO,
   ];
 
   console.log("LLEGO LA SOLICITUD");
