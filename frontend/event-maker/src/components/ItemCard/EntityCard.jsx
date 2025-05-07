@@ -1,10 +1,7 @@
 import React from "react";
-import ViewModal from "../Modals/ModalView/ModalView.jsx";
-import EditModal from "../Modals/ModalEdit/ModalEdit.jsx";
-import DeleteModal from "../Modals/ModalDelete/ModalDelete.jsx";
 import "./EntityCard.css";
 
-const EntityCard = ({ entity, type = "default", updateEntity}) => {
+const EntityCard = ({ entity, type = "default", onView, onEdit, onDelete }) => {
   return (
     <div className="entity-item">
       <div className="entity-photo">
@@ -22,19 +19,19 @@ const EntityCard = ({ entity, type = "default", updateEntity}) => {
           </>
         )}
       </div>
-      
+
       <div className="entity-actions">
-         {/* Mostrar boton de visualizacion solo para salas */}
-         {(type === "salas") && ( <ViewModal entity={entity} type={type}/>)}
-
-        <EditModal entity={entity} updateEntity={updateEntity} />
-        <DeleteModal entity={entity} type={type}/>
+        <button className="btn-add" onClick={onView}>
+          Ver
+        </button>
+        <button className="btn-edit" onClick={onEdit}>
+          Editar
+        </button>
+        <button className="btn-delete" onClick={onDelete}>
+          Eliminar
+        </button>
       </div>
-
-     
-    </div>
-
-
+      </div>
   );
 };
 
