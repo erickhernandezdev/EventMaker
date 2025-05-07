@@ -4,8 +4,9 @@ import { getConnection, executeQuery } from "../config/databaseConfig.js";
 export async function getAdminsModel() {
   // Se establece conexión con la base de datos
   const connection = await getConnection();
+  
   // Consulta SQL que queremos ejecutar
-  const query = "SELECT * FROM PERSONAS WHERE ID_ROL_USUARIO = 1";
+  const query = "SELECT * FROM PERSONAS WHERE ID_ROL_USUARIO = 'A'";
   console.log("LLEGO LA SOLICITUD");
   // 'executeQuery' se encarga de enviar la consulta a la base de datos
   const result = await executeQuery(query);
@@ -27,14 +28,29 @@ export async function getAdminsModel() {
 export async function addAdminModel(datosAdmin) {
   // Se establece conexión con la base de datos
   const connection = await getConnection();
+
+  // Verificamos si ya existe un usuario con el mismo correo
+  const checkQuery = `SELECT COUNT(*) AS TOTAL FROM PERSONAS WHERE CORREO_ELECTRONICO = :1`;
+  const checkResult = await connection.execute(checkQuery, [datosAdmin.CORREO_ELECTRONICO]);
+
+  const total = checkResult.rows[0][0];
+  if (total > 0) {
+    await connection.close();
+    throw new Error("Ya existe una persona registrada con ese correo electrónico.");
+  }
+
   // Consulta SQL que queremos ejecutar
   const query = `
-    INSERT INTO AdminS_EVENTOS (CORREO_ELECTRONICO, HASH_CONTRASENA, PRIMER_NOMBRE, 
+    INSERT INTO PERSONAS (CORREO_ELECTRONICO, HASH_CONTRASENA, PRIMER_NOMBRE, 
     SEGUNDO_NOMBRE, PRIMER_APELLIDO, SEGUNDO_APELLIDO, DOCUMENTO_IDENTIDAD, 
     FECHA_NACIMIENTO, TELEFONO_CONTACTO, DIRECCION_RESIDENCIA, FECHA_REGISTRO, 
     ESTADO, ID_ROL_USUARIO)
     VALUES (:1, :2, :3, :4, :5, :6, :7, :8, :9, :10, :11, :12, :13)
   `;
+
+  // Asegúrate de convertir las fechas de string ISO a objetos Date
+  const fechaNacimiento = new Date(datosAdmin.FECHA_NACIMIENTO);
+  const fechaRegistro = new Date(datosAdmin.FECHA_REGISTRO);
 
   // Aquí pasamos los valores que se reciben desde el frontend
   const params = [
@@ -45,15 +61,15 @@ export async function addAdminModel(datosAdmin) {
     datosAdmin.PRIMER_APELLIDO,
     datosAdmin.SEGUNDO_APELLIDO,
     datosAdmin.DOCUMENTO_IDENTIDAD,
-    datosAdmin.FECHA_NACIMIENTO,
+    fechaNacimiento,
     datosAdmin.TELEFONO_CONTACTO,
     datosAdmin.DIRECCION_RESIDENCIA,
-    datosAdmin.FECHA_REGISTRO,
+    fechaRegistro,
     datosAdmin.ESTADO,
     datosAdmin.ID_ROL_USUARIO,
   ];
 
-  console.log("LLEGO LA SOLICITUD");
+  console.log("LLEGO LA SOLICITUD query");
   // 'executeQuery' se encarga de enviar la consulta a la base de datos
   await executeQuery(query, params);
 
@@ -88,8 +104,25 @@ export async function updateAdminModel(idAdmin, nuevosDatos) {
     WHERE ID_PERSONA = :14
   `;
 
+  const fechaNacimiento = new Date(nuevosDatos.FECHA_NACIMIENTO);
+  const fechaRegistro = new Date(nuevosDatos.FECHA_REGISTRO);
+
   // Aquí pasamos los nuevos datos que se reciben desde el frontend
-  const values = [nuevosDatos.NOMBRE, nuevosDatos.DESCRIPCION, idAdmin];
+  const values= [
+    nuevosDatos.CORREO_ELECTRONICO,
+    nuevosDatos.HASH_CONTRASENA,
+    nuevosDatos.PRIMER_NOMBRE,
+    nuevosDatos.SEGUNDO_NOMBRE,
+    nuevosDatos.PRIMER_APELLIDO,
+    nuevosDatos.SEGUNDO_APELLIDO,
+    nuevosDatos.DOCUMENTO_IDENTIDAD,
+    fechaNacimiento,
+    nuevosDatos.TELEFONO_CONTACTO,
+    nuevosDatos.DIRECCION_RESIDENCIA,
+    fechaRegistro,
+    nuevosDatos.ESTADO,
+    nuevosDatos.ID_PERSONA,
+  ];
 
   // 'executeQuery' se encarga de enviar la consulta a la base de datos
   await executeQuery(query, values);
