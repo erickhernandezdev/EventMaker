@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
-import EntityCard from "../../components/ItemCardPrueba/EntityCardPrueba";
+import EntityCard from "../../components/ItemCard/EntityCard";
 import "./EntitiesList.css";
 import adminImage1 from "../../assets/imgs/adminPlaceholder.jpeg";
 import adminImage2 from "../../assets/imgs/admin2Placeholder.jpg";
@@ -22,6 +22,17 @@ const EntitiesList = () => {
   // Estado para controlar la carga de datos
   // Se inicializa en true para mostrar un mensaje de carga
   const [loading, setLoading] = useState(true);
+  // Estado para controlar la apertura del modal de edición
+  const [EditModalOpen, setEditModalOpen] = useState(false);
+  // Estado para controlar la apertura del modal de eliminación
+  const [DeleteModalOpen, setDeleteModalOpen] = useState(false);
+  // Estado para almacenar los datos del formulario de edición
+  const [EditFormData, setEditFormData] = useState({
+    NOMBRE: "",
+    DESCRIPCION: "",
+  });
+  // Estado para almacenar la entidad seleccionada para editar o eliminar
+  const [SelectedEntity, setSelectedEntity] = useState(null);
 
   // Define cuántos elementos se deben mostrar por página
   const itemsPerPage = 4;
@@ -47,6 +58,7 @@ const EntitiesList = () => {
           const centrosConImagen = data
             .map((centro, index) => ({
               ...centro,
+              id: centro.ID_CENTRO_EVENTOS,
               photo: imagenesCentros[index % imagenesCentros.length],
               name: centro.NOMBRE,
             }))
@@ -65,7 +77,7 @@ const EntitiesList = () => {
   // y cada vez que cambia la entidad seleccionada
   useEffect(() => {
     fetchData();
-  }, []);
+  }, [entitie]);
 
   // Calcula el índice del último elemento que se mostrará en la página actual
   const indexOfLast = currentPage * itemsPerPage;
@@ -95,30 +107,47 @@ const EntitiesList = () => {
     } catch (error) {
       console.error("Error al agregar centro:", error);
     }
-    /*
-    // Código para actualizar un centro de eventos
+  };
+
+  // Función para abrir el modal de editar
+  const openEditModal = (centro) => {
+    setSelectedEntity(centro);
+    setEditFormData({ NOMBRE: centro.NOMBRE, DESCRIPCION: centro.DESCRIPCION });
+    setEditModalOpen(true);
+  };
+
+  // Función para abrir el modal de eliminación
+  const openDeleteModal = (centro) => {
+    setSelectedEntity(centro);
+    setDeleteModalOpen(true);
+  };
+
+  // Función para manejar el cambio en los campos del formulario de edición
+  // Se actualiza el estado del formulario con los nuevos valores
+  const handleEditChange = (e) => {
+    setEditFormData({ ...EditFormData, [e.target.name]: e.target.value });
+  };
+
+  // Función para manejar el guardado de los cambios en el modal de edición
+  const handleEditSave = async () => {
     try {
-      const idCentro = 2;
-
-      const nuevosDatos = {
-        NOMBRE: "Nombre despues de update",
-        DESCRIPCION: "Descripción actualizada",
-      };
-
-      const resultado = await updateCentro(idCentro, nuevosDatos);
-      console.log("Centro actualizado con éxito:", resultado);
+      await updateCentro(SelectedEntity.ID_CENTRO_EVENTOS, EditFormData);
+      setEditModalOpen(false);
+      fetchData();
     } catch (error) {
       console.error("Error al actualizar centro:", error);
     }
-*/
-    /*
-    // Código para eliminar un centro
+  };
+
+  // Función para manejar la confirmación de eliminación
+  const handleDeleteConfirm = async () => {
     try {
-      await deleteCentro(18);
+      await deleteCentro(SelectedEntity.ID_CENTRO_EVENTOS);
+      setDeleteModalOpen(false);
+      fetchData();
     } catch (error) {
-      console.error("Error al eliminar centro:", error);
+      console.error("Error al actualizar centro:", error);
     }
-    */
   };
 
   return (
@@ -138,9 +167,11 @@ const EntitiesList = () => {
           <div className="entity-list">
             {currentItems.map((item) => (
               <EntityCard
-                key={item.ID_CENTRO_EVENTOS}
+                key={item.id}
                 entity={item}
                 type={entitie}
+                onEdit={() => openEditModal(item)}
+                onDelete={() => openDeleteModal(item)}
               />
             ))}
           </div>
@@ -165,6 +196,74 @@ const EntitiesList = () => {
             </button>
           </div>
         </>
+      )}
+      {/* Modales para editar y eliminar */}
+      {/* Modal de edición */}
+      {/* Se muestra si EditModalOpen es verdadero */}
+      {EditModalOpen && (
+        <div className="edit-modal-overlay">
+          <div className="edit-modal-card">
+            <div className="edit-modal-header">
+              <h2>Modificar centro</h2>
+              <button
+                className="edit-close-button"
+                onClick={() => setEditModalOpen(false)}
+              >
+                ×
+              </button>
+            </div>
+            <div className="edit-modal-form">
+              <div className="edit-form-group">
+                <label htmlFor="nombre">Nombre</label>
+                <input
+                  type="text"
+                  id="nombre"
+                  name="NOMBRE"
+                  value={EditFormData.NOMBRE}
+                  onChange={handleEditChange}
+                />
+              </div>
+              <div className="edit-form-group">
+                <label htmlFor="descripcion">Descripción</label>
+                <input
+                  type="text"
+                  id="descripcion"
+                  name="DESCRIPCION"
+                  value={EditFormData.DESCRIPCION}
+                  onChange={handleEditChange}
+                />
+              </div>
+              <button onClick={handleEditSave} className="edit-save-button">
+                Guardar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* Modal de eliminación */}
+      {/* Se muestra si DeleteModalOpen es verdadero */}
+      {DeleteModalOpen && (
+        <div className="delete-modal-overlay">
+          <div className="delete-modal-card">
+            <h2 className="delete-modal-title">
+              Seguro que desea eliminar el centro?
+            </h2>
+            <div className="delete-modal-buttons">
+              <button
+                className="delete-modal-button"
+                onClick={() => setDeleteModalOpen(false)}
+              >
+                No
+              </button>
+              <button
+                className="delete-modal-button"
+                onClick={handleDeleteConfirm}
+              >
+                Sí
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );
