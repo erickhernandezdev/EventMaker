@@ -6,10 +6,17 @@ import adminImage1 from "../../assets/imgs/adminPlaceholder.jpeg";
 import adminImage2 from "../../assets/imgs/admin2Placeholder.jpg";
 import centroImage1 from "../../assets/imgs/background.jpg";
 import centroImage2 from "../../assets/imgs/background0.jpg";
+
 import { getAllCentros } from "../../api/centroEventos";
 import { insertCentro } from "../../api/centroEventos";
 import { deleteCentro } from "../../api/centroEventos";
 import { updateCentro } from "../../api/centroEventos";
+
+import { getAllAdmins} from "../../api/administradores.js"
+import { insertAdmin} from "../../api/administradores.js"
+import { deleteAdmin} from "../../api/administradores.js"
+import { updateAdmin} from "../../api/administradores.js"
+
 import EditCentroModal from "../../components/Modals_su/EditCentroModal/editCentroModal";
 import DeleteCentroModal from "../../components/Modals_su/DeleteCentroModal/deleteCentroModal";
 import Add_modal from "../../components/Modals_su/add_modal/add_modal";
@@ -17,6 +24,7 @@ import ViewModal from "../../components/Modals_su/view_modal/view_modal";
 
 // Imágenes de los centros de eventos
 const imagenesCentros = [centroImage1, centroImage2];
+const imagenesAdministradores = [adminImage1, adminImage2];
 
 const EntitiesList = () => {
   // Extrae el parámetro entitie de la URL
@@ -73,6 +81,43 @@ const EntitiesList = () => {
             // Se ordenan los centros por ID_CENTRO_EVENTOS
             .sort((a, b) => a.ID_CENTRO_EVENTOS - b.ID_CENTRO_EVENTOS);
           setEntities(centrosConImagen);
+        }
+      } else if (entitie == "administradores"){
+        
+        const dataAdmin = {
+          CORREO_ELECTRONICO: "admni1ZZZ@correo.com",
+          HASH_CONTRASENA: "hasheddd_password",
+          PRIMER_NOMBRE: "Pedro",
+          SEGUNDO_NOMBRE: "Carloss",
+          PRIMER_APELLIDO: "Pérezz",
+          SEGUNDO_APELLIDO: "Gómezz",
+          DOCUMENTO_IDENTIDAD: "99342050",
+          FECHA_NACIMIENTO: new Date("1990-02-01"),
+          TELEFONO_CONTACTO: "08888800",
+          DIRECCION_RESIDENCIA: "San José, Costa Rica",
+          FECHA_REGISTRO: new Date("2024-01-01T19:21:12"),
+          ESTADO: 'A',
+          ID_ROL_USUARIO: 'A',
+          ID_PERSONA: 41
+        };
+
+        const addData = await updateAdmin(dataAdmin);
+        const data = await getAllAdmins();
+        // Si no hay datos, se establece un array vacío
+        if (data.length === 0) {
+          setEntities([]);
+        } else {
+          // Si hay datos, se asignan las imágenes a los centros
+          const administradoresConImagen = data
+            .map((admin, index) => ({
+              ...admin,
+              id: admin.ID_PERSONA,
+              photo: imagenesAdministradores[index % imagenesAdministradores.length],
+              name: admin.NOMBRE,
+            }))
+            // Se ordenan los centros por ID_CENTRO_EVENTOS
+            .sort((a, b) => a.ID_PERSONA - b.ID_PERSONA);
+          setEntities(administradoresConImagen);
         }
       }
     } catch (error) {
