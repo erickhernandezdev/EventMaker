@@ -20,6 +20,9 @@ function Profile() {
   const [phone, setPhone] = useState('');
   const [birthDate, setBirthDate] = useState('');
   const [address, setAddress] = useState('');
+  // para saber en que vista estamos
+  const [view, setView] = useState('info');
+
 
   // Para mostrar un simbolo de "cargando" mientras el API responde
   const [loading, setLoading] = useState(false);
@@ -37,14 +40,15 @@ function Profile() {
         try {
           setLoading(true);
           const result = await getProfile(authData.jwt);
+          console.log(result)
 
           // Llenar los estados con la data recibida
           setFirstName(result.profile.firstName || '');
           setMiddleName(result.profile.middleName || '');
-          setLastName1(result.profile.lastName1 || '');
-          setLastName2(result.profile.lastName2 || '');
+          setLastName1(result.profile.lastName || '');
+          setLastName2(result.profile.secondLastName || '');
           setEmail(result.profile.email || '');
-          setDocumentId(result.profile.documentId || '');
+          setDocumentId(result.profile.identityDocument || '');
           setPhone(result.profile.phone || '');
 
           const varBirth = formatDate(result.profile.birthDate);
@@ -119,153 +123,162 @@ function Profile() {
         <Row>
           <Col md={3} className="sidebar">
             <ListGroup variant="flush">
-              <ListGroup.Item action href="#informacion">Información General</ListGroup.Item>
-              <ListGroup.Item action href="edit">Editar Perfil</ListGroup.Item>
-              <ListGroup.Item action href="#eliminar">Eliminar cuenta</ListGroup.Item>
-              <ListGroup.Item action href="#cerrar-sesion">Cerrar sesión</ListGroup.Item>
+              <ListGroup.Item action onClick={() => setView('info')}>Información General</ListGroup.Item>
+              <ListGroup.Item action onClick={() => setView('edit')}>Editar Perfil</ListGroup.Item>
+              <ListGroup.Item action onClick={() => setView('delete')}>Eliminar cuenta</ListGroup.Item>
+              <ListGroup.Item action onClick={() => setView('logout')}>Cerrar sesión</ListGroup.Item>
             </ListGroup>
           </Col>
           <Col md={9}>
-            <Form onSubmit={handleRegister}
-              style={{
-                border: 'none',
-                boxShadow: 'none',
-                background: 'transparent',
-                width: '100%'
-              }}
-            >
-              <Form.Label className="fw-bold fs-3">Mi Cuenta</Form.Label>
+            {view === 'info' && (
+              <Form
+                style={{
+                  border: 'none',
+                  boxShadow: 'none',
+                  background: 'transparent',
+                  width: '100%'
+                }}
+              >
+                <Form.Label className="fw-bold fs-3">Mi Cuenta</Form.Label>
 
-              <Form.Group className="mb-3" controlId="formBasicName1">
-                <Form.Label>Nombre</Form.Label>
-                <Form.Control
-                  required
-                  type="text"
-                  value={firstName}
-                  onChange={(e) => {
-                    setFirstName(e.target.value);
-                    setErrorMessage('');
-                  }}
-                />
-              </Form.Group>
+                <Form.Group className="mb-3" controlId="formBasicName1">
+                  <Form.Label>Nombre</Form.Label>
+                  <Form.Control
+                    required
+                    type="text"
+                    value={firstName}
+                    onChange={(e) => {
+                      setFirstName(e.target.value);
+                      setErrorMessage('');
+                    }}
+                    disabled={true}
+                  />
+                </Form.Group>
 
-              <Form.Group className="mb-3" controlId="formBasicName2">
-                <Form.Label>Segundo nombre</Form.Label>
-                <Form.Control
-                  type="text"
-                  value={middleName}
-                  onChange={(e) => {
-                    setMiddleName(e.target.value);
-                    setErrorMessage('');
-                  }}
-                />
-              </Form.Group>
+                <Form.Group className="mb-3" controlId="formBasicName2">
+                  <Form.Label>Segundo nombre</Form.Label>
+                  <Form.Control
+                    type="text"
+                    value={middleName}
+                    onChange={(e) => {
+                      setMiddleName(e.target.value);
+                      setErrorMessage('');
+                    }}
+                    disabled={true}
+                  />
+                </Form.Group>
 
-              <Form.Group controlId="formLastName1">
-                <Form.Label>Primer Apellido</Form.Label>
-                <Form.Control
-                  required
-                  type="text"
-                  value={lastName1}
-                  onChange={(e) => {
-                    setLastName1(e.target.value);
-                    setErrorMessage('');
-                  }}
-                />
+                <Form.Group controlId="formLastName1">
+                  <Form.Label>Primer Apellido</Form.Label>
+                  <Form.Control
+                    required
+                    type="text"
+                    value={lastName1}
+                    onChange={(e) => {
+                      setLastName1(e.target.value);
+                      setErrorMessage('');
+                    }}
+                    disabled={true}
+                  />
+                </Form.Group>
 
-              </Form.Group>
+                <Form.Group controlId="formLastName2">
+                  <Form.Label>Segundo Apellido</Form.Label>
+                  <Form.Control
+                    type="text"
+                    value={lastName2}
+                    onChange={(e) => {
+                      setLastName2(e.target.value);
+                      setErrorMessage('');
+                    }}
+                    disabled={true}
+                  />
+                </Form.Group>
 
-              <Form.Group controlId="formLastName2">
-                <Form.Label>Segundo Apellido</Form.Label>
-                <Form.Control
-                  type="text"
-                  value={lastName2}
-                  onChange={(e) => {
-                    setLastName2(e.target.value);
-                    setErrorMessage('');
-                  }}
-                />
-              </Form.Group>
+                <Form.Group className="mb-3" controlId="formEmail">
+                  <Form.Label>Correo electrónico registrado</Form.Label>
+                  <Form.Control
+                    required
+                    type="email"
+                    value={email}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      setErrorMessage('');
+                    }}
+                    disabled={true}
+                  />
+                </Form.Group>
 
-              <Form.Group className="mb-3" controlId="formEmail">
-                <Form.Label>Correo electrónico registrado</Form.Label>
-                <Form.Control
-                  required
-                  type="email"
-                  value={email}
-                  onChange={(e) => {
-                    setEmail(e.target.value);
-                    setErrorMessage('');
-                  }}
-                />
-              </Form.Group>
+                <Form.Group className="mb-3" controlId="formId">
+                  <Form.Label>Documento de identidad</Form.Label>
+                  <Form.Control
+                    required
+                    type="text"
+                    pattern="[\d]{9}"
+                    value={documentId}
+                    onChange={(e) => {
+                      setDocumentId(e.target.value);
+                      setErrorMessage('');
+                    }}
+                    disabled={true}
+                  />
+                </Form.Group>
 
-              <Form.Group className="mb-3" controlId="formId">
-                <Form.Label>Documento de identidad</Form.Label>
-                <Form.Control
-                  required
-                  type="text"
-                  pattern="[\d]{9}"
-                  value={documentId}
-                  onChange={(e) => {
-                    setDocumentId(e.target.value);
-                    setErrorMessage('');
-                  }}
-                />
+                <Form.Group className="mb-3" controlId="formTel">
+                  <Form.Label>Número telefónico</Form.Label>
+                  <Form.Control
+                    required
+                    type="tel"
+                    pattern="[\d]{8}"
+                    value={phone}
+                    onChange={(e) => {
+                      setPhone(e.target.value);
+                      setErrorMessage('');
+                    }}
+                    disabled={true}
+                  />
 
-              </Form.Group>
+                </Form.Group>
 
-              <Form.Group className="mb-3" controlId="formTel">
-                <Form.Label>Número telefónico</Form.Label>
-                <Form.Control
-                  required
-                  type="tel"
-                  pattern="[\d]{8}"
-                  value={phone}
-                  onChange={(e) => {
-                    setPhone(e.target.value);
-                    setErrorMessage('');
-                  }}
-                />
+                <Form.Group className="mb-3" controlId="formBirth">
+                  <Form.Label>Fecha de nacimiento</Form.Label>
+                  <Form.Control
+                    required
+                    type="text"
+                    pattern="\d{2}-\d{2}-\d{4}"
+                    value={birthDate}
+                    onChange={(e) => {
+                      setBirthDate(e.target.value);
+                      setErrorMessage('');
+                    }}
+                    disabled={true}
+                  />
+                </Form.Group>
 
-              </Form.Group>
+                <Form.Group className="mb-3" controlId="formBasicName">
+                  <Form.Label>Dirección de residencia</Form.Label>
+                  <Form.Control
+                    required
+                    type="text"
+                    value={address}
+                    onChange={(e) => {
+                      setAddress(e.target.value)
+                      setErrorMessage('');
+                    }}
+                    disabled={true}
+                  />
+                </Form.Group>
 
-              <Form.Group className="mb-3" controlId="formBirth">
-                <Form.Label>Fecha de nacimiento</Form.Label>
-                <Form.Control
-                  required
-                  type="text"
-                  pattern="\d{2}-\d{2}-\d{4}"
-                  value={birthDate}
-                  onChange={(e) => {
-                    setBirthDate(e.target.value);
-                    setErrorMessage('');
-                  }}
-                />
-              </Form.Group>
+                {loading && <Loading />}
 
-              <Form.Group className="mb-3" controlId="formBasicName">
-                <Form.Label>Dirección de residencia</Form.Label>
-                <Form.Control
-                  required
-                  type="text"
-                  value={address}
-                  onChange={(e) => {
-                    setAddress(e.target.value)
-                    setErrorMessage('');
-                  }}
-                />
-              </Form.Group>
+                {errorMessage && (
+                  <div className="alert alert-danger text-center p-2 mb-3 mt-3" role="alert">
+                    {errorMessage}
+                  </div>
+                )}
 
-              {loading && <Loading />}
-
-              {errorMessage && (
-                <div className="alert alert-danger text-center p-2 mb-3 mt-3" role="alert">
-                  {errorMessage}
-                </div>
-              )}
-
-            </Form>
+              </Form>
+            )}
           </Col>
         </Row>
       </Container>
