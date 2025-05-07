@@ -22,6 +22,8 @@ import DeleteCentroModal from "../../components/Modals_su/DeleteCentroModal/dele
 import Add_modal from "../../components/Modals_su/add_modal/add_modal";
 import ViewModal from "../../components/Modals_su/view_modal/view_modal";
 
+import EditAdminModal from "../../components/Modals_su/EditAdminModal/editAdminModal.jsx";
+
 // Imágenes de los centros de eventos
 const imagenesCentros = [centroImage1, centroImage2];
 const imagenesAdministradores = [adminImage1, adminImage2];
@@ -47,6 +49,23 @@ const EntitiesList = () => {
     NOMBRE: "",
     DESCRIPCION: "",
   });
+  // Estado para almacenar los datos del formulario de edición de administrador.
+  const [EditAdminFormData, setEditAdminFormData] = useState({
+    CORREO_ELECTRONICO: "",
+    HASH_CONTRASENA: "",
+    PRIMER_NOMBRE: "",
+    SEGUNDO_NOMBRE: "",
+    PRIMER_APELLIDO: "",
+    SEGUNDO_APELLIDO: "",
+    DOCUMENTO_IDENTIDAD: "",
+    FECHA_NACIMIENTO: "",
+    TELEFONO_CONTACTO: "",
+    DIRECCION_RESIDENCIA: "",
+    FECHA_REGISTRO: "",
+    ESTADO: "",
+    ID_ROL_USUARIO: "",
+  });
+  
   // Estado para almacenar la entidad seleccionada para editar o eliminar
   const [SelectedEntity, setSelectedEntity] = useState(null);
 
@@ -101,7 +120,7 @@ const EntitiesList = () => {
           ID_PERSONA: 41
         };
 
-        const addData = await updateAdmin(dataAdmin);
+        //const addData = await updateAdmin(dataAdmin);
         const data = await getAllAdmins();
         // Si no hay datos, se establece un array vacío
         if (data.length === 0) {
@@ -111,9 +130,9 @@ const EntitiesList = () => {
           const administradoresConImagen = data
             .map((admin, index) => ({
               ...admin,
-              id: admin.ID_PERSONA,
+              id: admin.PRIMER_NOMBRE,
               photo: imagenesAdministradores[index % imagenesAdministradores.length],
-              name: admin.NOMBRE,
+              name: admin.CORREO_ELECTRONICO,
             }))
             // Se ordenan los centros por ID_CENTRO_EVENTOS
             .sort((a, b) => a.ID_PERSONA - b.ID_PERSONA);
@@ -162,9 +181,30 @@ const EntitiesList = () => {
   };
 
   // Función para abrir el modal de editar
-  const openEditModal = (centro) => {
-    setSelectedEntity(centro);
-    setEditFormData({ NOMBRE: centro.NOMBRE, DESCRIPCION: centro.DESCRIPCION });
+  const openEditModal = (entity) => {
+    setSelectedEntity(entity);
+    if (entitie === "centros") {
+      setEditFormData({
+        NOMBRE: entity.NOMBRE,
+        DESCRIPCION: entity.DESCRIPCION,
+      });
+    } else if (entitie === "administradores") {
+      setEditAdminFormData({
+        CORREO_ELECTRONICO: entity.CORREO_ELECTRONICO,
+        HASH_CONTRASENA: entity.HASH_CONTRASENA,
+        PRIMER_NOMBRE: entity.PRIMER_NOMBRE,
+        SEGUNDO_NOMBRE: entity.SEGUNDO_NOMBRE,
+        PRIMER_APELLIDO: entity.PRIMER_APELLIDO,
+        SEGUNDO_APELLIDO: entity.SEGUNDO_APELLIDO,
+        DOCUMENTO_IDENTIDAD: entity.DOCUMENTO_IDENTIDAD,
+        FECHA_NACIMIENTO: entity.FECHA_NACIMIENTO,
+        TELEFONO_CONTACTO: entity.TELEFONO_CONTACTO,
+        DIRECCION_RESIDENCIA: entity.DIRECCION_RESIDENCIA,
+        FECHA_REGISTRO: entity.FECHA_REGISTRO,
+        ESTADO: entity.ESTADO,
+        ID_ROL_USUARIO: entity.ID_ROL_USUARIO,
+      });
+    }
     setEditModalOpen(true);
   };
 
@@ -173,13 +213,13 @@ const EntitiesList = () => {
     setSelectedEntity(centro);
     setDeleteModalOpen(true);
   };
-
+  
   // Función para manejar el cambio en los campos del formulario de edición
   // Se actualiza el estado del formulario con los nuevos valores
   const handleEditChange = (e) => {
     setEditFormData({ ...EditFormData, [e.target.name]: e.target.value });
   };
-
+  
   // Función para manejar el guardado de los cambios en el modal de edición
   const handleEditSave = async () => {
     try {
@@ -190,7 +230,21 @@ const EntitiesList = () => {
       console.error("Error al actualizar centro:", error);
     }
   };
-
+  
+  // Para admin
+  const handleAdminEditSave = async () => {
+    try {
+      await updateAdmin({
+        ...SelectedEntity,
+        ...EditAdminFormData,
+      });
+      setEditModalOpen(false);
+      fetchData();
+    } catch (error) {
+      console.error("Error al actualizar administrador:", error);
+    }
+  };
+  
   // Función para manejar la confirmación de eliminación
   const handleDeleteConfirm = async () => {
     try {
@@ -253,12 +307,21 @@ const EntitiesList = () => {
       {/* Modales para editar y eliminar */}
       {/* Modal de edición */}
       {/* Se muestra si EditModalOpen es verdadero */}
-      {EditModalOpen && (
+      {EditModalOpen && entitie === "centros" && (
         <EditCentroModal
           formData={EditFormData}
           onChange={handleEditChange}
-          onClose={() => setEditModalOpen(false)}
           onSave={handleEditSave}
+          onClose={() => setEditModalOpen(false)}
+        />
+      )}
+
+      {EditModalOpen && entitie === "administradores" && (
+        <EditAdminModal
+          formData={EditAdminFormData}
+          onChange={handleEditChange}
+          onSave={handleAdminEditSave}
+          onClose={() => setEditModalOpen(false)}
         />
       )}
       {/* Modal de eliminación */}
