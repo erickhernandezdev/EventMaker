@@ -3,23 +3,24 @@ import Modal from 'react-bootstrap/Modal';
 import { Button, Form } from 'react-bootstrap';
 import "./add_modal.css";
 
-function Add_modal({ show, handleClose, onCreate }) {
+function Add_modal({ onClose, onCreate }) {
   const [nombre, setNombre] = useState('');
   const [descripcion, setDescripcion] = useState('');
   const [distrito, setDistrito] = useState('');
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     const nuevoCentro = {
       NOMBRE: nombre,
       DESCRIPCION: descripcion,
-      ID_DISTRITO: distrito
+      ID_DISTRITO: distrito,
+      ID_PERSONA: 1
     };
-    onCreate(nuevoCentro);
-    handleClose();
+    await onCreate(nuevoCentro);
+    onClose();
   };
 
   return (
-    <Modal show={show} dialogClassName="modal-90w" onHide={handleClose} backdrop="static" keyboard={false}>
+    <Modal show onHide={onClose} backdrop="static" keyboard={false}>
       <Modal.Header closeButton>
         <Modal.Title>Añadir Centro</Modal.Title>
       </Modal.Header>
@@ -59,7 +60,7 @@ function Add_modal({ show, handleClose, onCreate }) {
       </Modal.Body>
 
       <Modal.Footer className="modal-buttons">
-        <Button variant="secondary" onClick={handleClose}>
+        <Button variant="secondary" onClick={onClose}>
           Cancelar
         </Button>
         <Button variant="primary" onClick={handleSubmit}>
