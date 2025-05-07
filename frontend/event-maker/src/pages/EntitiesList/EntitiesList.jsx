@@ -19,6 +19,7 @@ import { updateAdmin} from "../../api/administradores.js"
 
 import EditCentroModal from "../../components/Modals_su/EditCentroModal/editCentroModal";
 import DeleteCentroModal from "../../components/Modals_su/DeleteCentroModal/deleteCentroModal";
+import Add_modal from "../../components/Modals_su/add_modal/add_modal";
 
 // Imágenes de los centros de eventos
 const imagenesCentros = [centroImage1, centroImage2];
@@ -32,6 +33,10 @@ const EntitiesList = () => {
   // Estado para controlar la carga de datos
   // Se inicializa en true para mostrar un mensaje de carga
   const [loading, setLoading] = useState(true);
+  // Estado para controlar la apertura del modal de visualizacion
+  const [ViewModalOpen, setViewModalOpen] = useState(false);
+  // Estado para controlar la apertura del modal de creación
+  const [AddModalOpen, setAddModalOpen] = useState(false);
   // Estado para controlar la apertura del modal de edición
   const [EditModalOpen, setEditModalOpen] = useState(false);
   // Estado para controlar la apertura del modal de eliminación
@@ -138,19 +143,12 @@ const EntitiesList = () => {
 
   // Función que se ejecuta al hacer clic en el botón "Agregar"
   // Aquí se debería abrir un modal para agregar una nueva entidad
-  const handleAgregarClick = async () => {
+  const handleCrearCentro = async (nuevoCentro) => {
     // Codigo para crear un nuevo centro de eventos
     try {
-      const nuevoCentro = {
-        NOMBRE: "Centro de Eventos 30",
-        DESCRIPCION: "Nuestro primer centro de eventos",
-        ID_DISTRITO: 1,
-        ID_PERSONA: 1,
-      };
-
-      const resultado = await insertCentro(nuevoCentro);
+      console.log("Nuevo centro:", nuevoCentro);
+      await insertCentro(nuevoCentro);
       fetchData();
-      console.log("Centro agregado:", resultado);
     } catch (error) {
       console.error("Error al agregar centro:", error);
     }
@@ -201,7 +199,7 @@ const EntitiesList = () => {
     <div className="entity-list-container">
       <div className="entity-list-header">
         <h2>{title}</h2>
-        <button className="btn-add" onClick={handleAgregarClick}>
+        <button className="btn-add" onClick={() => setAddModalOpen(true)}>
           Agregar
         </button>
       </div>
@@ -261,6 +259,12 @@ const EntitiesList = () => {
         <DeleteCentroModal
           onClose={() => setDeleteModalOpen(false)}
           onConfirm={handleDeleteConfirm}
+        />
+      )}
+      {AddModalOpen && (
+        <Add_modal
+          onClose={() => setAddModalOpen(false)}
+          onCreate={handleCrearCentro}
         />
       )}
     </div>
