@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
-import { postProfile } from '../../api/profile.js'
+import { getProfile } from '../../api/profile.js'
+import { formatDate } from '../Utilities/Utilities.jsx'
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import { Container, Row, Col, ListGroup } from 'react-bootstrap';
@@ -12,11 +13,9 @@ function Profile() {
   // Manejo de los estados
   const [firstName, setFirstName] = useState('');
   const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
   const [middleName, setMiddleName] = useState('');
   const [lastName1, setLastName1] = useState('');
   const [lastName2, setLastName2] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
   const [documentId, setDocumentId] = useState('');
   const [phone, setPhone] = useState('');
   const [birthDate, setBirthDate] = useState('');
@@ -28,6 +27,48 @@ function Profile() {
   const [errorMessage, setErrorMessage] = useState('');
   // Iniciar el navegador de rutas
   const navigate = useNavigate();
+
+  // Obtener perfil al cargar el componente
+  useEffect(() => {
+    const fetchProfile = async () => {
+      const authDataString = localStorage.getItem("authData");
+      if (authDataString) {
+        const authData = JSON.parse(authDataString);
+        try {
+          setLoading(true);
+          const result = await getProfile(authData.jwt);
+
+          // Llenar los estados con la data recibida
+          setFirstName(result.profile.firstName || '');
+          setMiddleName(result.profile.middleName || '');
+          setLastName1(result.profile.lastName1 || '');
+          setLastName2(result.profile.lastName2 || '');
+          setEmail(result.profile.email || '');
+          setDocumentId(result.profile.documentId || '');
+          setPhone(result.profile.phone || '');
+
+          const varBirth = formatDate(result.profile.birthDate);
+
+          setBirthDate(varBirth || '');
+          setAddress(result.profile.address || '');
+
+          console.log("Perfil cargado:", result);
+          console.log(result.firstName);
+        } catch (error) {
+          console.error("Error al cargar el perfil:", error);
+          setErrorMessage("No se pudo cargar el perfil.");
+        } finally {
+          setLoading(false);
+        }
+      } else {
+        console.log("No hay datos de autenticación guardados.");
+        navigate("/login"); // Opcional: redirigir si no hay sesión
+      }
+    };
+
+    fetchProfile();
+  }, [navigate]);
+
 
   // Manejar el evento que sucede cuando el usuario da click en "Iniciar sesión"
   const handleRegister = async (event) => {
@@ -57,14 +98,6 @@ function Profile() {
       if (error.response) {
         const status = error.response.status;
         switch (status) {
-          // TODO: cambiar todas las aletas por un modal o algo por el estilo
-          case 400:
-            setErrorMessage("Datos con formato inválido");
-            break;
-          case 409:
-            // Este es el caso en que el los credenciales son incorrectos
-            setErrorMessage("¡Correo no disponible!");
-            break;
           case 500:
             setErrorMessage("Error interno del servidor.");
             break;
@@ -87,7 +120,7 @@ function Profile() {
           <Col md={3} className="sidebar">
             <ListGroup variant="flush">
               <ListGroup.Item action href="#informacion">Información General</ListGroup.Item>
-              <ListGroup.Item action href="#editar">Editar Perfil</ListGroup.Item>
+              <ListGroup.Item action href="edit">Editar Perfil</ListGroup.Item>
               <ListGroup.Item action href="#eliminar">Eliminar cuenta</ListGroup.Item>
               <ListGroup.Item action href="#cerrar-sesion">Cerrar sesión</ListGroup.Item>
             </ListGroup>
