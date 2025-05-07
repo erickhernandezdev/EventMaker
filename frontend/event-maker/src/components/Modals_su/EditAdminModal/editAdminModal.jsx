@@ -21,8 +21,8 @@ const editAdminModal = ({
             <label htmlFor="nombre">Correo Electronico</label>
             <input
               type="text"
-              id="nombre"
-              name="NOMBRE"
+              id="correo_electronico"
+              name="CORREO_ELECTRONICO"
               value={formData.CORREO_ELECTRONICO}
               onChange={onChange}
             />
@@ -32,7 +32,7 @@ const editAdminModal = ({
             <input
               type="text"
               id="descripcion"
-              name="DESCRIPCION"
+              name="PRIMER_NOMBRE"
               value={formData.PRIMER_NOMBRE}
               onChange={onChange}
             />
@@ -42,7 +42,7 @@ const editAdminModal = ({
             <input
               type="text"
               id="descripcion"
-              name="DESCRIPCION"
+              name="SEGUNDO_NOMBRE"
               value={formData.SEGUNDO_NOMBRE}
               onChange={onChange}
             />
@@ -52,7 +52,7 @@ const editAdminModal = ({
             <input
               type="text"
               id="descripcion"
-              name="DESCRIPCION"
+              name="PRIMER_APELLIDO"
               value={formData.PRIMER_APELLIDO}
               onChange={onChange}
             />
@@ -62,7 +62,7 @@ const editAdminModal = ({
             <input
               type="text"
               id="descripcion"
-              name="DESCRIPCION"
+              name="SEGUNDO_APELLIDO"
               value={formData.SEGUNDO_APELLIDO}
               onChange={onChange}
             />
@@ -72,7 +72,7 @@ const editAdminModal = ({
             <input
               type="text"
               id="descripcion"
-              name="DESCRIPCION"
+              name="DOCUMENTO_IDENTIDAD"
               value={formData.DOCUMENTO_IDENTIDAD}
               onChange={onChange}
             />
@@ -82,7 +82,7 @@ const editAdminModal = ({
             <input
               type="text"
               id="descripcion"
-              name="DESCRIPCION"
+              name="FECHA_NACIMIENTO"
               value={formData.FECHA_NACIMIENTO}
               onChange={onChange}
             />
@@ -92,7 +92,7 @@ const editAdminModal = ({
             <input
               type="text"
               id="descripcion"
-              name="DESCRIPCION"
+              name="TELEFONO_CONTACTO"
               value={formData.TELEFONO_CONTACTO}
               onChange={onChange}
             />
@@ -102,7 +102,7 @@ const editAdminModal = ({
             <input
               type="text"
               id="descripcion"
-              name="DESCRIPCION"
+              name="DIRECCION_RESIDENCIA"
               value={formData.DIRECCION_RESIDENCIA}
               onChange={onChange}
             />

@@ -89,19 +89,18 @@ export async function updateAdminModel(idAdmin, nuevosDatos) {
   const query = `
     UPDATE PERSONAS
     SET CORREO_ELECTRONICO = :1, 
-    HASH_CONTRASENA = :2,
-    PRIMER_NOMBRE = :3,
-    SEGUNDO_NOMBRE = :4,
-    PRIMER_APELLIDO = :5,
-    SEGUNDO_APELLIDO = :6,
-    DOCUMENTO_IDENTIDAD = :7,
-    FECHA_NACIMIENTO = :8,
-    TELEFONO_CONTACTO = :9,
-    DIRECCION_RESIDENCIA = :10,
-    FECHA_REGISTRO = :11,
-    ESTADO = :12,
-    ID_ROL_USUARIO = :13 
-    WHERE ID_PERSONA = :14
+    PRIMER_NOMBRE = :2,
+    SEGUNDO_NOMBRE = :3,
+    PRIMER_APELLIDO = :4,
+    SEGUNDO_APELLIDO = :5,
+    DOCUMENTO_IDENTIDAD = :6,
+    FECHA_NACIMIENTO = :7,
+    TELEFONO_CONTACTO = :8,
+    DIRECCION_RESIDENCIA = :9,
+    FECHA_REGISTRO = :10,
+    ESTADO = :11,
+    ID_ROL_USUARIO = :12 
+    WHERE ID_PERSONA = :13
   `;
 
   const fechaNacimiento = new Date(nuevosDatos.FECHA_NACIMIENTO);
@@ -110,7 +109,6 @@ export async function updateAdminModel(idAdmin, nuevosDatos) {
   // Aquí pasamos los nuevos datos que se reciben desde el frontend
   const values= [
     nuevosDatos.CORREO_ELECTRONICO,
-    nuevosDatos.HASH_CONTRASENA,
     nuevosDatos.PRIMER_NOMBRE,
     nuevosDatos.SEGUNDO_NOMBRE,
     nuevosDatos.PRIMER_APELLIDO,
@@ -121,7 +119,8 @@ export async function updateAdminModel(idAdmin, nuevosDatos) {
     nuevosDatos.DIRECCION_RESIDENCIA,
     fechaRegistro,
     nuevosDatos.ESTADO,
-    nuevosDatos.ID_PERSONA,
+    nuevosDatos.ID_ROL_USUARIO,
+    idAdmin,
   ];
 
   // 'executeQuery' se encarga de enviar la consulta a la base de datos

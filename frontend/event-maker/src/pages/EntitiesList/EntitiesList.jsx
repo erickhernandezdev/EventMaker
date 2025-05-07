@@ -23,6 +23,9 @@ import Add_modal from "../../components/Modals_su/add_modal/add_modal";
 import ViewModal from "../../components/Modals_su/view_modal/view_modal";
 
 import EditAdminModal from "../../components/Modals_su/EditAdminModal/editAdminModal.jsx";
+import DeleteAdminModal from "../../components/Modals_su/DeleteAdminModal/deleteAdminModal.jsx"
+import ViewAdminModal from "../../components/Modals_su/ViewAdminModal/ViewAdminModal.jsx"
+import AddAdminModal from "../../components/Modals_su/AddAdminModal/AddAdminModal.jsx"
 
 // Imágenes de los centros de eventos
 const imagenesCentros = [centroImage1, centroImage2];
@@ -173,6 +176,17 @@ const EntitiesList = () => {
       console.error("Error al agregar centro:", error);
     }
   };
+  
+  const handleCrearAdmin = async (nuevoAdmin) => {
+    // Codigo para crear un nuevo centro de eventos
+    try {
+      console.log("Nuevo admin:", nuevoAdmin);
+      await insertAdmin(nuevoAdmin);
+      fetchData();
+    } catch (error) {
+      console.error("Error al agregar centro:", error);
+    }
+  };
 
   // Función para abrir el modal de visualización
   const openViewModal = (centro) => {
@@ -219,6 +233,10 @@ const EntitiesList = () => {
   const handleEditChange = (e) => {
     setEditFormData({ ...EditFormData, [e.target.name]: e.target.value });
   };
+
+  const handleEditAdminChange = e => {
+    setEditAdminFormData({ ...EditAdminFormData, [e.target.name]: e.target.value });
+  };
   
   // Función para manejar el guardado de los cambios en el modal de edición
   const handleEditSave = async (nuevosDatos) => {
@@ -234,14 +252,11 @@ const EntitiesList = () => {
   // Para admin
   const handleAdminEditSave = async () => {
     try {
-      await updateAdmin({
-        ...SelectedEntity,
-        ...EditAdminFormData,
-      });
+      await updateAdmin(SelectedEntity.ID_PERSONA, EditAdminFormData);
       setEditModalOpen(false);
       fetchData();
     } catch (error) {
-      console.error("Error al actualizar administrador:", error);
+      console.error("Error al actualizar centro:", error);
     }
   };
   
@@ -253,6 +268,17 @@ const EntitiesList = () => {
       fetchData();
     } catch (error) {
       console.error("Error al actualizar centro:", error);
+    }
+  };
+
+  // Función para manejar la confirmación de eliminación
+  const handleAdminDeleteConfirm = async () => {
+    try {
+      await deleteAdmin(SelectedEntity.ID_PERSONA);
+      setDeleteModalOpen(false);
+      fetchData();
+    } catch (error) {
+      console.error("Error al actualizar admin:", error);
     }
   };
 
@@ -318,27 +344,47 @@ const EntitiesList = () => {
       {EditModalOpen && entitie === "administradores" && (
         <EditAdminModal
           formData={EditAdminFormData}
-          onChange={handleEditChange}
+          onChange={handleEditAdminChange}
           onSave={handleAdminEditSave}
           onClose={() => setEditModalOpen(false)}
         />
       )}
       {/* Modal de eliminación */}
       {/* Se muestra si DeleteModalOpen es verdadero */}
-      {DeleteModalOpen && (
+      {DeleteModalOpen && entitie === "centros" && (
         <DeleteCentroModal
           onClose={() => setDeleteModalOpen(false)}
           onConfirm={handleDeleteConfirm}
         />
       )}
-      {AddModalOpen && (
+
+      {DeleteModalOpen && entitie === "administradores" && (
+        <DeleteAdminModal
+          onClose={() => setDeleteModalOpen(false)}
+          onConfirm={handleAdminDeleteConfirm}
+        />
+      )}
+
+      {AddModalOpen && entitie === "centros" && (
         <Add_modal
           onClose={() => setAddModalOpen(false)}
           onCreate={handleCrearCentro}
         />
       )}
-      {ViewModalOpen && SelectedEntity && (
+      {AddModalOpen && entitie === "administradores" && (
+        <AddAdminModal
+          onClose={() => setAddModalOpen(false)}
+          onCreate={handleCrearAdmin}
+        />
+      )}
+      {ViewModalOpen && SelectedEntity && entitie === "centros" && (
         <ViewModal
+          entity={SelectedEntity}
+          onClose={() => setViewModalOpen(false)}
+        />
+      )}
+      {ViewModalOpen && SelectedEntity && entitie === "administradores" && (
+        <ViewAdminModal
           entity={SelectedEntity}
           onClose={() => setViewModalOpen(false)}
         />
