@@ -38,3 +38,24 @@ export async function executeQuery(query, value = [], options = {}) {
     }
   }
 }
+
+export async function executeQueryGetAll(query, value = [], options = {}) {
+  let connection;
+  try {
+    connection = await getConnection();
+    const result = await connection.execute(query, value, options);
+    return result;
+  } catch (error) {
+    console.error("Error en la base de datos:", error);
+    throw new Error("Error en la base de datos: " + error.message);
+  }
+  finally {
+    if (connection) {
+      try {
+        await connection.close();
+      } catch (closeError) {
+        console.error("Error al cerrar la conexión:", closeError);
+      }
+    }
+  }
+}

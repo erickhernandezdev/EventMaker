@@ -36,5 +36,6 @@ export async function postRegister(req, res) {
 
     } catch (error) {
         res.status(500).json({ error: "Error del servidor", message: error.message });
+        console.log(error);
     }
 }

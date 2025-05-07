@@ -46,5 +46,6 @@ export async function postLogin(req, res) {
         return
     } catch (error) {
         res.status(500).json({ error: "Error del servidor", message: error.message });
+        console.log(error.message);
     }
 }

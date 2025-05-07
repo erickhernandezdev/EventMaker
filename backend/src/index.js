@@ -4,13 +4,14 @@ import personaRoutes from './routes/personaRoutes.js';
 import centroRoutes from './routes/centroRoutes.js';
 import routerProfile from "./routes/profileRoutes.js"
 import adminRoutes from "./routes/adminRoutes.js"
+import routerClient from "./routes/clientsRoutes.js"
 import express from "express";
 import cors from 'cors';
 
 // Si la variable de entorno `PORT` no está definida, usar el 3000
 const PORT = process.env.PORT ?? 3000;
 
-async function runApp() { 
+async function runApp() {
     // Crear la instancia del servidor
     const app = express();
     // Se habilita CORS para permitir solicitudes desde dominios diferentes
@@ -20,17 +21,17 @@ async function runApp() {
     app.use(express.json());
 
     // Agregar las rutas
-
     // Cuando se hagan solicitudes a "/", serán manejadas por routerLogin
-    app.use("/", routerLogin);
+    app.use("/api", routerLogin);
     // Cuando se hagan solicitudes a "/", serán manejadas por routerRegister
-    app.use("/", routerRegister);
-    app.use("/", routerProfile);
+    app.use("/api", routerRegister);
+    app.use("/api", routerProfile);
     // Cuando se hagan solicitudes a "/api/personas", serán manejadas por personaRoutes
     app.use("/api", personaRoutes);
     app.use("/api", centroRoutes);
     app.use("/api", adminRoutes);
 
+    app.use("api/clients", routerClient)
     // Evitar que Express comparta en HTTP el framework que se está utilizando
     app.disable('x-powered-by');
 
