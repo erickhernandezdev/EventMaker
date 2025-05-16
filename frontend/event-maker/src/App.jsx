@@ -22,7 +22,7 @@ function App() {
       </Route>
 
       {/* Admin / Superusuario */}
-      <Route element={<PublicLayout />}>
+      <Route element={<AdminLayout />}>
         <Route path="/Admin" element={<Admin />} />
         <Route path="/superuser" element={<SuperUsuario />} />
         {/* Rutas con el propt para recibirlo en el componente */}

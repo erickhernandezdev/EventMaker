@@ -31,7 +31,7 @@ const EntityCard = ({ entity, type = "default", onView, onEdit, onDelete }) => {
           Eliminar
         </button>
       </div>
-      </div>
+    </div>
   );
 };
 
