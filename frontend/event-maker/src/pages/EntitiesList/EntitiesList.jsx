@@ -6,6 +6,8 @@ import adminImage1 from "../../assets/imgs/adminPlaceholder.jpeg";
 import adminImage2 from "../../assets/imgs/admin2Placeholder.jpg";
 import centroImage1 from "../../assets/imgs/background.jpg";
 import centroImage2 from "../../assets/imgs/background0.jpg";
+import SalaImage1 from "../../assets/imgs/sala1.jpg";
+import SalaImage2 from "../../assets/imgs/sala2.jpg";
 
 // Imports Centros
 import { getAllCentros } from "../../api/centroEventos";
@@ -40,6 +42,8 @@ import AddAdminModal from "../../components/Modals_su/AddAdminModal/AddAdminModa
 // Import salas modals
 import AddSalaModal from "../../components/Modals_ad/AddSalaModal/AddSalaModal.tsx";
 import DeleteSalaModal from "../../components/Modals_ad/DeleteSalaModal/DeleteSalaModal.jsx";
+import ViewSalaModal from "../../components/Modals_ad/ViewSalaModal/ViewSalaModal.jsx";
+import EditSalaModal from "../../components/Modals_ad/EditSalaModal/EditSalaModal.tsx";
 
 // Imágenes de los centros de eventos
 const imagenesCentros = [centroImage1, centroImage2];
@@ -48,7 +52,7 @@ const imagenesCentros = [centroImage1, centroImage2];
 const imagenesAdministradores = [adminImage1, adminImage2];
 
 // Imágenes de las salas
-const imagenesSalas = ["/images/sala1.png", "/images/sala2.png"];
+const imagenesSalas = [SalaImage1, SalaImage2];
 
 const EntitiesList = () => {
   // Extrae el parámetro entitie de la URL
@@ -66,11 +70,13 @@ const EntitiesList = () => {
   const [EditModalOpen, setEditModalOpen] = useState(false);
   // Estado para controlar la apertura del modal de eliminación
   const [DeleteModalOpen, setDeleteModalOpen] = useState(false);
+
   // Estado para almacenar los datos del formulario de edición
   const [EditFormData, setEditFormData] = useState({
     NOMBRE: "",
     DESCRIPCION: "",
   });
+
   // Estado para almacenar los datos del formulario de edición de administrador.
   const [EditAdminFormData, setEditAdminFormData] = useState({
     CORREO_ELECTRONICO: "",
@@ -86,6 +92,19 @@ const EntitiesList = () => {
     FECHA_REGISTRO: "",
     ESTADO: "",
     ID_ROL_USUARIO: "",
+  });
+
+  // Estado para almacenar los datos del formulario de edición de una sala.
+  const [EditSalaFormData, setEditSalaFormData] = useState({
+    CAPACIDAD: "",
+    NOMBRE: "",
+    DESCRIPCION: "",
+    NUMERO_SALA: "",
+    PISO: "",
+    DISPONIBLE: "",
+    PRECIO_BASE_HORA: "",
+    ID_CENTRO_EVENTOS: 88,
+    ID_PERSONA: 16,
   });
 
   // Estado para almacenar la entidad seleccionada para editar o eliminar
@@ -226,7 +245,7 @@ const EntitiesList = () => {
   const handleCrearSala = async (nuevaSala) => {
     // Codigo para crear un nuevo centro de eventos
     try {
-      console.log("Nueva admin:", nuevaSala);
+      console.log("Nueva sala:", nuevaSala);
       await insertSala(nuevaSala);
       fetchData();
     } catch (error) {
@@ -264,6 +283,18 @@ const EntitiesList = () => {
         ESTADO: entity.ESTADO,
         ID_ROL_USUARIO: entity.ID_ROL_USUARIO,
       });
+    } else if (entitie === "salas") {
+      setEditSalaFormData({
+        NOMBRE: entity.NOMBRE,
+        DESCRIPCION: entity.DESCRIPCION,
+        CAPACIDAD: entity.CAPACIDAD,
+        NUMERO_SALA: entity.NUMERO_SALA,
+        PISO: entity.PISO,
+        DISPONIBLE: entity.DISPONIBLE,
+        PRECIO_BASE_HORA: entity.PRECIO_BASE_HORA,
+        ID_CENTRO_EVENTOS: 88,
+        ID_PERSONA: 16,
+      });
     }
     setEditModalOpen(true);
   };
@@ -282,6 +313,10 @@ const EntitiesList = () => {
 
   const handleEditAdminChange = e => {
     setEditAdminFormData({ ...EditAdminFormData, [e.target.name]: e.target.value });
+  };
+
+  const handleEditSalaChange = e => {
+    setEditSalaFormData({ ...EditSalaFormData, [e.target.name]: e.target.value });
   };
 
   // Función para manejar el guardado de los cambios en el modal de edición
@@ -303,6 +338,17 @@ const EntitiesList = () => {
       fetchData();
     } catch (error) {
       console.error("Error al actualizar centro:", error);
+    }
+  };
+
+  // Para sala
+  const handleSalaEditSave = async () => {
+    try {
+      await updateSala(SelectedEntity.ID_SALA, EditSalaFormData);
+      setEditModalOpen(false);
+      fetchData();
+    } catch (error) {
+      console.error("Error al actualizar sala:", error);
     }
   };
 
@@ -407,6 +453,16 @@ const EntitiesList = () => {
           onClose={() => setEditModalOpen(false)}
         />
       )}
+
+      {EditModalOpen && entitie === "salas" && (
+        <EditSalaModal
+          formData={EditSalaFormData}
+          onChange={handleEditSalaChange}
+          onSave={handleSalaEditSave}
+          onClose={() => setEditModalOpen(false)}
+        />
+      )}
+
       {/* Modal de eliminación */}
       {/* Se muestra si DeleteModalOpen es verdadero */}
       {DeleteModalOpen && entitie === "centros" && (
@@ -460,9 +516,14 @@ const EntitiesList = () => {
           onClose={() => setViewModalOpen(false)}
         />
       )}
+      {ViewModalOpen && SelectedEntity && entitie === "salas" && (
+        <ViewSalaModal
+          entity={SelectedEntity}
+          onClose={() => setViewModalOpen(false)}
+        />
+      )}
     </div>
   );
 };
-
 
 export default EntitiesList;

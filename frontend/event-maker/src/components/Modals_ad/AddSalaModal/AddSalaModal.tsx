@@ -1,127 +1,181 @@
-import { useState } from 'react';
+import { useForm } from 'react-hook-form';
 import Modal from 'react-bootstrap/Modal';
 import { Button, Form } from 'react-bootstrap';
-import "./AddSalaModal.css";
+import "../../Modals_su/AddCentroModal/add_modal.css";
 
 function Add_modal({ onClose, onCreate }) {
-    // Estados para cada campo
-    const [nombre, setNombre] = useState('');
-    const [descripcion, setDescripcion] = useState('');
-    const [capacidad, setCapacidad] = useState('');
-    const [num_sala, setNumSala] = useState('');
-    var [disponible, setDisponible] = useState('');
-    const [precio_base_hora, setPrecioBaseHora] = useState('');
-    const [id_centro_eventos, setIdCentroEventos] = useState('');
-    const [id_persona, setIdPersona] = useState('');
+    const {
+        // Registra cada campo del formulario
+        register,
+        // Maneja la validación del formulario
+        handleSubmit,
+        // Maneja el estado del formulario
+        formState: { errors, isSubmitted }
+    } = useForm();
 
-    const handleSubmit = async () => {
+    // REGEX PARA VALIDAR FIELDS
+    const name_regex = /^[a-zA-Z0-9 ]{8,20}$/
+    const desc_regex = /^[a-zA-Z0-9 ]{15,50}$/
+    const capacity_regex = /^(1[0-2][0-9]|130|[1-9][0-9]|10)$/;
+    const num_sala_regex = /^(100|[1-9]?[0-9])$/;
+    const piso_regex = /^[1-5]$/;
+    const precio_base_regex = /^(10000|[1-2][0-9]{4}|3[0-4][0-9]{3}|35000)$/;
+
+    const onSubmit = async (data) => {
         const nuevaSala = {
-            NOMBRE: nombre,
-            DESCRIPCION: descripcion,
-            CAPACIDAD: capacidad,
-            NUMERO_SALA: num_sala,
-            DISPONIBLE: disponible = '0',
-            PRECIO_BASE_HORA: precio_base_hora,
-            ID_CENTRO_EVENTOS: id_centro_eventos,
-            ID_PERSONA: id_persona
+            NOMBRE: data.nombre,
+            DESCRIPCION: data.descripcion,
+            CAPACIDAD: data.capacidad,
+            NUMERO_SALA: data.num_sala,
+            PISO: data.piso,
+            DISPONIBLE: data.disponible = '0',
+            PRECIO_BASE_HORA: data.precio_base_hora,
+            ID_CENTRO_EVENTOS: 88,
+            ID_PERSONA: 16
         };
-
         await onCreate(nuevaSala);
         onClose();
     };
 
     return (
-
-        <Modal show onHide={onClose} backdrop="static" keyboard={false}>
+        <Modal show onHide={onClose} backdrop="static" keyboard={false} >
             <Modal.Header closeButton>
                 <Modal.Title>Añadir Sala</Modal.Title>
             </Modal.Header>
 
             <Modal.Body>
-                <Form className='full-form'>
+                <Form className='full-form' onSubmit={handleSubmit(onSubmit)} noValidate>
 
-                    {/* Sección de nombres */}
-                    <div className="row mt-3">
-                        <Form.Group controlId="nombre" className="col-md-6">
-                            <Form.Label>Nombre</Form.Label>
-                            <Form.Control
-                                type="text"
-                                value={nombre}
-                                onChange={(e) => setNombre(e.target.value)}
-                            />
-                        </Form.Group>
+                    {/* NOMBRE */}
+                    <Form.Group controlId="nombre">
+                        <Form.Label>Nombre</Form.Label>
+                        <Form.Control
+                            type="text"
+                            placeholder="Ingrese el nombre de la sala..."
+                            {...register("nombre", {
+                                required: "Se requiere un nombre.",
+                                pattern: {
+                                    value: name_regex,
+                                    message: "Debe tener entre 8 y 20 caracteres alfanuméricos."
+                                }
+                            })}
+                            isInvalid={isSubmitted && !!errors.nombre}
+                        />
+                        {isSubmitted && errors.nombre && (
+                            <Form.Text className="text-danger"> {errors.nombre.message as String} </Form.Text>
+                        )}
+                    </Form.Group>
 
-                        <Form.Group controlId="descripcion" className="col-md-6">
-                            <Form.Label>Descripcion</Form.Label>
-                            <Form.Control
-                                type="text"
-                                value={descripcion}
-                                onChange={(e) => setDescripcion(e.target.value)}
-                            />
-                        </Form.Group>
-                    </div>
+                    {/* DESCRIPCION */}
+                    <Form.Group controlId="descripcion">
+                        <Form.Label>Descripcion</Form.Label>
+                        <Form.Control
+                            type="text"
+                            placeholder="Ingrese la descripcion de la sala..."
+                            {...register("descripcion", {
+                                required: "Se requiere una descripcion.",
+                                pattern: {
+                                    value: desc_regex,
+                                    message: "Debe tener entre 10 y 50 caracteres alfanuméricos."
+                                }
+                            })}
+                            isInvalid={isSubmitted && !!errors.descripcion}
+                        />
+                        {isSubmitted && errors.descripcion && (
+                            <Form.Text className="text-danger"> {errors.descripcion.message as String} </Form.Text>
+                        )}
+                    </Form.Group>
+
+                    {/* CAPACIDAD */}
+                    <Form.Group controlId="capacidad">
+                        <Form.Label>Capacidad</Form.Label>
+                        <Form.Control
+                            type="number"
+                            placeholder="Ingrese la capacidad de la sala..."
+                            {...register("capacidad", {
+                                required: "Se requiere una capacidad.",
+                                pattern: {
+                                    value: capacity_regex,
+                                    message: "Debe estar en 10 y 130."
+                                }
+                            })}
+                            isInvalid={isSubmitted && !!errors.capacidad}
+                        />
+                        {isSubmitted && errors.capacidad && (
+                            <Form.Text className="text-danger"> {errors.capacidad.message as String} </Form.Text>
+                        )}
+                    </Form.Group>
+
+                    {/* NUMERO SALA */}
+                    <Form.Group controlId="num_sala">
+                        <Form.Label>Numero Sala</Form.Label>
+                        <Form.Control
+                            type="number"
+                            placeholder="Ingrese el numero de la sala..."
+                            {...register("num_sala", {
+                                required: "Se requiere un numero de sala.",
+                                pattern: {
+                                    value: num_sala_regex,
+                                    message: "Debe estar en 0 y 100."
+                                }
+                            })}
+                            isInvalid={isSubmitted && !!errors.num_sala}
+                        />
+                        {isSubmitted && errors.num_sala && (
+                            <Form.Text className="text-danger"> {errors.num_sala.message as String} </Form.Text>
+                        )}
+                    </Form.Group>
 
 
-                    {/* Sección de apellidos */}
-                    <div className="row mt-3">
-                        <Form.Group controlId="capacidad" className="col-md-6">
-                            <Form.Label>Capacidad</Form.Label>
-                            <Form.Control
-                                type="number"
-                                value={capacidad}
-                                onChange={(e) => setCapacidad(e.target.value)}
-                            />
-                        </Form.Group>
+                    {/* PISO */}
+                    <Form.Group controlId="piso">
+                        <Form.Label>Piso</Form.Label>
+                        <Form.Control
+                            type="number"
+                            placeholder="Ingrese el piso de la sala..."
+                            {...register("piso", {
+                                required: "Se requiere un piso.",
+                                pattern: {
+                                    value: piso_regex,
+                                    message: "Debe estar entre 1 y 5."
+                                }
+                            })}
+                            isInvalid={isSubmitted && !!errors.piso}
+                        />
+                        {isSubmitted && errors.piso && (
+                            <Form.Text className="text-danger"> {errors.piso.message as String} </Form.Text>
+                        )}
+                    </Form.Group>
 
-                        <Form.Group controlId="num_sala" className="col-md-6">
-                            <Form.Label>Numero Sala</Form.Label>
-                            <Form.Control
-                                type="number"
-                                value={num_sala}
-                                onChange={(e) => setNumSala(e.target.value)}
-                            />
-                        </Form.Group>
 
+                    {/* DISPONIBLE */}
+                    <Form.Group controlId="disponible">
+                        <Form.Label>Disponibilidad</Form.Label>
+                        <Form.Select {...register("num_sala")}>
+                            <option value={0}>Disponible</option>
+                            <option value={1}>Ocupada</option>
+                        </Form.Select>
+                    </Form.Group>
 
-                        <Form.Group controlId="disponible" className="col-md-6">
-                            <Form.Label>Estado</Form.Label>
-                            <Form.Select
-                                value={disponible}
-                                onChange={(e) => setDisponible(e.target.value)}
-                            >
-                                <option value={0}>Disponible</option>
-                                <option value={1}>Ocupada</option>
-                            </Form.Select>
-                        </Form.Group>
-
-                        <Form.Group controlId="precio_base_hora" className="col-md-6">
-                            <Form.Label>Precio Base Hora</Form.Label>
-                            <Form.Control
-                                type="text"
-                                value={precio_base_hora}
-                                onChange={(e) => setPrecioBaseHora(e.target.value)}
-                            />
-                        </Form.Group>
-
-                        <Form.Group controlId="id_centro_eventos" className="col-md-6">
-                            <Form.Label>ID Centro Eventos</Form.Label>
-                            <Form.Control
-                                type="number"
-                                value={id_centro_eventos}
-                                onChange={(e) => setIdCentroEventos(e.target.value)}
-                            />
-                        </Form.Group>
-
-                        <Form.Group controlId="id_persona" className="col-md-6">
-                            <Form.Label>ID Persona</Form.Label>
-                            <Form.Control
-                                type="number"
-                                value={id_persona}
-                                onChange={(e) => setIdPersona(e.target.value)}
-                            />
-                        </Form.Group>
-                    </div>
-
+                    {/* PRECIO BASE HORA*/}
+                    <Form.Group controlId="precio_base_hora">
+                        <Form.Label>Precio Base Hora</Form.Label>
+                        <Form.Control
+                            type="number"
+                            placeholder="Ingrese el precio base de la sala..."
+                            {...register("precio_base_hora", {
+                                required: "Se requiere un precio base.",
+                                pattern: {
+                                    value: precio_base_regex,
+                                    message: "Debe estar en 10 000 y 35 000."
+                                }
+                            })}
+                            isInvalid={isSubmitted && !!errors.precio_base_hora}
+                        />
+                        {isSubmitted && errors.precio_base_hora && (
+                            <Form.Text className="text-danger"> {errors.precio_base_hora.message as String} </Form.Text>
+                        )}
+                    </Form.Group>
                 </Form>
             </Modal.Body>
 
@@ -129,7 +183,8 @@ function Add_modal({ onClose, onCreate }) {
                 <Button variant="secondary" onClick={onClose}>
                     Cancelar
                 </Button>
-                <Button variant="primary" onClick={handleSubmit}>
+
+                <Button variant="primary" onClick={() => document.querySelector('form')?.requestSubmit()}>
                     Crear Sala
                 </Button>
             </Modal.Footer>

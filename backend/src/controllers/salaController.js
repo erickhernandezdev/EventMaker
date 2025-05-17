@@ -10,7 +10,6 @@ export const getSalasController = async (req, res) => {
         const salas = await getSalasModel();
         // Se envia la respuesta en formato JSON con los datos de las salas
         res.json(salas);
-        console.log("getsalascontroller exited!")
     } catch (error) {
         console.error("Error en el controlador:", error);
         res.status(500).json({ error: "Error al obtener salas" });

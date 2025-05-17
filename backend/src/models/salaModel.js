@@ -6,7 +6,7 @@ export async function getSalasModel() {
     const connection = await getConnection();
     // Consulta SQL que queremos ejecutar
     const query = "SELECT * FROM SALAS";
-    console.log("LLEGO LA SOLICITUD");
+    console.log("SOLICITUD REALIZADA");
     // 'executeQuery' se encarga de enviar la consulta a la base de datos
     const result = await executeQuery(query);
 
@@ -29,16 +29,17 @@ export async function addSalaModel(datosSala) {
     const connection = await getConnection();
     // Consulta SQL que queremos ejecutar
     const query = `
-    INSERT INTO SALAS (NOMBRE, DESCRIPCION, CAPACIDAD, NUMERO_SALA, DISPONIBLE, PRECIO_BASE_HORA, ID_CENTRO_EVENTOS, ID_PERSONA)
-    VALUES (:1, :2, :3, :4, :5, :6, :7, :8)
+    INSERT INTO SALAS (CAPACIDAD, NOMBRE, DESCRIPCION, NUMERO_SALA, PISO, DISPONIBLE, PRECIO_BASE_HORA, ID_CENTRO_EVENTOS, ID_PERSONA)
+    VALUES (:1, :2, :3, :4, :5, :6, :7, :8, :9)
   `;
 
     // Aquí pasamos los valores que se reciben desde el frontend
     const params = [
+        datosSala.CAPACIDAD,
         datosSala.NOMBRE,
         datosSala.DESCRIPCION,
-        datosSala.CAPACIDAD,
         datosSala.NUMERO_SALA,
+        datosSala.PISO,
         datosSala.DISPONIBLE,
         datosSala.PRECIO_BASE_HORA,
         datosSala.ID_CENTRO_EVENTOS,
@@ -64,19 +65,20 @@ export async function updateSalaModel(idSala, nuevosDatos) {
     // Consulta SQL de actualización usando el ID de la sala
     const query = `
     UPDATE SALAS
-    SET NOMBRE = :1,  
-    DESCRIPCION = :2, 
-    CAPACIDAD = :3,  
-    NUMERO_SALA = :4, 
-    DISPONIBLE = :5, 
-    PRECIO_BASE_HORA = :6, 
-    ID_CENTRO_EVENTOS = :7,
-    ID_PERSONA = :8
-    WHERE ID_SALA = :9
+    SET CAPACIDAD = :1,  
+    NOMBRE = :2, 
+    DESCRIPCION = :3,  
+    NUMERO_SALA = :4,
+    PISO = :5,
+    DISPONIBLE = :6,
+    PRECIO_BASE_HORA = :7, 
+    ID_CENTRO_EVENTOS = :8,
+    ID_PERSONA = :9
+    WHERE ID_SALA = :10
   `;
 
     // Aquí pasamos los nuevos datos que se reciben desde el frontend
-    const values = [nuevosDatos.NOMBRE, nuevosDatos.DESCRIPCION, nuevosDatos.CAPACIDAD, idSala];
+    const values = [nuevosDatos.CAPACIDAD, nuevosDatos.NOMBRE, nuevosDatos.DESCRIPCION, nuevosDatos.NUMERO_SALA, nuevosDatos.PISO, nuevosDatos.DISPONIBLE, nuevosDatos.PRECIO_BASE_HORA, nuevosDatos.ID_CENTRO_EVENTOS, nuevosDatos.ID_PERSONA, idSala];
 
     // 'executeQuery' se encarga de enviar la consulta a la base de datos
     await executeQuery(query, values);
