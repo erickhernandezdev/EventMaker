@@ -6,7 +6,7 @@ function ViewModal({ entity, onClose }) {
     return (
         <Modal show onHide={onClose} backdrop="static" keyboard={false}>
             <Modal.Header closeButton>
-                <Modal.Title>Detalles de la sala {entity.name}</Modal.Title>
+                <Modal.Title>Detalles de "{entity.name}"</Modal.Title>
             </Modal.Header>
             <Modal.Body>
                 <p><strong>Nombre:</strong> {entity.NOMBRE}</p>

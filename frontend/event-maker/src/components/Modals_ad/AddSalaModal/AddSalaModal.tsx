@@ -14,8 +14,8 @@ function Add_modal({ onClose, onCreate }) {
     } = useForm();
 
     // REGEX PARA VALIDAR FIELDS
-    const name_regex = /^[a-zA-Z0-9 ]{8,20}$/
-    const desc_regex = /^[a-zA-Z0-9 ]{15,50}$/
+    const name_regex = /^[a-zA-Z0-9 ]{8,20}$/;
+    const desc_regex = /^[a-zA-Z0-9 ]{15,50}$/;
     const capacity_regex = /^(1[0-2][0-9]|130|[1-9][0-9]|10)$/;
     const num_sala_regex = /^(100|[1-9]?[0-9])$/;
     const piso_regex = /^[1-5]$/;
@@ -108,7 +108,7 @@ function Add_modal({ onClose, onCreate }) {
 
                     {/* NUMERO SALA */}
                     <Form.Group controlId="num_sala">
-                        <Form.Label>Numero Sala</Form.Label>
+                        <Form.Label>Número Sala</Form.Label>
                         <Form.Control
                             type="number"
                             placeholder="Ingrese el numero de la sala..."
@@ -125,7 +125,6 @@ function Add_modal({ onClose, onCreate }) {
                             <Form.Text className="text-danger"> {errors.num_sala.message as String} </Form.Text>
                         )}
                     </Form.Group>
-
 
                     {/* PISO */}
                     <Form.Group controlId="piso">
@@ -151,7 +150,7 @@ function Add_modal({ onClose, onCreate }) {
                     {/* DISPONIBLE */}
                     <Form.Group controlId="disponible">
                         <Form.Label>Disponibilidad</Form.Label>
-                        <Form.Select {...register("num_sala")}>
+                        <Form.Select {...register("disponible")}>
                             <option value={0}>Disponible</option>
                             <option value={1}>Ocupada</option>
                         </Form.Select>
