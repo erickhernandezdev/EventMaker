@@ -93,7 +93,7 @@ function Login() {
         </Form.Group>
 
         <Form.Group className="mb-3" controlId="formBasicEmail">
-          <Form.Label>Usuario</Form.Label>
+          <Form.Label>Usuario*</Form.Label>
           <Form.Control
             required
             type="email"
@@ -107,7 +107,7 @@ function Login() {
         </Form.Group>
 
         <Form.Group className="mb-3" controlId="formBasicPassword">
-          <Form.Label>Contraseña</Form.Label>
+          <Form.Label>Contraseña*</Form.Label>
           <Form.Control
             required
             type="password"

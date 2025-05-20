@@ -84,7 +84,7 @@ function Register() {
         <Form.Label className="fw-bold fs-3">Registrarse</Form.Label>
 
         <Form.Group className="mb-3" controlId="formBasicName1">
-          <Form.Label>Nombre</Form.Label>
+          <Form.Label>Nombre*</Form.Label>
           <Form.Control
             required
             type="text"
@@ -111,7 +111,7 @@ function Register() {
         </Form.Group>
 
         <Form.Group controlId="formLastName1">
-          <Form.Label>Primer Apellido</Form.Label>
+          <Form.Label>Primer Apellido*</Form.Label>
           <Form.Control
             required
             type="text"
@@ -139,7 +139,7 @@ function Register() {
         </Form.Group>
 
         <Form.Group className="mb-3" controlId="formEmail">
-          <Form.Label>Correo electrónico</Form.Label>
+          <Form.Label>Correo electrónico*</Form.Label>
           <Form.Control
             required
             type="email"
@@ -153,7 +153,7 @@ function Register() {
         </Form.Group>
 
         <Form.Group className="mb-3" controlId="formPassword">
-          <Form.Label>Contraseña</Form.Label>
+          <Form.Label>Contraseña*</Form.Label>
           <Form.Control
             required
             type="password"
@@ -168,7 +168,7 @@ function Register() {
         </Form.Group>
 
         <Form.Group className="mb-3" controlId="formPassword">
-          <Form.Label>Confirmación de Contraseña</Form.Label>
+          <Form.Label>Confirmación de Contraseña*</Form.Label>
           <Form.Control
             required
             type="password"
@@ -182,7 +182,7 @@ function Register() {
         </Form.Group>
 
         <Form.Group className="mb-3" controlId="formId">
-          <Form.Label>Documento de identidad</Form.Label>
+          <Form.Label>Documento de identidad*</Form.Label>
           <Form.Control
             required
             type="text"
@@ -198,7 +198,7 @@ function Register() {
         </Form.Group>
 
         <Form.Group className="mb-3" controlId="formTel">
-          <Form.Label>Número telefónico</Form.Label>
+          <Form.Label>Número telefónico*</Form.Label>
           <Form.Control
             required
             type="tel"
@@ -214,7 +214,7 @@ function Register() {
         </Form.Group>
 
         <Form.Group className="mb-3" controlId="formBirth">
-          <Form.Label>Fecha de nacimiento</Form.Label>
+          <Form.Label>Fecha de nacimiento*</Form.Label>
           <Form.Control
             required
             type="text"
@@ -229,7 +229,7 @@ function Register() {
         </Form.Group>
 
         <Form.Group className="mb-3" controlId="formBasicName">
-          <Form.Label>Dirección de residencia</Form.Label>
+          <Form.Label>Dirección de residencia*</Form.Label>
           <Form.Control
             required
             type="text"
