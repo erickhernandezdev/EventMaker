@@ -16,7 +16,7 @@ export async function getConnection() {
 }
 
 // Función para ejecutar una consulta SQL en la base de datos
-export async function executeQuery(query, value = [], options = {}) {
+export async function executeQuery(query, value = []) {
   let connection;
   try {
     connection = await getConnection();
