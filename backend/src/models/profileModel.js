@@ -43,8 +43,6 @@ export async function deactivateUser(idUser) {
     `;
     const result = await executeQueryGetAll(query, idUser, { autoCommit: true });
     return result.rowsAffected > 0;
-
-
 }
 
 // Función utilizada para actualizar un usuario
