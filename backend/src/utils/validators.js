@@ -43,7 +43,7 @@ export function validateUserInformation(information, rol) {
     if (!/^(0[1-9]|[12][0-9]|3[01])-(0[1-9]|1[0-2])-\d{4}$/.test(information.birthDate))
         return "La fecha debe estar en formato dd-mm-yyyy.";
 
-    // Rol debe ser 'C' o 'a'
+    // Rol debe ser 'C' o 'A'
     if (information.role != rol)
         return `El rol debe ser '${rol}'`;
 
