@@ -24,7 +24,7 @@ export async function getTiposServiciosModel() {
 }
 
 // Función que agrega un nuevo tipo de servicio a la base de datos
-export async function addTiposServicioModel(datosTiposServicios) {
+export async function addTiposServiciosModel(datosTiposServicios) {
     // Se establece conexión con la base de datos
     const connection = await getConnection();
     // Consulta SQL que queremos ejecutar
@@ -52,7 +52,7 @@ export async function addTiposServicioModel(datosTiposServicios) {
 }
 
 // Función que actualiza una sala en la base de datos
-export async function updateTiposServicioModel(idTipoServicio, nuevosDatos) {
+export async function updateTiposServiciosModel(idTipoServicio, nuevosDatos) {
     // Se establece conexión con la base de datos
     const connection = await getConnection();
 
@@ -79,7 +79,7 @@ export async function updateTiposServicioModel(idTipoServicio, nuevosDatos) {
 }
 
 // Función que elimina una sala de la base de datos
-export async function deleteTiposServicioModel(idTipoServicio) {
+export async function deleteTiposServiciosModel(idTipoServicio) {
     // Se establece conexión con la base de datos
     const connection = await getConnection();
 
