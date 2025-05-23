@@ -1,5 +1,4 @@
 import Modal from 'react-bootstrap/Modal';
-import { Button } from 'react-bootstrap';
 import "../../../Modals_su/view_modal/view_modal.css"
 
 function ViewModal({ entity, onClose }) {

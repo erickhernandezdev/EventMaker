@@ -35,12 +35,13 @@ export const addTiposServiciosController = async (req, res) => {
 // Se encarga de actualizar un Tipo de Servicio en la base de datos
 export const updateTiposServiciosController = async (req, res) => {
     try {
+        console.log(req.params.idTipoServicio);
         // Se recibe el ID del tipo de servicio a actualizar y los nuevos datos
-        const idTiposServicios = req.params.idTiposServicios;
+        const idTipoServicio = req.params.idTipoServicio;
         const nuevosDatos = req.body;
 
         // Se llama a la función para actualizar el tipo de servicio en la base de datos
-        const resultado = await updateTiposServiciosModel(idTiposServicios, nuevosDatos);
+        const resultado = await updateTiposServiciosModel(idTipoServicio, nuevosDatos);
 
         // Se envia la respuesta en formato JSON con el mensaje de éxito
         res.json({ mensaje: "Tipo de Servicio actualizado correctamente", resultado });
@@ -54,10 +55,10 @@ export const updateTiposServiciosController = async (req, res) => {
 export const deleteTiposServiciosController = async (req, res) => {
     try {
         // Se recibe el ID del Tipo de Servicio a eliminar.
-        const { idTiposServicios } = req.params;
-        console.log("ID del tipo de servicio a eliminar (estamos en el controlador):", idTiposServicios);
+        const { idTipoServicio } = req.params;
+        console.log("ID del tipo de servicio a eliminar (estamos en el controlador):", idTipoServicio);
         // Se llama a la función para eliminar el tipo de servicio de la base de datos
-        const resultado = await deleteTiposServiciosModel(idTiposServicios);
+        const resultado = await deleteTiposServiciosModel(idTipoServicio);
         // Se envia la respuesta en formato JSON con el mensaje de éxito
         res.status(200).json(resultado);
     } catch (error) {
