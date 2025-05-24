@@ -14,14 +14,16 @@ function Add_modal({ onClose, onCreate }) {
     } = useForm();
 
     // REGEX PARA VALIDAR FIELDS
-    const name_regex = /^[a-zA-Z0-9 ]{8,20}$/;
-    const desc_regex = /^[a-zA-Z0-9 ]{15,50}$/;
+    const name_regex = /^[a-zA-Z0-9 ,._\/]{4,20}$/;
+    const desc_regex = /^[a-zA-Z0-9 ,._\/]{15,50}$/;
+    const path_regex = /^[a-zA-Z0-9 ,._\/]{4,25}$/;
 
     const onSubmit = async (data) => {
         const nuevoTipoServicio = {
             NOMBRE: data.nombre,
             DESCRIPCION: data.descripcion,
-            ID_PERSONA: 16
+            ID_PERSONA: 16,
+            IMAGEN_CARTA: data.imagen_carta,
         };
         await onCreate(nuevoTipoServicio);
         onClose();
@@ -73,6 +75,26 @@ function Add_modal({ onClose, onCreate }) {
                         />
                         {isSubmitted && errors.descripcion && (
                             <Form.Text className="text-danger"> {errors.descripcion.message as String} </Form.Text>
+                        )}
+                    </Form.Group>
+
+                    {/* IMAGEN CARTA */}
+                    <Form.Group controlId="imagen_carta">
+                        <Form.Label>Imagen Carta</Form.Label>
+                        <Form.Control
+                            type="text"
+                            placeholder="Ingrese el nombre de la imagen (se asume que es 'jpeg')."
+                            {...register("imagen_carta", {
+                                required: "Se requiere un nombre de imagen.",
+                                pattern: {
+                                    value: path_regex,
+                                    message: "Debe tener entre 4 y 25 caracteres alfanuméricos."
+                                }
+                            })}
+                            isInvalid={isSubmitted && !!errors.nombre}
+                        />
+                        {isSubmitted && errors.imagen_carta && (
+                            <Form.Text className="text-danger"> {errors.imagen_carta.message as String} </Form.Text>
                         )}
                     </Form.Group>
 

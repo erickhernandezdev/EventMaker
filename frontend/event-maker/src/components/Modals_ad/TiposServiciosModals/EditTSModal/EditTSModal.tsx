@@ -12,7 +12,8 @@ const EditTipoServicioModal = ({ formData, onChange, onClose, onSave }) => {
     } = useForm({
         defaultValues: {
             NOMBRE: formData.NOMBRE,
-            DESCRIPCION: formData.DESCRIPCION
+            DESCRIPCION: formData.DESCRIPCION,
+            IMAGEN_CARTA: formData.IMAGEN_CARTA,
         },
     });
 
@@ -22,8 +23,9 @@ const EditTipoServicioModal = ({ formData, onChange, onClose, onSave }) => {
     };
 
     // REGEX PARA VALIDAR FIELDS
-    const name_regex = /^[a-zA-Z0-9]{8,20}$/;
-    const desc_regex = /^[a-zA-Z0-9 ,.]{15,50}$/;
+    const name_regex = /^[a-zA-Z0-9 ,._\/]{4,20}$/;
+    const desc_regex = /^[a-zA-Z0-9 ,._\/]{15,50}$/;
+    const path_regex = /^[a-zA-Z0-9 ,._\/]{4,25}$/;
 
     return (
         <Modal show onHide={onClose} backdrop="static" keyboard={false} >
@@ -72,6 +74,26 @@ const EditTipoServicioModal = ({ formData, onChange, onClose, onSave }) => {
                         />
                         {errors.DESCRIPCION && (
                             <Form.Text className="text-danger">{errors.DESCRIPCION.message as String}</Form.Text>
+                        )}
+                    </FormGroup>
+
+                    {/* IMAGEN CARTA */}
+                    <FormGroup>
+                        <Form.Label>Imagen Carta</Form.Label>
+                        <Form.Control
+                            type="text"
+                            id="imagen_carta"
+                            {...register("IMAGEN_CARTA", {
+                                required: "La imagen de carta es obligatoria.",
+                                pattern: {
+                                    value: path_regex,
+                                    message: "Debe tener entre 4 y 25 caracteres alfanuméricos."
+                                },
+                            })}
+                            onChange={onChange}
+                        />
+                        {errors.IMAGEN_CARTA && (
+                            <Form.Text className="text-danger">{errors.IMAGEN_CARTA.message as String}</Form.Text>
                         )}
                     </FormGroup>
 

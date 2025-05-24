@@ -29,8 +29,8 @@ export async function addTiposServiciosModel(datosTiposServicios) {
     const connection = await getConnection();
     // Consulta SQL que queremos ejecutar
     const query = `
-    INSERT INTO TIPOS_SERVICIOS (NOMBRE, DESCRIPCION, ID_PERSONA)
-    VALUES (:1, :2, :3)
+    INSERT INTO TIPOS_SERVICIOS (NOMBRE, DESCRIPCION, ID_PERSONA, IMAGEN_CARTA)
+    VALUES (:1, :2, :3, :4)
   `;
 
     // Aquí pasamos los valores que se reciben desde el frontend
@@ -38,6 +38,7 @@ export async function addTiposServiciosModel(datosTiposServicios) {
         datosTiposServicios.NOMBRE,
         datosTiposServicios.DESCRIPCION,
         datosTiposServicios.ID_PERSONA,
+        datosTiposServicios.IMAGEN_CARTA,
     ];
 
     console.log("LLEGÓ LA SOLICITUD");
@@ -61,12 +62,13 @@ export async function updateTiposServiciosModel(idTipoServicio, nuevosDatos) {
     UPDATE TIPOS_SERVICIOS
     SET NOMBRE = :1, 
     DESCRIPCION = :2,  
-    ID_PERSONA = :3
-    WHERE ID_TIPO_SERVICIO = :4
+    ID_PERSONA = :3,
+    IMAGEN_CARTA = :4
+    WHERE ID_TIPO_SERVICIO = :5
   `;
 
     // Aquí pasamos los nuevos datos que se reciben desde el frontend
-    const values = [nuevosDatos.NOMBRE, nuevosDatos.DESCRIPCION, nuevosDatos.ID_PERSONA, idTipoServicio];
+    const values = [nuevosDatos.NOMBRE, nuevosDatos.DESCRIPCION, nuevosDatos.ID_PERSONA, nuevosDatos.IMAGEN_CARTA, idTipoServicio];
 
     // 'executeQuery' se encarga de enviar la consulta a la base de datos
     await executeQuery(query, values);

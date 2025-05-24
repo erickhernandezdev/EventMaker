@@ -127,6 +127,7 @@ const EntitiesList = () => {
     NOMBRE: "",
     DESCRIPCION: "",
     ID_PERSONA: 16,
+    IMAGEN_CARTA: "",
   });
 
   // Estado para almacenar la entidad seleccionada para editar o eliminar
@@ -225,9 +226,9 @@ const EntitiesList = () => {
         } else {
           // Si hay datos, se asignan las imágenes a los tipos de servicio
           const tiposServicioConImagen = data
-            .map((tipo_servicio, index) => ({
+            .map((tipo_servicio) => ({
               ...tipo_servicio,
-              photo: imagenesTipoServicio[index % imagenesTipoServicio.length],
+              photo: '/images/tiposServicio/' + tipo_servicio.IMAGEN_CARTA + '.jpg',
               name: tipo_servicio.NOMBRE,
             }))
             // Se ordenan las salas por ID_TIPO_SERVICIO
@@ -350,6 +351,7 @@ const EntitiesList = () => {
         NOMBRE: entity.NOMBRE,
         DESCRIPCION: entity.DESCRIPCION,
         ID_PERSONA: 16,
+        IMAGEN_CARTA: entity.IMAGEN_CARTA,
       });
     }
     setEditModalOpen(true);
