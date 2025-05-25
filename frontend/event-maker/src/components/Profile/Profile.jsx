@@ -37,6 +37,8 @@ function Profile() {
   // Iniciar el navegador de rutas
   const navigate = useNavigate();
 
+  const [jwt, setJwt] = useState('');
+
   // Obtener perfil al cargar el componente
   useEffect(() => {
     const fetchProfile = async () => {
@@ -52,23 +54,24 @@ function Profile() {
       try {
         authData = JSON.parse(authDataString);
       } catch (err) {
-        console.error("Token inválido o corrupto:", err);
         localStorage.removeItem("authData");
         navigate("/login");
         return;
       }
 
-      const jwt = authData.jwt;
-      if (!jwt) {
+      if (!authData.jwt) {
         console.error("Token vacío o inválido");
         localStorage.removeItem("authData");
         navigate("/login");
         return;
       }
 
+      // Guardar el jwt en el estado
+      setJwt(authData.jwt);
+
       try {
         setLoading(true);
-        const result = await getProfile(jwt);
+        const result = await getProfile(authData.jwt);
         console.log(result);
 
         setProfile({
@@ -94,7 +97,6 @@ function Profile() {
 
     fetchProfile();
   }, [navigate]);
-
 
   return (
     <div style={{ display: 'flex', justifyContent: 'center' }}>
