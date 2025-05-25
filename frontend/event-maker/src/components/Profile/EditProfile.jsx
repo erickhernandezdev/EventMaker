@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import Form from 'react-bootstrap/Form';
-// TODO: API !!!!!! IMPORTANT, DON'T FORGET
 //import { postProfile } from '../../api/profile.js'
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
@@ -220,6 +219,18 @@ function EditProfile() {
                   }}
                 />
               </Form.Group>
+              <div className="d-flex justify-content-center pt-3 pb-3">
+                <Button variant="primary" type="submit" className="w-100" disabled={loading}>
+                  {loading ? (
+                    <>
+                      <span role="status"></span>
+                      Editando...
+                    </>
+                  ) : (
+                    "Guardar"
+                  )}
+                </Button>
+              </div>
 
               {loading && <Loading />}
 
