@@ -1,6 +1,7 @@
 backend/src/node_modules/
 frontend/src/node_modules/
 frontend/event-maker/node_modules/
+node_modules/
 package.json
 package-lock.json
 .env
