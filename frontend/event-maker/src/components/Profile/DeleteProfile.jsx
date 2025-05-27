@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useForm } from 'react-hook-form';
 import { Form, Button, Container } from 'react-bootstrap';
 import { deactivateProfile } from '../../api/profile.js';
 import Loading from '../Loading/Loading.jsx'
@@ -7,34 +8,52 @@ import { useNavigate } from 'react-router-dom';
 import './Profile.css';
 
 
-function DeleteProfile({ profile, setProfile, jwt }) {
-  // para eliminar la cuenta
-  const [deletePassword, setDeletePassword] = useState('');
+function DeleteProfile({ setProfile, jwt }) {
+  const {
+    register,
+    handleSubmit,
+    watch,
+    formState: { errors, isSubmitted },
+  } = useForm();
   // Para mostrar un simbolo de "cargando" mientras el API responde
   const [loading, setLoading] = useState(false);
   // Para mostrar el mensaje de error
   const [errorMessage, setErrorMessage] = useState('');
   // Iniciar el navegador de rutas
   const navigate = useNavigate();
+  // Para llevar el control de que hay una alerta activa
+  const [hasAlert, setHasAlert] = useState(false);
 
-  const handleDelete = async (e) => {
-    e.preventDefault();
+
+  // Se usa para borrar las alertas de bootstrap 5 cuando hay cambios en los formularios. 
+  useEffect(() => {
+    const subscription = watch(() => {
+      if (hasAlert) {
+        setErrorMessage('');
+        setHasAlert(false)
+      }
+    });
+    return () => subscription.unsubscribe();
+  }, [watch, hasAlert]);
+
+  const handleDelete = async (data) => {
     setErrorMessage('');
     setLoading(true);
 
     try {
-      await deactivateProfile(jwt, deletePassword);
-      alert("Cuenta eliminada exitosamente.");
+      await deactivateProfile(jwt, data.deletePassword);
+      alert("Cuenta eliminada exitosamente");
       localStorage.removeItem("authData");
       setProfile(null); // Limpiar perfil en contexto
       navigate("/login");
     } catch (error) {
       console.error("Error al eliminar la cuenta:", error);
       if (error.response && error.response.status === 401) {
-        setErrorMessage("Contraseña incorrecta.");
+        setErrorMessage("Contraseña incorrecta");
       } else {
-        setErrorMessage("No se pudo eliminar la cuenta.");
+        setErrorMessage("No se pudo eliminar la cuenta");
       }
+      setHasAlert(true);
     } finally {
       setLoading(false);
     }
@@ -42,7 +61,7 @@ function DeleteProfile({ profile, setProfile, jwt }) {
 
   return (
     <Container className="w-80 p-4 bg-light rounded shadow-sm mt-3 mb-5">
-      <Form onSubmit={handleDelete} style={{ border: 'none', boxShadow: 'none', background: 'transparent', width: '100%', padding: 0 }}>
+      <Form onSubmit={handleSubmit(handleDelete)} style={{ border: 'none', boxShadow: 'none', background: 'transparent', width: '100%', padding: 0 }}>
         <Form.Text className="text-muted m-0">
           <p className="text-danger text-justify">
             Esta acción es permanente. Por favor, confirma tu contraseña para eliminar tu cuenta.
@@ -52,18 +71,22 @@ function DeleteProfile({ profile, setProfile, jwt }) {
           <Form.Control
             type="password"
             placeholder="Ingresa tu contraseña"
-            required
-            value={deletePassword}
-            onChange={(e) => setDeletePassword(e.target.value)}
+            isInvalid={isSubmitted && !!errors.deletePassword}
+            {...register('deletePassword', {
+              required: 'Este campo es obligatorio.'
+            })}
             disabled={loading}
           />
+          <Form.Control.Feedback type="invalid">
+            {errors.deletePassword?.message}
+          </Form.Control.Feedback>
         </Form.Group>
         <Button variant="danger" type="submit" disabled={loading} className="w-100">
           {loading ? 'Eliminando...' : 'Eliminar cuenta'}
         </Button>
         {/* Mensajes de error */}
         {errorMessage && (
-          <div className="alert alert-danger pt-2 pb-2 mt-3" role="alert">
+          <div className="alert alert-danger text-center pt-2 pb-2 mt-3" role="alert">
             {errorMessage}
           </div>
         )}

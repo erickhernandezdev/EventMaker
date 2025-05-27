@@ -142,7 +142,6 @@ function Profile() {
             {/* Vista para eliminar cuenta.*/}
             {view === 'delete' && (
               <DeleteProfile
-                profile={profile}
                 setProfile={setProfile}
                 jwt={jwt}
               />
