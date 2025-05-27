@@ -90,7 +90,7 @@ function Profile() {
         console.log("Perfil cargado:", result);
       } catch (error) {
         console.error("Error al cargar el perfil:", error);
-        setErrorMessage("No se pudo cargar el perfil.");
+        setErrorMessage("No se pudo cargar el perfil");
       } finally {
         setLoading(false);
       }
@@ -126,16 +126,21 @@ function Profile() {
             {/* Vista de cerrar sesión */}
             {view === 'logout' && (
               <Container className=" w-80 p-4 bg-light rounded shadow-sm mt-3 mb-5">
-                <p>¿Deseas cerrar sesión?</p>
-                <Button
-                  variant="secondary"
-                  onClick={() => {
-                    localStorage.removeItem("authData");
-                    navigate("/login");
-                  }}
-                >
-                  Aceptar
-                </Button>
+                <div className='div-panel'>
+                  <p className="text-muted text-justify text-reduced">
+                    Presione el siguiente botón para cerrar la sesión.
+                  </p>
+                  <Button
+                    variant="secondary"
+                    className="w-100"
+                    onClick={() => {
+                      localStorage.removeItem("authData");
+                      navigate("/login");
+                    }}
+                  >
+                    Cerrar Sesión
+                  </Button>
+                </div>
               </Container>
             )}
 

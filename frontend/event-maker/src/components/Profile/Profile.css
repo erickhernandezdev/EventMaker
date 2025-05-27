@@ -11,3 +11,12 @@
 .text-justify {
     text-align: justify;
 }
+
+.text-reduced {
+    font-size: .875em;
+}
+
+.div-panel {
+    width: 100%;
+    max-width: 400px;
+}
