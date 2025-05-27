@@ -4,7 +4,7 @@ import { Form, Button, Container } from 'react-bootstrap';
 import { changePassword } from '../../api/profile.js';
 import Loading from '../Loading/Loading.jsx';
 
-import './ChangePassword.css';
+import './Profile.css';
 
 function ChangePassword({ jwt }) {
     const {

@@ -4,6 +4,9 @@ import { deactivateProfile } from '../../api/profile.js';
 import Loading from '../Loading/Loading.jsx'
 import { useNavigate } from 'react-router-dom';
 
+import './Profile.css';
+
+
 function DeleteProfile({ profile, setProfile, jwt }) {
   // para eliminar la cuenta
   const [deletePassword, setDeletePassword] = useState('');
@@ -39,11 +42,13 @@ function DeleteProfile({ profile, setProfile, jwt }) {
 
   return (
     <Container className="w-80 p-4 bg-light rounded shadow-sm mt-3 mb-5">
-      <p className="text-danger">
-        Esta acción es permanente. Por favor, confirma tu contraseña para eliminar tu cuenta.
-      </p>
       <Form onSubmit={handleDelete} style={{ border: 'none', boxShadow: 'none', background: 'transparent', width: '100%', padding: 0 }}>
-        <Form.Group className="mb-3" controlId="formDeletePassword">
+        <Form.Text className="text-muted m-0">
+          <p className="text-danger text-justify">
+            Esta acción es permanente. Por favor, confirma tu contraseña para eliminar tu cuenta.
+          </p>
+        </Form.Text>
+        <Form.Group className="mb-3 mt-3" controlId="formDeletePassword">
           <Form.Control
             type="password"
             placeholder="Ingresa tu contraseña"
@@ -53,16 +58,18 @@ function DeleteProfile({ profile, setProfile, jwt }) {
             disabled={loading}
           />
         </Form.Group>
-        <Button variant="danger" type="submit" disabled={loading}>
+        <Button variant="danger" type="submit" disabled={loading} className="w-100">
           {loading ? 'Eliminando...' : 'Eliminar cuenta'}
         </Button>
+        {/* Mensajes de error */}
+        {errorMessage && (
+          <div className="alert alert-danger pt-2 pb-2 mt-3" role="alert">
+            {errorMessage}
+          </div>
+        )}
+        {/* "Spinner" */}
+        {loading && <Loading />}
       </Form>
-      {errorMessage && (
-        <div className="alert alert-danger pt-2 pb-2 mt-3 w-25" role="alert">
-          {errorMessage}
-        </div>
-      )}
-      {loading && <Loading />}
     </Container>
   );
 

@@ -7,3 +7,7 @@
     gap: 1rem;
     min-height: 80vh;
 }
+
+.text-justify {
+    text-align: justify;
+}
