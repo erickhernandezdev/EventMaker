@@ -4,11 +4,11 @@ import { getProfile } from '../../api/profile.js'
 import { formatDate } from '../Utilities/Utilities.jsx'
 import { useNavigate } from "react-router-dom";
 import { Container, Row, Col, ListGroup } from 'react-bootstrap';
-import { useContext } from 'react';
 import Loading from "../Loading/Loading.jsx";
 import "./Profile.css";
 import ProfileInfo from './ProfileInfo.jsx';
 import DeleteProfile from './DeleteProfile.jsx';
+import ChangePassword from './ChangePassword.jsx';
 
 function Profile() {
   // Manejo de los estados
@@ -54,6 +54,7 @@ function Profile() {
       try {
         authData = JSON.parse(authDataString);
       } catch (err) {
+        console.error("Error en los credenciales de autenticación: ", err)
         localStorage.removeItem("authData");
         navigate("/login");
         return;
@@ -143,6 +144,13 @@ function Profile() {
               <DeleteProfile
                 profile={profile}
                 setProfile={setProfile}
+                jwt={jwt}
+              />
+            )}
+
+            {/* Vista para cambiar la contraseña. */}
+            {view === 'changePassword' && (
+              <ChangePassword
                 jwt={jwt}
               />
             )}

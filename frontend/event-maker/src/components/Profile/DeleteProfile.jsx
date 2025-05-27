@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Form, Button, Container } from 'react-bootstrap';
 import { deactivateProfile } from '../../api/profile.js';
-import Loading from '../Loading/Loading.jsx';
+import Loading from '../Loading/Loading.jsx'
 import { useNavigate } from 'react-router-dom';
 
 function DeleteProfile({ profile, setProfile, jwt }) {
@@ -62,6 +62,7 @@ function DeleteProfile({ profile, setProfile, jwt }) {
           {errorMessage}
         </div>
       )}
+      {loading && <Loading />}
     </Container>
   );
 
