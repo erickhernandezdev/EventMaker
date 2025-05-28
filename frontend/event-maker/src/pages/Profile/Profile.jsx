@@ -4,7 +4,7 @@ import "./Profile.css";
 import "../../assets/global.css"
 import Profile from "../../components/Profile/Profile";
 
-function Profile() {
+function ProfilePage() {
   return (
     <main className="profile-main">
       {/* poner Slider, AboutUs, etc */}
@@ -13,4 +13,4 @@ function Profile() {
   );
 }
 
-export default Profile;
+export default ProfilePage;
