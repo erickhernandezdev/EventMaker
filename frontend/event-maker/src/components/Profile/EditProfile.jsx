@@ -2,9 +2,9 @@ import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { Form, Button, Container } from 'react-bootstrap';
 import { changePassword } from '../../api/profile.js';
+import { FaEdit } from 'react-icons/fa';
+import FormField from '../FormField/FormField.jsx';
 import Loading from '../Loading/Loading.jsx';
-
-
 import './Profile.css';
 
 function EditProfile({ jwt }) {
@@ -12,15 +12,21 @@ function EditProfile({ jwt }) {
     register,
     handleSubmit,
     watch,
-    formState: { errors, isSubmitted },
+    formState: { errors },
     reset
-  } = useForm();
+  } = useForm({
+    // validar los campos del formulario cada vez que hay cambios
+    mode: "onChange",
+    reValidateMode: "onChange"
+  });
 
   const [loading, setLoading] = useState(false);
   const [successMessage, setSuccessMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   // Para llevar el control de que hay una alerta activa
   const [hasAlert, setHasAlert] = useState(false);
+  // Para llevar el control de que hay una alerta activa
+  const [isEditMode, setIsEditMode] = useState(false);
 
   // Se usa para borrar las alertas de bootstrap 5 cuando hay cambios en los formularios. 
   useEffect(() => {
@@ -28,11 +34,17 @@ function EditProfile({ jwt }) {
       if (hasAlert) {
         setErrorMessage('');
         setSuccessMessage('');
-        setHasAlert(false)
+        setHasAlert(false);
       }
     });
     return () => subscription.unsubscribe();
   }, [watch, hasAlert]);
+
+  // Se ejecuta cuando se hace click en el icono de editar
+  const handleEditClick = () => {
+    setIsEditMode(true);
+    console.log("Se hizo clic en el ícono de editar");
+  };
 
   // Se ejecuta cuando se envía el formulario 
   const onSubmit = async (data) => {
@@ -61,150 +73,167 @@ function EditProfile({ jwt }) {
       setLoading(false);
     }
   };
-  //  `` , ``, ``, ``,
-  // `phone` y ``
+
   return (
     <Container className="w-80 p-4 bg-light rounded shadow-sm mt-3 mb-5">
       <Form onSubmit={handleSubmit(onSubmit)} noValidate className='transparent-box'>
-        {/* Primer nombre */}
-        <Form.Group className="mb-3 mt-3" controlId="formCurrentPassword">
-          <Form.Label>Nombre *</Form.Label>
-          <Form.Control
-            type="text"
-            placeholder="Ingresa tu primer nombre"
-            isInvalid={isSubmitted && !!errors.firstName}
-            {...register('firstName', {
-              required: 'Este campo es obligatorio.',
-              pattern: {
-                value: /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{1,}$/,
-                message: "El primer nombre debe tener al menos 2 caracteres y comenzar con mayúscula."
-              }
-            })}
-            disabled={loading}
+        <div className="d-flex align-items-center justify-content-between mb-3">
+          {/* Titulo */}
+          <Form.Label className="fw-bold fs-3 mb-0">
+            {isEditMode ? "Editar perfil" : "Mi perfil"}
+          </Form.Label>
+          {/* Icono editar perfil */}
+          <FaEdit
+            className="text-primary" size={20} role="button" title="Editar"
+            onClick={handleEditClick}
+            hidden={isEditMode}
+            style={{ cursor: 'pointer' }}
           />
-          <Form.Control.Feedback type="invalid">
-            {errors.firstName?.message}
-          </Form.Control.Feedback>
-        </Form.Group>
+        </div>
+
+        {/* Primer nombre */}
+        <FormField
+          register={register}
+          errors={errors}
+          loading={loading}
+          name="firstName"
+          label="Nombre"
+          placeholder="Ingresa tu primer nombre"
+          required={true}
+          pattern={{
+            value: /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{1,}$/,
+            message: "Debe tener al menos 2 caracteres y comenzar con mayúscula."
+          }}
+          disabled={!isEditMode}
+          isEditMode={isEditMode}
+        />
 
         {/* Segundo nombre */}
-        <Form.Group className="mb-3 mt-3" controlId="formCurrentPassword">
-          <Form.Label>Segundo nombre </Form.Label>
-          <Form.Control
-            type="text"
-            placeholder="Ingresa tu segundo nombre"
-            isInvalid={isSubmitted && !!errors.middleName}
-            {...register('middleName', {
-              pattern: {
-                value: /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{1,}$/,
-                message: "El segundo nombre debe tener al menos 2 caracteres y comenzar con mayúscula."
-              }
-            })}
-            disabled={loading}
-          />
-          <Form.Control.Feedback type="invalid">
-            {errors.middleName?.message}
-          </Form.Control.Feedback>
-        </Form.Group>
+        <FormField
+          register={register}
+          errors={errors}
+          loading={loading}
+          name="middleName"
+          label="Segundo nombre"
+          placeholder="Ingresa tu segundo nombre"
+          pattern={{
+            value: /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{1,}$/,
+            message: "Debe tener al menos 2 caracteres y comenzar con mayúscula."
+          }}
+          disabled={!isEditMode}
+          isEditMode={isEditMode}
+        />
 
         {/* Primer apellido */}
-        <Form.Group className="mb-3 mt-3" controlId="formCurrentPassword">
-          <Form.Label>Primer apellido * </Form.Label>
-          <Form.Control
-            type="text"
-            placeholder="Ingresa tu primer apellido"
-            isInvalid={isSubmitted && !!errors.lastName1}
-            {...register('lastName1', {
-              required: 'Este campo es obligatorio.',
-              pattern: {
-                value: /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{1,}$/,
-                message: "El primer apellido debe tener al menos 2 caracteres y comenzar con mayúscula."
-              }
-            })}
-            disabled={loading}
-          />
-          <Form.Control.Feedback type="invalid">
-            {errors.lastName1?.message}
-          </Form.Control.Feedback>
-        </Form.Group>
+        <FormField
+          register={register}
+          errors={errors}
+          loading={loading}
+          name="lastName1"
+          label="Primer apellido"
+          placeholder="Ingresa tu primer apellido"
+          required={true}
+          pattern={{
+            value: /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{1,}$/,
+            message: "Debe tener al menos 2 caracteres y comenzar con mayúscula."
+          }}
+          disabled={!isEditMode}
+          isEditMode={isEditMode}
+        />
 
         {/* Segundo apellido */}
-        <Form.Group className="mb-3 mt-3" controlId="formCurrentPassword">
-          <Form.Label>Segundo apellido </Form.Label>
-          <Form.Control
-            type="text"
-            placeholder="Ingresa tu segundo apellido"
-            isInvalid={isSubmitted && !!errors.lastName2}
-            {...register('lastName2', {
-              pattern: {
-                value: /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{1,}$/,
-                message: "El segundo apellido debe tener al menos 2 caracteres y comenzar con mayúscula."
-              }
-            })}
-            disabled={loading}
-          />
-          <Form.Control.Feedback type="invalid">
-            {errors.lastName2?.message}
-          </Form.Control.Feedback>
-        </Form.Group>
+        <FormField
+          register={register}
+          errors={errors}
+          loading={loading}
+          name="lastName2"
+          label="Segundo apellido"
+          placeholder="Ingresa tu segundo apellido"
+          pattern={{
+            value: /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{1,}$/,
+            message: "Debe tener al menos 2 caracteres y comenzar con mayúscula."
+          }}
+          disabled={!isEditMode}
+          isEditMode={isEditMode}
+        />
+
+        {/* Correo electrónico */}
+        <FormField
+          register={register}
+          errors={errors}
+          loading={loading}
+          name="email"
+          label="Correo electrónico registrado"
+          disabled={true}
+        />
 
         {/* Documento de identidad */}
-        <Form.Group className="mb-3 mt-3" controlId="formCurrentPassword">
-          <Form.Label>Documento de identidad * </Form.Label>
-          <Form.Control
-            type="text"
-            placeholder="Ejemplo: 123456789"
-            isInvalid={isSubmitted && !!errors.documentId}
-            {...register('documentId', {
-              required: 'Este campo es obligatorio.',
-              pattern: {
-                value: /^\d{9}$/,
-                message: "El documento de identidad debe tener 9 dígitos."
-              }
-            })}
-            disabled={loading}
-          />
-          <Form.Control.Feedback type="invalid">
-            {errors.documentId?.message}
-          </Form.Control.Feedback>
-        </Form.Group>
+        <FormField
+          register={register}
+          errors={errors}
+          loading={loading}
+          name="documentId"
+          label="Documento de identidad"
+          placeholder="Ejemplo: 123456789"
+          required={true}
+          pattern={{
+            value: /^\d{9}$/,
+            message: "Debe tener 9 dígitos."
+          }}
+          disabled={!isEditMode}
+          isEditMode={isEditMode}
+        />
+
+        {/* Número de teléfono */}
+        <FormField
+          register={register}
+          errors={errors}
+          loading={loading}
+          name="phone"
+          label="Número de teléfono"
+          placeholder="Ejemplo: 12345678"
+          required={true}
+          pattern={{
+            value: /^\d{8}$/,
+            message: "Debe tener 8 dígitos."
+          }}
+          disabled={!isEditMode}
+          isEditMode={isEditMode}
+        />
 
         {/* Fecha de nacimiento */}
-        <Form.Group className="mb-3 mt-3" controlId="formBirthDate">
-          <Form.Label>Fecha de nacimiento *</Form.Label>
-          <Form.Control
-            type="date"
-            isInvalid={isSubmitted && !!errors.birthDate}
-            {...register('birthDate', {
-              required: 'Este campo debe contener una fecha válida.',
-            })}
-            disabled={loading}
-            inputMode="numeric"
-          />
-          <Form.Control.Feedback type="invalid">
-            {errors.birthDate?.message}
-          </Form.Control.Feedback>
-        </Form.Group>
+        <FormField
+          register={register}
+          errors={errors}
+          loading={loading}
+          name="birthDate"
+          label="Fecha de nacimiento"
+          type="date"
+          required={true}
+          inputMode="numeric"
+          disabled={!isEditMode}
+          isEditMode={isEditMode}
+          minAge={18}
+        />
 
         {/* Dirección de residencia */}
-        <Form.Group className="mb-3 mt-3" controlId="formCurrentPassword">
-          <Form.Label>Dirección de residencia * </Form.Label>
-          <Form.Control
-            type="text"
-            placeholder="Ingresa tu dirección"
-            isInvalid={isSubmitted && !!errors.address}
-            {...register('address', {
-              pattern: {
-                value: /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{1,}$/,
-                message: "La dirección debe estar formada por al menos 3 palabras."
-              }
-            })}
-            disabled={loading}
-          />
-          <Form.Control.Feedback type="invalid">
-            {errors.address?.message}
-          </Form.Control.Feedback>
-        </Form.Group>
+        <FormField
+          register={register}
+          errors={errors}
+          loading={loading}
+          name="address"
+          label="Dirección de residencia"
+          placeholder="Ingresa tu dirección"
+          as="textarea"
+          rows={3}
+          required={true}
+          pattern={{
+            value: /^(\S+\s+){2,}\S+\s*$/,
+            message: "Debe contener al menos 3 palabras."
+          }}
+          disabled={!isEditMode}
+          isEditMode={isEditMode}
+        />
 
         <Button variant="primary" type="submit" disabled={loading}>
           {loading ? 'Actualizando...' : 'Actualizar perfil'}
@@ -223,7 +252,7 @@ function EditProfile({ jwt }) {
           </div>
         )}
         {/* "Spinner" */}
-        {loading && <Loading />}
+        <Loading visible={loading} />
       </Form>
     </Container >
   );
