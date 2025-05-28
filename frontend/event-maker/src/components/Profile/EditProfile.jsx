@@ -2,7 +2,7 @@ import { useState } from 'react';
 import Form from 'react-bootstrap/Form';
 //import { postProfile } from '../../api/profile.js'
 import { Link } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
+//import { useNavigate } from "react-router-dom";
 import { Container, Row, Col, ListGroup } from 'react-bootstrap';
 import Loading from "../Loading/Loading.jsx";
 import "./EditProfile.css";
@@ -24,7 +24,7 @@ function EditProfile() {
   // Para mostrar el mensaje de error
   const [errorMessage, setErrorMessage] = useState('');
   // Iniciar el navegador de rutas
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
 
   // Manejar el evento que sucede cuando el usuario da click en "Iniciar sesión"
   const handleRegister = async (event) => {
