@@ -9,6 +9,7 @@ import "./Profile.css";
 import ProfileInfo from './ProfileInfo.jsx';
 import DeleteProfile from './DeleteProfile.jsx';
 import ChangePassword from './ChangePassword.jsx';
+import EditProfile from './EditProfile.jsx';
 
 function Profile() {
   // Manejo de los estados
@@ -120,6 +121,12 @@ function Profile() {
                 profile={profile}
                 errorMessage={errorMessage}
                 loading={loading}
+              />
+            )}
+            {/* Vista para editar el perfil de usuario */}
+            {view === 'edit' && (
+              <EditProfile
+              //profile={profile}
               />
             )}
 

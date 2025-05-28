@@ -1,252 +1,232 @@
-import { useState } from 'react';
-import Form from 'react-bootstrap/Form';
-//import { postProfile } from '../../api/profile.js'
-import { Link } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
-import { Container, Row, Col, ListGroup } from 'react-bootstrap';
-import Loading from "../Loading/Loading.jsx";
-import "./EditProfile.css";
+import { useState, useEffect } from 'react';
+import { useForm } from 'react-hook-form';
+import { Form, Button, Container } from 'react-bootstrap';
+import { changePassword } from '../../api/profile.js';
+import Loading from '../Loading/Loading.jsx';
 
-function EditProfile() {
-  // Manejo de los estados
-  const [firstName, setFirstName] = useState('');
-  const [email, setEmail] = useState('');
-  const [middleName, setMiddleName] = useState('');
-  const [lastName1, setLastName1] = useState('');
-  const [lastName2, setLastName2] = useState('');
-  const [documentId, setDocumentId] = useState('');
-  const [phone, setPhone] = useState('');
-  const [birthDate, setBirthDate] = useState('');
-  const [address, setAddress] = useState('');
 
-  // Para mostrar un simbolo de "cargando" mientras el API responde
+import './Profile.css';
+
+function EditProfile({ jwt }) {
+  const {
+    register,
+    handleSubmit,
+    watch,
+    formState: { errors, isSubmitted },
+    reset
+  } = useForm();
+
   const [loading, setLoading] = useState(false);
-  // Para mostrar el mensaje de error
+  const [successMessage, setSuccessMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
-  // Iniciar el navegador de rutas
-  const navigate = useNavigate();
+  // Para llevar el control de que hay una alerta activa
+  const [hasAlert, setHasAlert] = useState(false);
 
-  // Manejar el evento que sucede cuando el usuario da click en "Iniciar sesión"
-  const handleRegister = async (event) => {
-    // Evitar recarga de la página
-    event.preventDefault();
-    // Eliminar el mensaje de error
+  // Se usa para borrar las alertas de bootstrap 5 cuando hay cambios en los formularios. 
+  useEffect(() => {
+    const subscription = watch(() => {
+      if (hasAlert) {
+        setErrorMessage('');
+        setSuccessMessage('');
+        setHasAlert(false)
+      }
+    });
+    return () => subscription.unsubscribe();
+  }, [watch, hasAlert]);
+
+  // Se ejecuta cuando se envía el formulario 
+  const onSubmit = async (data) => {
     setErrorMessage('');
-    // activar el icono de cargando
+    setSuccessMessage('');
     setLoading(true);
-    // comunicarse con la API
 
     try {
-      // autenticar el usuario usando la API
-      const response = await postRegister(email, password, firstName, middleName,
-        lastName1, lastName2, documentId, birthDate, phone, address);
-      console.log("Nombre:" + firstName)
-      console.log(response)
-
-
-      // TODO: borrar alerta
-      alert("Visualizacion usuario correctamente.");
-      //navigate("/login")
-
-      // Navegar a la página principal
-      // TODO: redireccionar al usuario según el rol 
+      await changePassword(jwt, data.currentPassword, data.newPassword);
+      setSuccessMessage('¡Contraseña actualizada!');
+      setHasAlert(true);
+      reset();
     } catch (error) {
+      console.error('Error al actualizar la contraseña:', error);
       if (error.response) {
-        const status = error.response.status;
-        switch (status) {
-          // TODO: cambiar todas las aletas por un modal o algo por el estilo
-          case 400:
-            setErrorMessage("Datos con formato inválido");
-            break;
-          case 409:
-            // Este es el caso en que el los credenciales son incorrectos
-            setErrorMessage("¡Correo no disponible!");
-            break;
-          case 500:
-            setErrorMessage("Error interno del servidor.");
-            break;
-          default:
-            setErrorMessage("Error inesperado.");
+        if (error.response.status === 400) {
+          setErrorMessage('Nueva contraseña no válida');
+        } else if (error.response.status === 401) {
+          setErrorMessage('Contraseña actual incorrecta');
+        } else {
+          setErrorMessage('No se pudo actualizar la contraseña');
         }
-      } else {
-        setErrorMessage("Error de conexión con el servidor.");
       }
+      setHasAlert(true);
     } finally {
-      // desactivar el icono de cargando
       setLoading(false);
     }
   };
+  //  `` , ``, ``, ``,
+  // `phone` y ``
   return (
-    <div style={{ display: 'flex', justifyContent: 'center' }}>
-      {/* Left Panel with options of the actions */}
-      <Container fluid>
-        <Row>
-          <Col md={3} className="sidebar">
-            <ListGroup variant="flush">
-              <ListGroup.Item action href="#informacion">Información General</ListGroup.Item>
-              <ListGroup.Item action href="#eliminar">Eliminar cuenta</ListGroup.Item>
-              <ListGroup.Item action href="#cerrar-sesion">Cerrar sesión</ListGroup.Item>
-            </ListGroup>
-          </Col>
-          <Col md={9}>
-            <Form onSubmit={handleRegister}
-              style={{
-                border: 'none',
-                boxShadow: 'none',
-                background: 'transparent',
-                width: '100%'
-              }}
-            >
-              <Form.Label className="fw-bold fs-3">Edición Perfil</Form.Label>
+    <Container className="w-80 p-4 bg-light rounded shadow-sm mt-3 mb-5">
+      <Form onSubmit={handleSubmit(onSubmit)} noValidate className='transparent-box'>
+        {/* Primer nombre */}
+        <Form.Group className="mb-3 mt-3" controlId="formCurrentPassword">
+          <Form.Label>Nombre *</Form.Label>
+          <Form.Control
+            type="text"
+            placeholder="Ingresa tu primer nombre"
+            isInvalid={isSubmitted && !!errors.firstName}
+            {...register('firstName', {
+              required: 'Este campo es obligatorio.',
+              pattern: {
+                value: /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{1,}$/,
+                message: "El primer nombre debe tener al menos 2 caracteres y comenzar con mayúscula."
+              }
+            })}
+            disabled={loading}
+          />
+          <Form.Control.Feedback type="invalid">
+            {errors.firstName?.message}
+          </Form.Control.Feedback>
+        </Form.Group>
 
-              <Form.Group className="mb-3" controlId="formBasicName1">
-                <Form.Label>Nombre</Form.Label>
-                <Form.Control
-                  required
-                  type="text"
-                  value={firstName}
-                  onChange={(e) => {
-                    setFirstName(e.target.value);
-                    setErrorMessage('');
-                  }}
-                />
-              </Form.Group>
+        {/* Segundo nombre */}
+        <Form.Group className="mb-3 mt-3" controlId="formCurrentPassword">
+          <Form.Label>Segundo nombre </Form.Label>
+          <Form.Control
+            type="text"
+            placeholder="Ingresa tu segundo nombre"
+            isInvalid={isSubmitted && !!errors.middleName}
+            {...register('middleName', {
+              pattern: {
+                value: /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{1,}$/,
+                message: "El segundo nombre debe tener al menos 2 caracteres y comenzar con mayúscula."
+              }
+            })}
+            disabled={loading}
+          />
+          <Form.Control.Feedback type="invalid">
+            {errors.middleName?.message}
+          </Form.Control.Feedback>
+        </Form.Group>
 
-              <Form.Group className="mb-3" controlId="formBasicName2">
-                <Form.Label>Segundo nombre</Form.Label>
-                <Form.Control
-                  type="text"
-                  value={middleName}
-                  onChange={(e) => {
-                    setMiddleName(e.target.value);
-                    setErrorMessage('');
-                  }}
-                />
-              </Form.Group>
+        {/* Primer apellido */}
+        <Form.Group className="mb-3 mt-3" controlId="formCurrentPassword">
+          <Form.Label>Primer apellido * </Form.Label>
+          <Form.Control
+            type="text"
+            placeholder="Ingresa tu primer apellido"
+            isInvalid={isSubmitted && !!errors.lastName1}
+            {...register('lastName1', {
+              required: 'Este campo es obligatorio.',
+              pattern: {
+                value: /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{1,}$/,
+                message: "El primer apellido debe tener al menos 2 caracteres y comenzar con mayúscula."
+              }
+            })}
+            disabled={loading}
+          />
+          <Form.Control.Feedback type="invalid">
+            {errors.lastName1?.message}
+          </Form.Control.Feedback>
+        </Form.Group>
 
-              <Form.Group controlId="formLastName1">
-                <Form.Label>Primer Apellido</Form.Label>
-                <Form.Control
-                  required
-                  type="text"
-                  value={lastName1}
-                  onChange={(e) => {
-                    setLastName1(e.target.value);
-                    setErrorMessage('');
-                  }}
-                />
+        {/* Segundo apellido */}
+        <Form.Group className="mb-3 mt-3" controlId="formCurrentPassword">
+          <Form.Label>Segundo apellido </Form.Label>
+          <Form.Control
+            type="text"
+            placeholder="Ingresa tu segundo apellido"
+            isInvalid={isSubmitted && !!errors.lastName2}
+            {...register('lastName2', {
+              pattern: {
+                value: /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{1,}$/,
+                message: "El segundo apellido debe tener al menos 2 caracteres y comenzar con mayúscula."
+              }
+            })}
+            disabled={loading}
+          />
+          <Form.Control.Feedback type="invalid">
+            {errors.lastName2?.message}
+          </Form.Control.Feedback>
+        </Form.Group>
 
-              </Form.Group>
+        {/* Documento de identidad */}
+        <Form.Group className="mb-3 mt-3" controlId="formCurrentPassword">
+          <Form.Label>Documento de identidad * </Form.Label>
+          <Form.Control
+            type="text"
+            placeholder="Ejemplo: 123456789"
+            isInvalid={isSubmitted && !!errors.documentId}
+            {...register('documentId', {
+              required: 'Este campo es obligatorio.',
+              pattern: {
+                value: /^\d{9}$/,
+                message: "El documento de identidad debe tener 9 dígitos."
+              }
+            })}
+            disabled={loading}
+          />
+          <Form.Control.Feedback type="invalid">
+            {errors.documentId?.message}
+          </Form.Control.Feedback>
+        </Form.Group>
 
-              <Form.Group controlId="formLastName2">
-                <Form.Label>Segundo Apellido</Form.Label>
-                <Form.Control
-                  type="text"
-                  value={lastName2}
-                  onChange={(e) => {
-                    setLastName2(e.target.value);
-                    setErrorMessage('');
-                  }}
-                />
-              </Form.Group>
+        {/* Fecha de nacimiento */}
+        <Form.Group className="mb-3 mt-3" controlId="formBirthDate">
+          <Form.Label>Fecha de nacimiento *</Form.Label>
+          <Form.Control
+            type="date"
+            isInvalid={isSubmitted && !!errors.birthDate}
+            {...register('birthDate', {
+              required: 'Este campo debe contener una fecha válida.',
+            })}
+            disabled={loading}
+            inputMode="numeric"
+          />
+          <Form.Control.Feedback type="invalid">
+            {errors.birthDate?.message}
+          </Form.Control.Feedback>
+        </Form.Group>
 
-              <Form.Group className="mb-3" controlId="formEmail">
-                <Form.Label>Correo electrónico registrado</Form.Label>
-                <Form.Control
-                  required
-                  type="email"
-                  value={email}
-                  onChange={(e) => {
-                    setEmail(e.target.value);
-                    setErrorMessage('');
-                  }}
-                />
-              </Form.Group>
+        {/* Dirección de residencia */}
+        <Form.Group className="mb-3 mt-3" controlId="formCurrentPassword">
+          <Form.Label>Dirección de residencia * </Form.Label>
+          <Form.Control
+            type="text"
+            placeholder="Ingresa tu dirección"
+            isInvalid={isSubmitted && !!errors.address}
+            {...register('address', {
+              pattern: {
+                value: /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{1,}$/,
+                message: "La dirección debe estar formada por al menos 3 palabras."
+              }
+            })}
+            disabled={loading}
+          />
+          <Form.Control.Feedback type="invalid">
+            {errors.address?.message}
+          </Form.Control.Feedback>
+        </Form.Group>
 
-              <Form.Group className="mb-3" controlId="formId">
-                <Form.Label>Documento de identidad</Form.Label>
-                <Form.Control
-                  required
-                  type="text"
-                  pattern="[\d]{9}"
-                  value={documentId}
-                  onChange={(e) => {
-                    setDocumentId(e.target.value);
-                    setErrorMessage('');
-                  }}
-                />
+        <Button variant="primary" type="submit" disabled={loading}>
+          {loading ? 'Actualizando...' : 'Actualizar perfil'}
+        </Button>
 
-              </Form.Group>
-
-              <Form.Group className="mb-3" controlId="formTel">
-                <Form.Label>Número telefónico</Form.Label>
-                <Form.Control
-                  required
-                  type="tel"
-                  pattern="[\d]{8}"
-                  value={phone}
-                  onChange={(e) => {
-                    setPhone(e.target.value);
-                    setErrorMessage('');
-                  }}
-                />
-
-              </Form.Group>
-
-              <Form.Group className="mb-3" controlId="formBirth">
-                <Form.Label>Fecha de nacimiento</Form.Label>
-                <Form.Control
-                  required
-                  type="text"
-                  pattern="\d{2}-\d{2}-\d{4}"
-                  value={birthDate}
-                  onChange={(e) => {
-                    setBirthDate(e.target.value);
-                    setErrorMessage('');
-                  }}
-                />
-              </Form.Group>
-
-              <Form.Group className="mb-3" controlId="formBasicName">
-                <Form.Label>Dirección de residencia</Form.Label>
-                <Form.Control
-                  required
-                  type="text"
-                  value={address}
-                  onChange={(e) => {
-                    setAddress(e.target.value)
-                    setErrorMessage('');
-                  }}
-                />
-              </Form.Group>
-              <div className="d-flex justify-content-center pt-3 pb-3">
-                <Button variant="primary" type="submit" className="w-100" disabled={loading}>
-                  {loading ? (
-                    <>
-                      <span role="status"></span>
-                      Editando...
-                    </>
-                  ) : (
-                    "Guardar"
-                  )}
-                </Button>
-              </div>
-
-              {loading && <Loading />}
-
-              {errorMessage && (
-                <div className="alert alert-danger text-center p-2 mb-3 mt-3" role="alert">
-                  {errorMessage}
-                </div>
-              )}
-
-            </Form>
-          </Col>
-        </Row>
-      </Container>
-    </div>
+        {/* Mensajes de error */}
+        {errorMessage && (
+          <div className="alert alert-danger text-center pt-2 pb-2 mt-3" role="alert">
+            {errorMessage}
+          </div>
+        )}
+        {/* Mensajes de éxito */}
+        {successMessage && (
+          <div className="alert alert-success text-center pt-2 pb-2 mt-3" role="alert">
+            {successMessage}
+          </div>
+        )}
+        {/* "Spinner" */}
+        {loading && <Loading />}
+      </Form>
+    </Container >
   );
 }
-
 
 export default EditProfile;
