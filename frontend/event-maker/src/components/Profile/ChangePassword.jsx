@@ -63,7 +63,11 @@ function ChangePassword({ jwt }) {
 
     return (
         <Container className="w-80 p-4 bg-light rounded shadow-sm mt-3 mb-5">
-            <Form onSubmit={handleSubmit(onSubmit)} noValidate style={{ border: 'none', boxShadow: 'none', background: 'transparent', width: '100%', padding: 0 }}>
+            <Form onSubmit={handleSubmit(onSubmit)} noValidate className='transparent-box'>
+                {/* Titulo */}
+                <Form.Label className="fw-bold fs-3">
+                    Cambiar contraseña
+                </Form.Label>
                 <Form.Text className="text-muted m-0">
                     <p className="text-justify">
                         La nueva contraseña debe contener al menos 8 caracteres, incluyendo una mayúscula, un número y un carácter especial.

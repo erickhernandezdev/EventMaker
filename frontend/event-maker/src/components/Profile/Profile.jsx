@@ -100,6 +100,13 @@ function Profile() {
     fetchProfile();
   }, [navigate]);
 
+  // Manejar el cerrar sesión 
+  const handleLogout = () => {
+    // Borrar credenciales
+    localStorage.removeItem("authData");
+    navigate("/login");
+  };
+
   return (
     <div style={{ display: 'flex', justifyContent: 'center' }}>
       {/* Left Panel with options of the actions */}
@@ -111,7 +118,7 @@ function Profile() {
               <ListGroup.Item action onClick={() => setView('edit')}>Editar Perfil</ListGroup.Item>
               <ListGroup.Item action onClick={() => setView('changePassword')}>Cambiar Contraseña</ListGroup.Item>
               <ListGroup.Item action onClick={() => setView('delete')}>Eliminar cuenta</ListGroup.Item>
-              <ListGroup.Item action onClick={() => setView('logout')}>Cerrar sesión</ListGroup.Item>
+              <ListGroup.Item action onClick={handleLogout}>Cerrar sesión</ListGroup.Item>
             </ListGroup>
           </Col>
           <Col md={9}>
@@ -126,29 +133,7 @@ function Profile() {
             {/* Vista para editar el perfil de usuario */}
             {view === 'edit' && (
               <EditProfile
-              //profile={profile}
               />
-            )}
-
-            {/* Vista de cerrar sesión */}
-            {view === 'logout' && (
-              <Container className=" w-80 p-4 bg-light rounded shadow-sm mt-3 mb-5">
-                <div className='div-panel'>
-                  <p className="text-muted text-justify text-reduced">
-                    Presione el siguiente botón para cerrar la sesión.
-                  </p>
-                  <Button
-                    variant="secondary"
-                    className="w-100"
-                    onClick={() => {
-                      localStorage.removeItem("authData");
-                      navigate("/login");
-                    }}
-                  >
-                    Cerrar Sesión
-                  </Button>
-                </div>
-              </Container>
             )}
 
             {/* Vista para eliminar cuenta.*/}

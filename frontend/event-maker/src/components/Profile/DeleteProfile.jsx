@@ -61,9 +61,13 @@ function DeleteProfile({ setProfile, jwt }) {
 
   return (
     <Container className="w-80 p-4 bg-light rounded shadow-sm mt-3 mb-5">
-      <Form onSubmit={handleSubmit(handleDelete)} style={{ border: 'none', boxShadow: 'none', background: 'transparent', width: '100%', padding: 0 }}>
+      <Form onSubmit={handleSubmit(handleDelete)} className="transparent-box">
+        {/* Titulo */}
+        <Form.Label className="fw-bold fs-3">
+          Eliminar cuenta
+        </Form.Label>
         <Form.Text className="text-muted m-0">
-          <p className="text-danger text-justify">
+          <p className="text-danger text-justify mt-3 mb-3">
             Esta acción es permanente. Por favor, confirma tu contraseña para eliminar tu cuenta.
           </p>
         </Form.Text>
