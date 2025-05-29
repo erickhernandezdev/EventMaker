@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import Button from 'react-bootstrap/Button';
 import { getProfile } from '../../api/profile.js'
-import { formatDate } from '../Utilities/Utilities.jsx'
+import { formatDateFromStr } from '../Utilities/Utilities.jsx'
 import { useNavigate } from "react-router-dom";
 import { Container, Row, Col, ListGroup } from 'react-bootstrap';
 import Loading from "../Loading/Loading.jsx";
@@ -73,7 +73,7 @@ function Profile() {
 
       try {
         setLoading(true);
-        const result = await getProfile(authData.jwt);
+        const result = await getProfile();
         console.log(result);
 
         setProfile({
@@ -84,7 +84,7 @@ function Profile() {
           email: result.profile.email || '',
           documentId: result.profile.identityDocument || '',
           phone: result.profile.phone || '',
-          birthDate: formatDate(result.profile.birthDate) || '',
+          birthDate: formatDateFromStr(result.profile.birthDate) || '',
           address: result.profile.address || ''
         });
 

@@ -1,13 +1,14 @@
 import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { Form, Button, Container } from 'react-bootstrap';
-import { changePassword } from '../../api/profile.js';
+import { getProfile, updateUserInf } from '../../api/profile.js';
 import { FaEdit } from 'react-icons/fa';
+import { formatDateFromStr, formatDateAPI } from '../Utilities/Utilities.jsx'
 import FormField from '../FormField/FormField.jsx';
 import Loading from '../Loading/Loading.jsx';
 import './Profile.css';
 
-function EditProfile({ jwt }) {
+function EditProfile() {
   const {
     register,
     handleSubmit,
@@ -20,13 +21,64 @@ function EditProfile({ jwt }) {
     reValidateMode: "onChange"
   });
 
+  // Manejo de los estados
+  const [profile, setProfile] = useState({
+    firstName: '',
+    email: '',
+    middleName: '',
+    lastName1: '',
+    lastName2: '',
+    documentId: '',
+    phone: '',
+    birthDate: '',
+    address: ''
+  });
   const [loading, setLoading] = useState(false);
+
   const [successMessage, setSuccessMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   // Para llevar el control de que hay una alerta activa
   const [hasAlert, setHasAlert] = useState(false);
   // Para llevar el control de que hay una alerta activa
   const [isEditMode, setIsEditMode] = useState(false);
+
+  // Obtener perfil al cargar el componente
+  useEffect(() => {
+    const requestProfile = async () => {
+      try {
+        setLoading(true);
+        // realizar el llamado al API
+        const result = await getProfile();
+        console.log(result);
+
+        const profileFromAPI = {
+          firstName: result.profile.firstName || '',
+          email: result.profile.email || '',
+          middleName: result.profile.middleName || '',
+          lastName1: result.profile.lastName || '',
+          lastName2: result.profile.secondLastName || '',
+          documentId: result.profile.identityDocument || '',
+          phone: result.profile.phone || '',
+          birthDate: formatDateFromStr(result.profile.birthDate) || '',
+          address: result.profile.address || ''
+        };
+        console.log(profileFromAPI.birthDate)
+        setProfile(profileFromAPI);
+        reset(profileFromAPI);
+
+        console.log("Perfil cargado:", result);
+      } catch (error) {
+        console.error("Error al cargar el perfil:", error);
+        setErrorMessage("No se pudo cargar el perfil");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    requestProfile();
+  }, [reset]);
+
+  //TODO
 
   // Se usa para borrar las alertas de bootstrap 5 cuando hay cambios en los formularios. 
   useEffect(() => {
@@ -43,7 +95,6 @@ function EditProfile({ jwt }) {
   // Se ejecuta cuando se hace click en el icono de editar
   const handleEditClick = () => {
     setIsEditMode(true);
-    console.log("Se hizo clic en el ícono de editar");
   };
 
   // Se ejecuta cuando se envía el formulario 
@@ -53,25 +104,39 @@ function EditProfile({ jwt }) {
     setLoading(true);
 
     try {
-      await changePassword(jwt, data.currentPassword, data.newPassword);
-      setSuccessMessage('¡Contraseña actualizada!');
+      // Formatear la fecha antes de enviar
+      const dataToSend = {
+        ...data,
+        birthDate: formatDateAPI(data.birthDate)
+      };
+      // Enviar al backend
+      await updateUserInf(dataToSend);
+      setSuccessMessage('¡Perfil actualizado con éxito!');
       setHasAlert(true);
-      reset();
+      setIsEditMode(false);
+      setProfile(data);
+      reset(data); // actualiza los valores del formulario con lo enviado
     } catch (error) {
-      console.error('Error al actualizar la contraseña:', error);
-      if (error.response) {
-        if (error.response.status === 400) {
-          setErrorMessage('Nueva contraseña no válida');
-        } else if (error.response.status === 401) {
-          setErrorMessage('Contraseña actual incorrecta');
-        } else {
-          setErrorMessage('No se pudo actualizar la contraseña');
-        }
+      console.error('Error al actualizar el perfil:', error);
+      if (error.response?.status === 400) {
+        setErrorMessage('Datos con formato inválido.');
+      } else {
+        setErrorMessage('No se pudo actualizar el perfil.');
       }
       setHasAlert(true);
     } finally {
       setLoading(false);
     }
+  };
+
+  // Se ejecuta cuando se cancela la modificación
+  const handleCancelClick = async () => {
+    setHasAlert(false);
+    setIsEditMode(false);
+    setErrorMessage('');
+    setSuccessMessage('');
+    // restablecer los datos en el formulario 
+    reset(profile);
   };
 
   return (
@@ -86,11 +151,12 @@ function EditProfile({ jwt }) {
           <FaEdit
             className="text-primary" size={20} role="button" title="Editar"
             onClick={handleEditClick}
-            hidden={isEditMode}
+            hidden={isEditMode || loading}
             style={{ cursor: 'pointer' }}
           />
         </div>
-
+        {/* "Spinner" */}
+        <Loading visible={loading && !isEditMode} />
         {/* Primer nombre */}
         <FormField
           register={register}
@@ -235,9 +301,15 @@ function EditProfile({ jwt }) {
           isEditMode={isEditMode}
         />
 
-        <Button variant="primary" type="submit" disabled={loading}>
-          {loading ? 'Actualizando...' : 'Actualizar perfil'}
-        </Button>
+        <div className="d-flex flex-column flex-sm-row justify-content-between gap-3 gap-sm-5">
+          <Button variant="primary" type="submit" disabled={loading} hidden={!isEditMode} className="w-100 ">
+            {loading ? "Actualizando..." : "Actualizar perfil"}
+          </Button>
+          <Button variant="secondary" type="button" disabled={loading} hidden={!isEditMode} className="w-100"
+            onClick={handleCancelClick}>
+            Cancelar
+          </Button>
+        </div>
 
         {/* Mensajes de error */}
         {errorMessage && (
@@ -251,8 +323,8 @@ function EditProfile({ jwt }) {
             {successMessage}
           </div>
         )}
-        {/* "Spinner" */}
-        <Loading visible={loading} />
+        {/* "Spinner Inferior" */}
+        <Loading visible={loading && isEditMode} />
       </Form>
     </Container >
   );

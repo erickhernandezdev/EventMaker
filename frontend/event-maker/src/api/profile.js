@@ -3,8 +3,8 @@ import axiosInstance from "./axiosInstance";
 import { addAuth, getAuthHeader } from "./utils";
 
 // Función que se utiliza para solicitarle al API la información del perfil del usuario
-export async function getProfile(token) {
-  const response = await axiosInstance.get("/profile", addAuth(token));
+export async function getProfile() {
+  const response = await axiosInstance.get("/profile", getAuthHeader());
   return response.data;
 }
 
@@ -30,6 +30,6 @@ export async function changePassword(token, currentPassword, newPassword) {
 // El `body` debe contener `firstName`, `middleName`, `lastName1` , `lastName2`, `documentId`, `birthDate`,
 // `phone` y `address`
 export async function updateUserInf(body) {
-  const response = await axiosInstance.put("/profile/modify", body, getAuthHeader);
+  const response = await axiosInstance.put("/profile/modify", body, getAuthHeader());
   return response.data;
 }

@@ -1,14 +1,9 @@
 import React from 'react';
 import { Form } from 'react-bootstrap';
+import { formatDateSlash } from '../Utilities/Utilities.jsx'
 
 
-// Función que se utiliza para imprimir las fechas con formato dd-mm-yyyy
-const formatDate = (date) => {
-    const day = String(date.getDate()).padStart(2, '0');
-    const month = String(date.getMonth() + 1).padStart(2, '0'); // los meses empiezan en 0
-    const year = date.getFullYear();
-    return `${day}/${month}/${year}`;
-};
+
 
 // Se válida por aparte los formatos de fecha:
 function validateDateField(value, requiredText, options = {}) {
@@ -29,10 +24,10 @@ function validateDateField(value, requiredText, options = {}) {
     max.setHours(0, 0, 0, 0);
 
     if (inputDate < min) {
-        return `La fecha no puede ser anterior a ${formatDate(min)}.`;
+        return `La fecha no puede ser anterior a ${formatDateSlash(min)}.`;
     }
     if (inputDate > max) {
-        return `La fecha no puede ser posterior a ${formatDate(max)}.`;
+        return `La fecha no puede ser posterior a ${formatDateSlash(max)}.`;
     }
     // verificar edad
     if (minAge != null) {
@@ -87,7 +82,7 @@ const FormField = ({
             </Form.Label>
             <Form.Control
                 type={type}
-                placeholder={placeholder}
+                placeholder={isEditMode ? placeholder : ''}
                 isInvalid={!!errors[name]}
                 as={as}
                 rows={rows}
