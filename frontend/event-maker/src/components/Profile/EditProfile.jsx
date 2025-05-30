@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
-import { Form, Button, Container } from 'react-bootstrap';
+import { Form, Button, Container, Toast, ToastContainer } from 'react-bootstrap';
 import { getProfile, updateUserInf } from '../../api/profile.js';
 import { FaEdit } from 'react-icons/fa';
 import { formatDateFromStr, formatDateAPI } from '../Utilities/Utilities.jsx'
@@ -39,8 +39,10 @@ function EditProfile() {
   const [errorMessage, setErrorMessage] = useState('');
   // Para llevar el control de que hay una alerta activa
   const [hasAlert, setHasAlert] = useState(false);
-  // Para llevar el control de que hay una alerta activa
+  // Para llevar el control de que se está en modo edición
   const [isEditMode, setIsEditMode] = useState(false);
+  // Para la alerta "toast"
+  const [showToast, setShowToast] = useState(false);
 
   // Obtener perfil al cargar el componente
   useEffect(() => {
@@ -116,6 +118,9 @@ function EditProfile() {
       setIsEditMode(false);
       setProfile(data);
       reset(data); // actualiza los valores del formulario con lo enviado
+      // Mostramos el toast
+      setShowToast(true); // TODO: 
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (error) {
       console.error('Error al actualizar el perfil:', error);
       if (error.response?.status === 400) {
@@ -326,6 +331,25 @@ function EditProfile() {
         {/* "Spinner Inferior" */}
         <Loading visible={loading && isEditMode} />
       </Form>
+
+      {/* Toast Container (alerta temporal) //TODO: ¿mover a un componente? */}
+      {/*<ToastContainer className="top-0 start-10 p-3" style={{ zIndex: 10 }}>*/}
+      <ToastContainer position="top-center" className="p-3" style={{ zIndex: 10 }}>
+        <Toast
+          show={showToast}
+          onClose={() => setShowToast(false)}
+          autohide
+          delay={3000}
+          bg="success"
+        >
+          <Toast.Header closeButton={true}>
+            <strong className="me-auto">Proceso exitoso</strong>
+          </Toast.Header>
+          <Toast.Body className="text-white">
+            ¡Perfil actualizado correctamente!
+          </Toast.Body>
+        </Toast>
+      </ToastContainer>
     </Container >
   );
 }
