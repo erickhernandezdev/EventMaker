@@ -6,7 +6,7 @@ import Loading from '../Loading/Loading.jsx';
 
 import './Profile.css';
 
-function ChangePassword({ jwt }) {
+function ChangePassword() {
     const {
         register,
         handleSubmit,
@@ -40,7 +40,7 @@ function ChangePassword({ jwt }) {
         setLoading(true);
 
         try {
-            await changePassword(jwt, data.currentPassword, data.newPassword);
+            await changePassword(data.currentPassword, data.newPassword);
             setSuccessMessage('¡Contraseña actualizada!');
             setHasAlert(true);
             reset();

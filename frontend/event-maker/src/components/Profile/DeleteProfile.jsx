@@ -8,7 +8,7 @@ import { useNavigate } from 'react-router-dom';
 import './Profile.css';
 
 
-function DeleteProfile({ setProfile, jwt }) {
+function DeleteProfile() {
   const {
     register,
     handleSubmit,
@@ -41,10 +41,9 @@ function DeleteProfile({ setProfile, jwt }) {
     setLoading(true);
 
     try {
-      await deactivateProfile(jwt, data.deletePassword);
+      await deactivateProfile(data.deletePassword);
       alert("Cuenta eliminada exitosamente");
       localStorage.removeItem("authData");
-      setProfile(null); // Limpiar perfil en contexto
       navigate("/login");
     } catch (error) {
       console.error("Error al eliminar la cuenta:", error);
