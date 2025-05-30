@@ -71,7 +71,7 @@ function ChangePassword() {
             <Form onSubmit={handleSubmit(onSubmit)} noValidate className='transparent-box'>
                 {/* Titulo */}
                 <Form.Label className="fw-bold fs-3">
-                    Cambiar contraseña
+                    Cambiar Contraseña
                 </Form.Label>
                 <Form.Text className="text-muted m-0">
                     <p className="text-justify">

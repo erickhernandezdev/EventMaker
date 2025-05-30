@@ -63,7 +63,7 @@ function DeleteProfile() {
       <Form onSubmit={handleSubmit(handleDelete)} className="transparent-box">
         {/* Titulo */}
         <Form.Label className="fw-bold fs-3">
-          Eliminar cuenta
+          Eliminar Cuenta
         </Form.Label>
         <Form.Text className="text-muted m-0">
           <p className="text-danger text-justify mt-3 mb-3">

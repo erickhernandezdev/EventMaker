@@ -150,191 +150,193 @@ function EditProfile() {
         <div className="d-flex align-items-center justify-content-between mb-3">
           {/* Titulo */}
           <Form.Label className="fw-bold fs-3 mb-0">
-            {isEditMode ? "Editar perfil" : "Mi perfil"}
+            {isEditMode ? "Actualizar Perfil" : "Perfil de Usuario"}
           </Form.Label>
           {/* Icono editar perfil */}
           <FaEdit
-            className="text-primary" size={20} role="button" title="Editar"
+            className size={24} role="button" title="Editar"
             onClick={handleEditClick}
             hidden={isEditMode || loading}
-            style={{ cursor: 'pointer' }}
+            style={{ cursor: 'pointer', color: '#15616D' }}
           />
         </div>
         {/* "Spinner" */}
         <Loading visible={loading && !isEditMode} />
-        {/* Primer nombre */}
-        <FormField
-          register={register}
-          errors={errors}
-          loading={loading}
-          name="firstName"
-          label="Nombre"
-          placeholder="Ingresa tu primer nombre"
-          required={true}
-          pattern={{
-            value: /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{1,}$/,
-            message: "Debe tener al menos 2 caracteres y comenzar con mayúscula."
-          }}
-          disabled={!isEditMode}
-          isEditMode={isEditMode}
-        />
+        <div hidden={loading && !isEditMode}>
+          {/* Primer nombre */}
+          <FormField
+            register={register}
+            errors={errors}
+            loading={loading}
+            name="firstName"
+            label="Nombre"
+            placeholder="Ingresa tu primer nombre"
+            required={true}
+            pattern={{
+              value: /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{1,}$/,
+              message: "Debe tener al menos 2 caracteres y comenzar con mayúscula."
+            }}
+            disabled={!isEditMode}
+            isEditMode={isEditMode}
+          />
 
-        {/* Segundo nombre */}
-        <FormField
-          register={register}
-          errors={errors}
-          loading={loading}
-          name="middleName"
-          label="Segundo nombre"
-          placeholder="Ingresa tu segundo nombre"
-          pattern={{
-            value: /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{1,}$/,
-            message: "Debe tener al menos 2 caracteres y comenzar con mayúscula."
-          }}
-          disabled={!isEditMode}
-          isEditMode={isEditMode}
-        />
+          {/* Segundo nombre */}
+          <FormField
+            register={register}
+            errors={errors}
+            loading={loading}
+            name="middleName"
+            label="Segundo nombre"
+            placeholder="Ingresa tu segundo nombre"
+            pattern={{
+              value: /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{1,}$/,
+              message: "Debe tener al menos 2 caracteres y comenzar con mayúscula."
+            }}
+            disabled={!isEditMode}
+            isEditMode={isEditMode}
+          />
 
-        {/* Primer apellido */}
-        <FormField
-          register={register}
-          errors={errors}
-          loading={loading}
-          name="lastName1"
-          label="Primer apellido"
-          placeholder="Ingresa tu primer apellido"
-          required={true}
-          pattern={{
-            value: /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{1,}$/,
-            message: "Debe tener al menos 2 caracteres y comenzar con mayúscula."
-          }}
-          disabled={!isEditMode}
-          isEditMode={isEditMode}
-        />
+          {/* Primer apellido */}
+          <FormField
+            register={register}
+            errors={errors}
+            loading={loading}
+            name="lastName1"
+            label="Primer apellido"
+            placeholder="Ingresa tu primer apellido"
+            required={true}
+            pattern={{
+              value: /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{1,}$/,
+              message: "Debe tener al menos 2 caracteres y comenzar con mayúscula."
+            }}
+            disabled={!isEditMode}
+            isEditMode={isEditMode}
+          />
 
-        {/* Segundo apellido */}
-        <FormField
-          register={register}
-          errors={errors}
-          loading={loading}
-          name="lastName2"
-          label="Segundo apellido"
-          placeholder="Ingresa tu segundo apellido"
-          pattern={{
-            value: /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{1,}$/,
-            message: "Debe tener al menos 2 caracteres y comenzar con mayúscula."
-          }}
-          disabled={!isEditMode}
-          isEditMode={isEditMode}
-        />
+          {/* Segundo apellido */}
+          <FormField
+            register={register}
+            errors={errors}
+            loading={loading}
+            name="lastName2"
+            label="Segundo apellido"
+            placeholder="Ingresa tu segundo apellido"
+            pattern={{
+              value: /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{1,}$/,
+              message: "Debe tener al menos 2 caracteres y comenzar con mayúscula."
+            }}
+            disabled={!isEditMode}
+            isEditMode={isEditMode}
+          />
 
-        {/* Correo electrónico */}
-        <FormField
-          register={register}
-          errors={errors}
-          loading={loading}
-          name="email"
-          label="Correo electrónico registrado"
-          disabled={true}
-        />
+          {/* Correo electrónico */}
+          <FormField
+            register={register}
+            errors={errors}
+            loading={loading}
+            name="email"
+            label="Correo electrónico registrado"
+            disabled={true}
+          />
 
-        {/* Documento de identidad */}
-        <FormField
-          register={register}
-          errors={errors}
-          loading={loading}
-          name="documentId"
-          label="Documento de identidad"
-          placeholder="Ejemplo: 123456789"
-          required={true}
-          pattern={{
-            value: /^\d{9}$/,
-            message: "Debe tener 9 dígitos."
-          }}
-          disabled={!isEditMode}
-          isEditMode={isEditMode}
-        />
+          {/* Documento de identidad */}
+          <FormField
+            register={register}
+            errors={errors}
+            loading={loading}
+            name="documentId"
+            label="Documento de identidad"
+            placeholder="Ejemplo: 123456789"
+            required={true}
+            pattern={{
+              value: /^\d{9}$/,
+              message: "Debe tener 9 dígitos."
+            }}
+            disabled={!isEditMode}
+            isEditMode={isEditMode}
+          />
 
-        {/* Número de teléfono */}
-        <FormField
-          register={register}
-          errors={errors}
-          loading={loading}
-          name="phone"
-          label="Número de teléfono"
-          placeholder="Ejemplo: 12345678"
-          required={true}
-          pattern={{
-            value: /^\d{8}$/,
-            message: "Debe tener 8 dígitos."
-          }}
-          disabled={!isEditMode}
-          isEditMode={isEditMode}
-        />
+          {/* Número de teléfono */}
+          <FormField
+            register={register}
+            errors={errors}
+            loading={loading}
+            name="phone"
+            label="Número de teléfono"
+            placeholder="Ejemplo: 12345678"
+            required={true}
+            pattern={{
+              value: /^\d{8}$/,
+              message: "Debe tener 8 dígitos."
+            }}
+            disabled={!isEditMode}
+            isEditMode={isEditMode}
+          />
 
-        {/* Fecha de nacimiento */}
-        <FormField
-          register={register}
-          errors={errors}
-          loading={loading}
-          name="birthDate"
-          label="Fecha de nacimiento"
-          type="date"
-          required={true}
-          inputMode="numeric"
-          disabled={!isEditMode}
-          isEditMode={isEditMode}
-          minAge={18}
-        />
+          {/* Fecha de nacimiento */}
+          <FormField
+            register={register}
+            errors={errors}
+            loading={loading}
+            name="birthDate"
+            label="Fecha de nacimiento"
+            type="date"
+            required={true}
+            inputMode="numeric"
+            disabled={!isEditMode}
+            isEditMode={isEditMode}
+            minAge={18}
+          />
 
-        {/* Dirección de residencia */}
-        <FormField
-          register={register}
-          errors={errors}
-          loading={loading}
-          name="address"
-          label="Dirección de residencia"
-          placeholder="Ingresa tu dirección"
-          as="textarea"
-          rows={3}
-          required={true}
-          pattern={{
-            value: /^(\S+\s+){2,}\S+\s*$/,
-            message: "Debe contener al menos 3 palabras."
-          }}
-          disabled={!isEditMode}
-          isEditMode={isEditMode}
-        />
+          {/* Dirección de residencia */}
+          <FormField
+            register={register}
+            errors={errors}
+            loading={loading}
+            name="address"
+            label="Dirección de residencia"
+            placeholder="Ingresa tu dirección"
+            as="textarea"
+            rows={3}
+            required={true}
+            pattern={{
+              value: /^(\S+\s+){2,}\S+\s*$/,
+              message: "Debe contener al menos 3 palabras."
+            }}
+            disabled={!isEditMode}
+            isEditMode={isEditMode}
+          />
 
-        <div className="d-flex flex-column flex-sm-row justify-content-between gap-3 gap-sm-5">
-          <Button variant="primary" type="submit" disabled={loading} hidden={!isEditMode} className="w-100 ">
-            {loading ? "Actualizando..." : "Actualizar perfil"}
-          </Button>
-          <Button variant="secondary" type="button" disabled={loading} hidden={!isEditMode} className="w-100"
-            onClick={handleCancelClick}>
-            Cancelar
-          </Button>
+          <div className="d-flex flex-column flex-sm-row justify-content-between gap-3 gap-sm-5">
+            <Button variant="primary" type="submit" disabled={loading} hidden={!isEditMode} className="w-100 ">
+              {loading ? "Actualizando..." : "Actualizar perfil"}
+            </Button>
+            <Button variant="secondary" type="button" disabled={loading} hidden={!isEditMode} className="w-100"
+              onClick={handleCancelClick}>
+              Cancelar
+            </Button>
+          </div>
+
+          {/* Mensajes de error */}
+          {errorMessage && (
+            <div className="alert alert-danger text-center pt-2 pb-2 mt-3" role="alert">
+              {errorMessage}
+            </div>
+          )}
+          {/* Mensajes de éxito */}
+          {successMessage && (
+            <div className="alert alert-success text-center pt-2 pb-2 mt-3" role="alert">
+              {successMessage}
+            </div>
+          )}
         </div>
-
-        {/* Mensajes de error */}
-        {errorMessage && (
-          <div className="alert alert-danger text-center pt-2 pb-2 mt-3" role="alert">
-            {errorMessage}
-          </div>
-        )}
-        {/* Mensajes de éxito */}
-        {successMessage && (
-          <div className="alert alert-success text-center pt-2 pb-2 mt-3" role="alert">
-            {successMessage}
-          </div>
-        )}
         {/* "Spinner Inferior" */}
         <Loading visible={loading && isEditMode} />
       </Form>
 
       {/* Toast Container (alerta temporal) //TODO: ¿mover a un componente? */}
       {/*<ToastContainer className="top-0 start-10 p-3" style={{ zIndex: 10 }}>*/}
-      <ToastContainer position="top-center" className="p-3" style={{ zIndex: 10 }}>
+      <ToastContainer position="top-end" className="p-3" style={{ zIndex: 10 }}>
         <Toast
           show={showToast}
           onClose={() => setShowToast(false)}
