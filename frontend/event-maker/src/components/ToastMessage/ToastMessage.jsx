@@ -1,5 +1,5 @@
 import React from 'react';
-import { Toast, ToastContainer } from 'react-bootstrap';
+import { Toast, ToastContainer, Spinner } from 'react-bootstrap';
 
 // "Mapa" que se utiliza para guardar las característica de los tipos de `toast`.
 const typeToast = {
@@ -18,7 +18,7 @@ const typeToast = {
 };
 
 // "Alerta" o mensaje de tipo `toast` o "brindis"
-const ToastMessage = ({ show, onClose, type = 'success', body, delay = 3000 }) => {
+const ToastMessage = ({ show, onClose, type = 'success', body, delay = 3000, redirectMessage }) => {
     const properties = typeToast[type] || typeToast.success;
 
     return (
@@ -29,7 +29,15 @@ const ToastMessage = ({ show, onClose, type = 'success', body, delay = 3000 }) =
                 <Toast.Header closeButton>
                     <strong className="me-auto">{properties.title}</strong>
                 </Toast.Header>
-                <Toast.Body className={properties.textColor}>{body}</Toast.Body>
+                <Toast.Body className={properties.textColor}>
+                    {body}
+                    {redirectMessage && (
+                        <div className="mt-2 d-flex align-items-center gap-2">
+                            {<Spinner animation="border" size="sm" />}
+                            <span className='small'>{redirectMessage}</span>
+                        </div>
+                    )}
+                </Toast.Body>
             </Toast>
         </ToastContainer>
     );

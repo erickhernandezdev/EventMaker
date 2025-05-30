@@ -13,7 +13,6 @@ function EditProfile() {
   const {
     register,
     handleSubmit,
-    watch,
     formState: { errors },
     reset
   } = useForm({
@@ -69,8 +68,9 @@ function EditProfile() {
         console.log("Perfil cargado:", result);
       } catch (error) {
         console.error("Error al cargar el perfil:", error);
-        setToastType("No se pudo cargar el perfil.");
+        setToastMessage("No se pudo cargar el perfil.");
         setToastType('error');
+        setShowToast(true);
       } finally {
         setLoading(false);
       }
@@ -103,12 +103,11 @@ function EditProfile() {
       reset(data); // actualiza los valores del formulario con lo enviado
     } catch (error) {
       console.error('Error al actualizar el perfil:', error);
+      setToastType('error');
       if (error.response?.status === 400) {
         setToastMessage('Datos con formato inválido.');
-        setToastType('error');
       } else {
         setToastMessage('No se pudo actualizar el perfil.');
-        setToastType('error');
       }
     } finally {
       setLoading(false);

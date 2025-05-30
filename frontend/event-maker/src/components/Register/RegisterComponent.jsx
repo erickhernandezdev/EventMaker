@@ -1,249 +1,273 @@
 import { useState } from 'react';
-import Button from 'react-bootstrap/Button';
-import Form from 'react-bootstrap/Form';
+import { useForm } from 'react-hook-form';
+import { Form, Button, Container } from 'react-bootstrap';
 import { postRegister } from '../../api/register.js'
-import { Link } from "react-router-dom";
+import FormField from '../FormField/FormField.jsx';
 import { useNavigate } from "react-router-dom";
 import Loading from "../Loading/Loading.jsx";
+import { formatDateAPI } from '../Utilities/Utilities.jsx'
 import "./RegisterComponent.css";
+import ToastMessage from '../ToastMessage/ToastMessage.jsx';
 
 function Register() {
   // Manejo de los estados
-  const [firstName, setFirstName] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [middleName, setMiddleName] = useState('');
-  const [lastName1, setLastName1] = useState('');
-  const [lastName2, setLastName2] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
-  const [documentId, setDocumentId] = useState('');
-  const [phone, setPhone] = useState('');
-  const [birthDate, setBirthDate] = useState('');
-  const [address, setAddress] = useState('');
+  const {
+    register,
+    handleSubmit,
+    watch,
+    formState: { errors },
+    reset
+  } = useForm({
+    // validar los campos del formulario cada vez que hay cambios
+    mode: "onChange",
+    reValidateMode: "onChange"
+  });
 
   // Para mostrar un simbolo de "cargando" mientras el API responde
   const [loading, setLoading] = useState(false);
-  // Para mostrar el mensaje de error
-  const [errorMessage, setErrorMessage] = useState('');
+  // Para la alerta "toast"
+  const [showToast, setShowToast] = useState(false);
+  const [toastMessage, setToastMessage] = useState('');
+  const [toastType, setToastType] = useState('success');
+  const [redirectMessage, setRedirectMessage] = useState('');
+
   // Iniciar el navegador de rutas
   const navigate = useNavigate();
 
-  // Manejar el evento que sucede cuando el usuario da click en "Iniciar sesión"
-  const handleRegister = async (event) => {
-    // Evitar recarga de la página
-    event.preventDefault();
-    // Eliminar el mensaje de error
-    setErrorMessage('');
-    // activar el icono de cargando
+  // Se ejecuta cuando se envía el formulario 
+  const onSubmit = async (data) => {
     setLoading(true);
-    // comunicarse con la API
-
     try {
-      // autenticar el usuario usando la API
-      const response = await postRegister(email, password, firstName, middleName,
-        lastName1, lastName2, documentId, birthDate, phone, address);
-      console.log("Nombre:" + firstName)
-      console.log(response)
-
-
-      // TODO: borrar alerta
-      alert("Usuario registrado correctamente.");
-      navigate("/login")
-
-      // Navegar a la página principal
-      // TODO: redireccionar al usuario según el rol 
+      // Formatear la fecha antes de enviar
+      const dataToSend = {
+        ...data,
+        birthDate: formatDateAPI(data.birthDate)
+      };
+      // Enviar al backend
+      await postRegister(dataToSend);
+      // Mostrar el mensaje de confirmación
+      setToastType('success');
+      setToastMessage("Usuario registrado correctamente.");
+      setRedirectMessage("Redirigiendo...");
+      reset()
+      // Redireccionar el usuario a la página de iniciar sesión después de 5s
+      setTimeout(() => {
+        navigate("/login");
+      }, 5000);
+      // Mostramos el toast
     } catch (error) {
+      setToastType('error');
+      setRedirectMessage('');
       if (error.response) {
         const status = error.response.status;
         switch (status) {
-          // TODO: cambiar todas las aletas por un modal o algo por el estilo
           case 400:
-            setErrorMessage("Datos con formato inválido");
+            setToastMessage("Datos con formato inválido.");
             break;
           case 409:
-            // Este es el caso en que el los credenciales son incorrectos
-            setErrorMessage("¡Correo no disponible!");
+            setToastMessage("¡Correo no disponible! Intenta con otro diferente.");
             break;
           case 500:
-            setErrorMessage("Error interno del servidor.");
+            setToastMessage("Error interno del servidor.");
             break;
           default:
-            setErrorMessage("Error inesperado.");
+            setToastMessage("Error inesperado.");
         }
       } else {
-        setErrorMessage("Error de conexión con el servidor.");
+        setToastMessage("Error de conexión con el servidor.");
       }
     } finally {
-      // desactivar el icono de cargando
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       setLoading(false);
+      setShowToast(true);
     }
   };
   return (
-    <div className="register-wrapper">
-      <Form onSubmit={handleRegister} style={{ border: 'none', boxShadow: 'none', background: 'transparent' }}>
-        <Form.Label className="fw-bold fs-3">Registrarse</Form.Label>
-
-        <Form.Group className="mb-3" controlId="formBasicName1">
-          <Form.Label>Nombre*</Form.Label>
-          <Form.Control
-            required
-            type="text"
-            placeholder="Digite su nombre"
-            value={firstName}
-            onChange={(e) => {
-              setFirstName(e.target.value);
-              setErrorMessage('');
-            }}
-          />
+    <Container className=" p-0 mt-3 mb-3 register-container">
+      <Form onSubmit={handleSubmit(onSubmit)} noValidate className=''>
+        <Form.Group className="mb-3 text-center" controlId="miCuenta">
+          <Form.Label className="fw-bold fs-3">Registrarse</Form.Label>
         </Form.Group>
 
-        <Form.Group className="mb-3" controlId="formBasicName2">
-          <Form.Label>Segundo nombre</Form.Label>
-          <Form.Control
-            type="text"
-            placeholder="Digite su segundo nombre"
-            value={middleName}
-            onChange={(e) => {
-              setMiddleName(e.target.value);
-              setErrorMessage('');
-            }}
-          />
-        </Form.Group>
+        {/* Primer nombre */}
+        <FormField
+          register={register}
+          errors={errors}
+          loading={loading}
+          name="firstName"
+          label="Nombre"
+          placeholder="Ingresa tu primer nombre"
+          required={true}
+          pattern={{
+            value: /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{1,}$/,
+            message: "Debe tener al menos 2 caracteres y comenzar con mayúscula."
+          }}
+          isEditMode={true}
+        />
 
-        <Form.Group controlId="formLastName1">
-          <Form.Label>Primer Apellido*</Form.Label>
-          <Form.Control
-            required
-            type="text"
-            placeholder="Digite su primer apellido"
-            value={lastName1}
-            onChange={(e) => {
-              setLastName1(e.target.value);
-              setErrorMessage('');
-            }}
-          />
+        {/* Segundo nombre */}
+        <FormField
+          register={register}
+          errors={errors}
+          loading={loading}
+          name="middleName"
+          label="Segundo nombre"
+          placeholder="Ingresa tu segundo nombre"
+          pattern={{
+            value: /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{1,}$/,
+            message: "Debe tener al menos 2 caracteres y comenzar con mayúscula."
+          }}
+          isEditMode={true}
+        />
 
-        </Form.Group>
+        {/* Primer apellido */}
+        <FormField
+          register={register}
+          errors={errors}
+          loading={loading}
+          name="lastName1"
+          label="Primer apellido"
+          placeholder="Ingresa tu primer apellido"
+          required={true}
+          pattern={{
+            value: /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{1,}$/,
+            message: "Debe tener al menos 2 caracteres y comenzar con mayúscula."
+          }}
+          isEditMode={true}
+        />
 
-        <Form.Group controlId="formLastName2">
-          <Form.Label>Segundo Apellido</Form.Label>
-          <Form.Control
-            type="text"
-            placeholder="Digite su segundo apellido"
-            value={lastName2}
-            onChange={(e) => {
-              setLastName2(e.target.value);
-              setErrorMessage('');
-            }}
-          />
-        </Form.Group>
+        {/* Segundo apellido */}
+        <FormField
+          register={register}
+          errors={errors}
+          loading={loading}
+          name="lastName2"
+          label="Segundo apellido"
+          placeholder="Ingresa tu segundo apellido"
+          pattern={{
+            value: /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{1,}$/,
+            message: "Debe tener al menos 2 caracteres y comenzar con mayúscula."
+          }}
+          isEditMode={true}
+        />
 
-        <Form.Group className="mb-3" controlId="formEmail">
-          <Form.Label>Correo electrónico*</Form.Label>
-          <Form.Control
-            required
-            type="email"
-            placeholder="Digite su correo electrónico completo"
-            value={email}
-            onChange={(e) => {
-              setEmail(e.target.value);
-              setErrorMessage('');
-            }}
-          />
-        </Form.Group>
+        {/* Documento de identidad */}
+        <FormField
+          register={register}
+          errors={errors}
+          loading={loading}
+          name="documentId"
+          label="Documento de identidad"
+          placeholder="Ejemplo: 123456789"
+          required={true}
+          pattern={{
+            value: /^\d{9}$/,
+            message: "Debe tener 9 dígitos."
+          }}
+          isEditMode={true}
+        />
 
-        <Form.Group className="mb-3" controlId="formPassword">
-          <Form.Label>Contraseña*</Form.Label>
-          <Form.Control
-            required
-            type="password"
-            placeholder="Digite su contraseña"
-            value={password}
-            onChange={(e) => {
-              setPassword(e.target.value);
-              setErrorMessage('');
-            }}
-          />
+        {/* Número de teléfono */}
+        <FormField
+          register={register}
+          errors={errors}
+          loading={loading}
+          name="phone"
+          label="Número de teléfono"
+          placeholder="Ejemplo: 87654321"
+          required={true}
+          pattern={{
+            value: /^\d{8}$/,
+            message: "Debe tener 8 dígitos."
+          }}
+          isEditMode={true}
+        />
 
-        </Form.Group>
+        {/* Correo electrónico */}
+        <FormField
+          register={register}
+          errors={errors}
+          loading={loading}
+          name="email"
+          label="Correo electrónico registrado"
+          placeholder="ejemplo@email.com"
+          required={true}
+          pattern={{
+            value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+            message: "El correo debe contener '@' y un dominio válido."
+          }}
+          isEditMode={true}
+        />
 
-        <Form.Group className="mb-3" controlId="formPassword">
-          <Form.Label>Confirmación de Contraseña*</Form.Label>
-          <Form.Control
-            required
-            type="password"
-            placeholder="Digite su contraseña nuevamente"
-            value={confirmPassword}
-            onChange={(e) => {
-              setConfirmPassword(e.target.value);
-              setErrorMessage('');
-            }}
-          />
-        </Form.Group>
+        {/* Nueva contraseña */}
+        <FormField
+          register={register}
+          errors={errors}
+          loading={loading}
+          name="password"
+          label="Contraseña"
+          type="password"
+          required={true}
+          placeholder="Digite su contraseña"
+          requiredText="Este campo es obligatorio."
+          pattern={{
+            value: /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>+\-/])[A-Za-z\d!@#$%^&*(),.?":{}|<>+\-/]{8,}$/,
+            message: 'Debe contener al menos 8 caracteres, incluyendo una mayúscula, un número y un carácter especial.'
+          }}
+          isEditMode={true}
+        />
 
-        <Form.Group className="mb-3" controlId="formId">
-          <Form.Label>Documento de identidad*</Form.Label>
-          <Form.Control
-            required
-            type="text"
-            placeholder="Digite su cédula sin espacios"
-            pattern="[\d]{9}"
-            value={documentId}
-            onChange={(e) => {
-              setDocumentId(e.target.value);
-              setErrorMessage('');
-            }}
-          />
+        {/* Confirmar nueva contraseña */}
+        <FormField
+          register={register}
+          errors={errors}
+          loading={loading}
+          name="confirmPassword"
+          label="Confirma la contraseña"
+          type="password"
+          required={true}
+          placeholder="Digite su contraseña nuevamente"
+          requiredText="Este campo es obligatorio."
+          isEditMode={true}
+          // comparar con newPassword
+          validate={(value) =>
+            value === watch('password') || 'Las contraseñas no coinciden.'
+          }
+        />
 
-        </Form.Group>
+        {/* Fecha de nacimiento */}
+        <FormField
+          register={register}
+          errors={errors}
+          loading={loading}
+          name="birthDate"
+          label="Fecha de nacimiento"
+          type="date"
+          required={true}
+          inputMode="numeric"
+          isEditMode={true}
+          minAge={18}
+        />
 
-        <Form.Group className="mb-3" controlId="formTel">
-          <Form.Label>Número telefónico*</Form.Label>
-          <Form.Control
-            required
-            type="tel"
-            pattern="[\d]{8}"
-            placeholder="Ejemplo: 12345678"
-            value={phone}
-            onChange={(e) => {
-              setPhone(e.target.value);
-              setErrorMessage('');
-            }}
-          />
+        {/* Dirección de residencia */}
+        <FormField
+          register={register}
+          errors={errors}
+          loading={loading}
+          name="address"
+          label="Dirección de residencia"
+          placeholder="Ingresa tu dirección"
+          as="textarea"
+          rows={3}
+          required={true}
+          pattern={{
+            value: /^(\S+\s+){2,}\S+\s*$/,
+            message: "Debe contener al menos 3 palabras."
+          }}
+          isEditMode={true}
+        />
 
-        </Form.Group>
-
-        <Form.Group className="mb-3" controlId="formBirth">
-          <Form.Label>Fecha de nacimiento*</Form.Label>
-          <Form.Control
-            required
-            type="text"
-            placeholder="dd-mm-aaaa."
-            pattern="\d{2}-\d{2}-\d{4}"
-            value={birthDate}
-            onChange={(e) => {
-              setBirthDate(e.target.value);
-              setErrorMessage('');
-            }}
-          />
-        </Form.Group>
-
-        <Form.Group className="mb-3" controlId="formBasicName">
-          <Form.Label>Dirección de residencia*</Form.Label>
-          <Form.Control
-            required
-            type="text"
-            placeholder="Digite su dirección"
-            value={address}
-            onChange={(e) => {
-              setAddress(e.target.value)
-              setErrorMessage('');
-            }}
-          />
-        </Form.Group>
-
-
-        <Button variant="primary" type="submit">
+        <Button variant="primary" type="submit" classname="mt-3 mb-3">
           {loading ? (
             <>
               <span role="status"></span>
@@ -254,16 +278,20 @@ function Register() {
           )}
         </Button>
 
-        {loading && <Loading />}
-
-        {errorMessage && (
-          <div className="alert alert-danger text-center p-2 mb-3 mt-3" role="alert">
-            {errorMessage}
-          </div>
-        )}
+        {/* "Spinner" */}
+        <Loading visible={loading} />
 
       </Form>
-    </div>
+      {/* Mensaje de tipo Toast */}
+      <ToastMessage
+        show={showToast}
+        onClose={() => setShowToast(false)}
+        type={toastType}
+        body={toastMessage}
+        delay={5000}
+        redirectMessage={redirectMessage}
+      />
+    </Container >
   );
 }
 
