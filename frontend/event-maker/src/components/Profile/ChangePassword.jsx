@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form';
 import { Form, Button, Container } from 'react-bootstrap';
 import { changePassword } from '../../api/profile.js';
 import Loading from '../Loading/Loading.jsx';
+import FormField from '../FormField/FormField.jsx'; //
 
 import './Profile.css';
 
@@ -11,9 +12,13 @@ function ChangePassword() {
         register,
         handleSubmit,
         watch,
-        formState: { errors, isSubmitted },
+        formState: { errors },
         reset
-    } = useForm();
+    } = useForm({
+        // validar los campos del formulario cada vez que hay cambios
+        mode: "onChange",
+        reValidateMode: "onChange"
+    });
 
     const [loading, setLoading] = useState(false);
     const [successMessage, setSuccessMessage] = useState('');
@@ -75,61 +80,51 @@ function ChangePassword() {
                 </Form.Text>
 
                 {/* Contraseña actual */}
-                <Form.Group className="mb-3 mt-3" controlId="formCurrentPassword">
-                    <Form.Label>Contraseña actual (*)</Form.Label>
-                    <Form.Control
-                        type="password"
-                        autoComplete="current-password"
-                        placeholder="Ingresa tu contraseña actual"
-                        isInvalid={isSubmitted && !!errors.currentPassword}
-                        {...register('currentPassword', {
-                            required: 'Este campo es obligatorio.'
-                        })}
-                        disabled={loading}
-                    />
-                    <Form.Control.Feedback type="invalid">
-                        {errors.currentPassword?.message}
-                    </Form.Control.Feedback>
-                </Form.Group>
+                <FormField
+                    register={register}
+                    errors={errors}
+                    loading={loading}
+                    name="currentPassword"
+                    label="Contraseña actual "
+                    type="password"
+                    required
+                    requiredText="Este campo es obligatorio."
+                    isEditMode={true}
+                />
 
                 {/* Nueva contraseña */}
-                <Form.Group className="mb-3" controlId="formNewPassword">
-                    <Form.Label>Nueva contraseña (*)</Form.Label>
-                    <Form.Control
-                        type="password"
-                        placeholder="Ingresa tu nueva contraseña"
-                        isInvalid={isSubmitted && !!errors.newPassword}
-                        {...register('newPassword', {
-                            required: 'Este campo es obligatorio.',
-                            pattern: {
-                                value: /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>+-/])[A-Za-z\d!@#$%^&*(),.?":{}|<>+-/]{8,}$/,
-                                message: 'El formato de la contraseña es incorrecto.'
-                            }
-                        })}
-                        disabled={loading}
-                    />
-                    <Form.Control.Feedback type="invalid">
-                        {errors.newPassword?.message}
-                    </Form.Control.Feedback>
-                </Form.Group>
+                <FormField
+                    register={register}
+                    errors={errors}
+                    loading={loading}
+                    name="newPassword"
+                    label="Nueva contraseña"
+                    type="password"
+                    required
+                    requiredText="Este campo es obligatorio."
+                    pattern={{
+                        value: /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>+\-/])[A-Za-z\d!@#$%^&*(),.?":{}|<>+\-/]{8,}$/,
+                        message: 'El formato de la contraseña es incorrecto.'
+                    }}
+                    isEditMode={true}
+                />
 
                 {/* Confirmar nueva contraseña */}
-                <Form.Group className="mb-3" controlId="formConfirmNewPassword">
-                    <Form.Label>Confirma la nueva contraseña (*)</Form.Label>
-                    <Form.Control
-                        type="password"
-                        placeholder="Confirma tu nueva contraseña"
-                        isInvalid={isSubmitted && !!errors.confirmNewPassword}
-                        {...register('confirmNewPassword', {
-                            required: 'Este campo es obligatorio.',
-                            validate: (value) => value === watch('newPassword') || 'Las contraseñas no coinciden.'
-                        })}
-                        disabled={loading}
-                    />
-                    <Form.Control.Feedback type="invalid">
-                        {errors.confirmNewPassword?.message}
-                    </Form.Control.Feedback>
-                </Form.Group>
+                <FormField
+                    register={register}
+                    errors={errors}
+                    loading={loading}
+                    name="confirmNewPassword"
+                    label="Confirma la nueva contraseña"
+                    type="password"
+                    required
+                    requiredText="Este campo es obligatorio."
+                    isEditMode={true}
+                    // comparar con newPassword
+                    validate={(value) =>
+                        value === watch('newPassword') || 'Las contraseñas no coinciden.'
+                    }
+                />
 
                 <Button variant="primary" type="submit" disabled={loading}>
                     {loading ? 'Cambiando contraseña...' : 'Cambiar contraseña'}

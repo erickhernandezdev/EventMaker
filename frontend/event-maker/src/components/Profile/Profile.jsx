@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import Button from 'react-bootstrap/Button';
 import { useNavigate } from "react-router-dom";
 import { Container, Row, Col, ListGroup } from 'react-bootstrap';
 import "./Profile.css";

@@ -58,21 +58,26 @@ const FormField = ({
     isEditMode = false,
     minDate = null,
     maxDate = null,
-    minAge = null
+    minAge = null,
+    validate = undefined,
 }) => {
     const validationOptions = {
         ...(required && { required: requiredText }),
         ...(pattern && { pattern }),
-        validate: value => {
-            if (type === 'date') {
-                return validateDateField(value, requiredText, { minDate, maxDate, minAge });
+        ...(validate && { validate }), // aplicar validación personalizada si se pasa
+        ...(!validate && {
+            // no lo sobrescribe si hay hay una personalizada
+            validate: value => {
+                if (type === 'date') {
+                    return validateDateField(value, requiredText, { minDate, maxDate, minAge });
+                }
+                if (pattern && value) {
+                    const regex = new RegExp(pattern.value);
+                    if (!regex.test(value)) return pattern.message;
+                }
+                return true;
             }
-            if (pattern && value) {
-                const regex = new RegExp(pattern.value);
-                if (!regex.test(value)) return pattern.message;
-            }
-            return true;
-        },
+        }),
     };
 
     return (
@@ -95,5 +100,8 @@ const FormField = ({
         </Form.Group>
     );
 };
+
+
+
 
 export default FormField;
