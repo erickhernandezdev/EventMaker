@@ -8,6 +8,8 @@ import SuperUsuario from "./pages/SuperUser/SuperUser";
 import EntitiesList from "./pages/EntitiesList/EntitiesList.jsx";
 import Login from "./components/Login/LoginComponent";
 import Profile from "./components/Profile/Profile";
+import SessionExpired from "./components/SessionExpired/SessionExpired";
+import NotAllowed from "./components/NotAllowed/NotAllowed";
 
 function App() {
   return (
@@ -32,6 +34,10 @@ function App() {
         <Route path="/login" element={<Login />} />
         {/* Otras rutas públicas */}
       </Route>
+
+      {/* Errores */}
+      <Route path="/session-expired" element={<SessionExpired />} />
+      <Route path="/not-allowed" element={<NotAllowed />} />
     </Routes>
   );
 }

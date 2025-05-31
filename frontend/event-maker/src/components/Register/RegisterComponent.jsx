@@ -267,7 +267,7 @@ function Register() {
           isEditMode={true}
         />
 
-        <Button variant="primary" type="submit" classname="mt-3 mb-3">
+        <Button variant="primary" type="submit" className="mt-3">
           {loading ? (
             <>
               <span role="status"></span>
