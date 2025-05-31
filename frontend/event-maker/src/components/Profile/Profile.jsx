@@ -7,6 +7,9 @@ import ChangePassword from './ChangePassword.jsx';
 import EditProfile from './EditProfile.jsx';
 
 function Profile() {
+  // obtenemos el rol del usuario
+  const userRole = JSON.parse(localStorage.getItem("authData") || "{}").role;
+
   // para saber en que vista estamos
   const [view, setView] = useState('profile');
 
@@ -29,7 +32,12 @@ function Profile() {
             <ListGroup variant="flush">
               <ListGroup.Item action onClick={() => setView('profile')}>Perfil de Usuario</ListGroup.Item>
               <ListGroup.Item action onClick={() => setView('changePassword')}>Cambiar Contraseña</ListGroup.Item>
-              <ListGroup.Item action onClick={() => setView('delete')}>Eliminar Cuenta</ListGroup.Item>
+              {/*Solo mostrar la opción de eliminar cuenta cuando el usuario es un cliente*/}
+              {userRole === 'C' && (
+                <ListGroup.Item action onClick={() => setView('delete')}>
+                  Eliminar Cuenta
+                </ListGroup.Item>
+              )}
               <ListGroup.Item action onClick={handleLogout}>Cerrar sesión</ListGroup.Item>
             </ListGroup>
           </Col>
