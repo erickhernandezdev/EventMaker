@@ -14,6 +14,7 @@ function DeleteProfile() {
     register,
     handleSubmit,
     formState: { errors, isSubmitted },
+    reset
   } = useForm();
   // Para mostrar un simbolo de "cargando" mientras el API responde
   const [loading, setLoading] = useState(false);
@@ -21,6 +22,7 @@ function DeleteProfile() {
   const [showToast, setShowToast] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
   const [toastType, setToastType] = useState('success');
+  const [redirectMessage, setRedirectMessage] = useState('');
   // Iniciar el navegador
   const navigate = useNavigate();
 
@@ -29,11 +31,15 @@ function DeleteProfile() {
 
     try {
       await deactivateProfile(data.deletePassword);
-      alert("Cuenta eliminada exitosamente");
-      setToastMessage('¡Contraseña Cuenta eliminada exitosamente!');
+      setToastMessage('!Cuenta eliminada correctamente!');
       setToastType('success')
+      setRedirectMessage("Redirigiendo...");
       localStorage.removeItem("authData");
-      navigate("/login");
+      reset()
+      // Redireccionar el usuario a la página de iniciar sesión después de 5s
+      setTimeout(() => {
+        navigate("/login");
+      }, 5000);
     } catch (error) {
       setToastType('error')
       console.error("Error al eliminar la cuenta:", error);
@@ -87,6 +93,8 @@ function DeleteProfile() {
         onClose={() => setShowToast(false)}
         type={toastType}
         body={toastMessage}
+        delay={5000}
+        redirectMessage={redirectMessage}
       />
     </Container>
   );
