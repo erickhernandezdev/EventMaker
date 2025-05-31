@@ -1,9 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Form, Button, Container } from 'react-bootstrap';
 import { changePassword } from '../../api/profile.js';
 import Loading from '../Loading/Loading.jsx';
-import FormField from '../FormField/FormField.jsx'; //
+import FormField from '../FormField/FormField.jsx';
+import ToastMessage from '../ToastMessage/ToastMessage.jsx';
+
 
 import './Profile.css';
 
@@ -21,48 +23,37 @@ function ChangePassword() {
     });
 
     const [loading, setLoading] = useState(false);
-    const [successMessage, setSuccessMessage] = useState('');
-    const [errorMessage, setErrorMessage] = useState('');
-    // Para llevar el control de que hay una alerta activa
-    const [hasAlert, setHasAlert] = useState(false);
-
-    // Se usa para borrar las alertas de bootstrap 5 cuando hay cambios en los formularios. 
-    useEffect(() => {
-        const subscription = watch(() => {
-            if (hasAlert) {
-                setErrorMessage('');
-                setSuccessMessage('');
-                setHasAlert(false)
-            }
-        });
-        return () => subscription.unsubscribe();
-    }, [watch, hasAlert]);
+    // Para la alerta "toast"
+    const [showToast, setShowToast] = useState(false);
+    const [toastMessage, setToastMessage] = useState('');
+    const [toastType, setToastType] = useState('success');
 
     // Se ejecuta cuando se envía el formulario 
     const onSubmit = async (data) => {
-        setErrorMessage('');
-        setSuccessMessage('');
         setLoading(true);
 
         try {
             await changePassword(data.currentPassword, data.newPassword);
-            setSuccessMessage('¡Contraseña actualizada!');
-            setHasAlert(true);
+            setToastMessage('¡Contraseña actualizada!');
+            setToastType('success')
             reset();
         } catch (error) {
-            console.error('Error al actualizar la contraseña:', error);
+            setToastType('error');
             if (error.response) {
                 if (error.response.status === 400) {
-                    setErrorMessage('Nueva contraseña no válida');
+                    setToastMessage('Nueva contraseña no válida');
                 } else if (error.response.status === 401) {
-                    setErrorMessage('Contraseña actual incorrecta');
+                    setToastMessage('Contraseña actual incorrecta');
                 } else {
-                    setErrorMessage('No se pudo actualizar la contraseña');
+                    setToastMessage('No se pudo actualizar la contraseña');
                 }
+            } else {
+                setToastMessage("Error de conexión con el servidor.");
             }
-            setHasAlert(true);
         } finally {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
             setLoading(false);
+            setShowToast(true);
         }
     };
 
@@ -130,21 +121,16 @@ function ChangePassword() {
                     {loading ? 'Cambiando contraseña...' : 'Cambiar contraseña'}
                 </Button>
 
-                {/* Mensajes de error */}
-                {errorMessage && (
-                    <div className="alert alert-danger text-center pt-2 pb-2 mt-3" role="alert">
-                        {errorMessage}
-                    </div>
-                )}
-                {/* Mensajes de éxito */}
-                {successMessage && (
-                    <div className="alert alert-success text-center pt-2 pb-2 mt-3" role="alert">
-                        {successMessage}
-                    </div>
-                )}
                 {/* "Spinner" */}
                 {loading && <Loading />}
             </Form>
+            {/* Mensaje de tipo Toast */}
+            <ToastMessage
+                show={showToast}
+                onClose={() => setShowToast(false)}
+                type={toastType}
+                body={toastMessage}
+            />
         </Container>
     );
 }

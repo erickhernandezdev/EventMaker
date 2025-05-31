@@ -1,9 +1,10 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Form, Button, Container } from 'react-bootstrap';
 import { deactivateProfile } from '../../api/profile.js';
 import Loading from '../Loading/Loading.jsx'
 import { useNavigate } from 'react-router-dom';
+import ToastMessage from '../ToastMessage/ToastMessage.jsx';
 
 import './Profile.css';
 
@@ -12,49 +13,39 @@ function DeleteProfile() {
   const {
     register,
     handleSubmit,
-    watch,
     formState: { errors, isSubmitted },
   } = useForm();
   // Para mostrar un simbolo de "cargando" mientras el API responde
   const [loading, setLoading] = useState(false);
-  // Para mostrar el mensaje de error
-  const [errorMessage, setErrorMessage] = useState('');
-  // Iniciar el navegador de rutas
+  // Para la alerta "toast"
+  const [showToast, setShowToast] = useState(false);
+  const [toastMessage, setToastMessage] = useState('');
+  const [toastType, setToastType] = useState('success');
+  // Iniciar el navegador
   const navigate = useNavigate();
-  // Para llevar el control de que hay una alerta activa
-  const [hasAlert, setHasAlert] = useState(false);
-
-
-  // Se usa para borrar las alertas de bootstrap 5 cuando hay cambios en los formularios. 
-  useEffect(() => {
-    const subscription = watch(() => {
-      if (hasAlert) {
-        setErrorMessage('');
-        setHasAlert(false)
-      }
-    });
-    return () => subscription.unsubscribe();
-  }, [watch, hasAlert]);
 
   const handleDelete = async (data) => {
-    setErrorMessage('');
     setLoading(true);
 
     try {
       await deactivateProfile(data.deletePassword);
       alert("Cuenta eliminada exitosamente");
+      setToastMessage('¡Contraseña Cuenta eliminada exitosamente!');
+      setToastType('success')
       localStorage.removeItem("authData");
       navigate("/login");
     } catch (error) {
+      setToastType('error')
       console.error("Error al eliminar la cuenta:", error);
       if (error.response && error.response.status === 401) {
-        setErrorMessage("Contraseña incorrecta");
+        setToastMessage("Contraseña incorrecta");
       } else {
-        setErrorMessage("No se pudo eliminar la cuenta");
+        setToastMessage("No se pudo eliminar la cuenta");
       }
-      setHasAlert(true);
     } finally {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       setLoading(false);
+      setShowToast(true);
     }
   };
 
@@ -87,15 +78,16 @@ function DeleteProfile() {
         <Button variant="danger" type="submit" disabled={loading} className="w-100">
           {loading ? 'Eliminando...' : 'Eliminar cuenta'}
         </Button>
-        {/* Mensajes de error */}
-        {errorMessage && (
-          <div className="alert alert-danger text-center pt-2 pb-2 mt-3" role="alert">
-            {errorMessage}
-          </div>
-        )}
         {/* "Spinner" */}
         {loading && <Loading />}
       </Form>
+      {/* Mensaje de tipo Toast */}
+      <ToastMessage
+        show={showToast}
+        onClose={() => setShowToast(false)}
+        type={toastType}
+        body={toastMessage}
+      />
     </Container>
   );
 
