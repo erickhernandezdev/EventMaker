@@ -8,8 +8,8 @@ const routerProfile = express.Router();
 
 routerProfile.get("/profile", authenticateJWT, getProfile);
 routerProfile.post("/profile/deactivate", authenticateJWT, authenticateClient, putDeactivateUser);
-routerProfile.post("/profile/modify", authenticateJWT, authenticateClient, putUpdateUser);
-routerProfile.post("/profile/change_password", authenticateJWT, putUpdatePassword);
+routerProfile.put("/profile/modify", authenticateJWT, putUpdateUser);
+routerProfile.put("/profile/change_password", authenticateJWT, putUpdatePassword);
 
 
 export default routerProfile;

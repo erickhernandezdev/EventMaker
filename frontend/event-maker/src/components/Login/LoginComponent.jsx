@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import { postLogin } from '../../api/login.js'
@@ -17,6 +17,17 @@ function Login() {
   const [errorMessage, setErrorMessage] = useState('');
   // Iniciar el navegador de rutas
   const navigate = useNavigate();
+  // Revisar si el usuario ya inicio sesión, si es así, no renderizar el componente y redirigir al perfil
+  const userRole = JSON.parse(localStorage.getItem("authData") || "{}").role;
+  useEffect(() => {
+    if (userRole) {
+      navigate("/profile");
+    }
+  }, [navigate, userRole]);
+  if (userRole) {
+    return null;
+  }
+
 
   // Manejar el evento que sucede cuando el usuario da click en "Iniciar sesión"
   const handleInitSesion = async (event) => {
@@ -93,7 +104,7 @@ function Login() {
         </Form.Group>
 
         <Form.Group className="mb-3" controlId="formBasicEmail">
-          <Form.Label>Usuario</Form.Label>
+          <Form.Label>Usuario*</Form.Label>
           <Form.Control
             required
             type="email"
@@ -107,7 +118,7 @@ function Login() {
         </Form.Group>
 
         <Form.Group className="mb-3" controlId="formBasicPassword">
-          <Form.Label>Contraseña</Form.Label>
+          <Form.Label>Contraseña*</Form.Label>
           <Form.Control
             required
             type="password"

@@ -1,241 +1,315 @@
-import { useState } from 'react';
-import Form from 'react-bootstrap/Form';
-// TODO: API !!!!!! IMPORTANT, DON'T FORGET
-//import { postProfile } from '../../api/profile.js'
-import { Link } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
-import { Container, Row, Col, ListGroup } from 'react-bootstrap';
-import Loading from "../Loading/Loading.jsx";
-import "./EditProfile.css";
+import { useState, useEffect } from 'react';
+import { useForm } from 'react-hook-form';
+import { Form, Button, Container, Toast, ToastContainer } from 'react-bootstrap';
+import { getProfile, updateUserInf } from '../../api/profile.js';
+import { FaEdit } from 'react-icons/fa';
+import { formatDateFromStr, formatDateAPI } from '../Utilities/Utilities.jsx'
+import ToastMessage from '../ToastMessage/ToastMessage.jsx';
+import FormField from '../FormField/FormField.jsx';
+import Loading from '../Loading/Loading.jsx';
+import './Profile.css';
 
 function EditProfile() {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    reset
+  } = useForm({
+    // validar los campos del formulario cada vez que hay cambios
+    mode: "onChange",
+    reValidateMode: "onChange"
+  });
+
   // Manejo de los estados
-  const [firstName, setFirstName] = useState('');
-  const [email, setEmail] = useState('');
-  const [middleName, setMiddleName] = useState('');
-  const [lastName1, setLastName1] = useState('');
-  const [lastName2, setLastName2] = useState('');
-  const [documentId, setDocumentId] = useState('');
-  const [phone, setPhone] = useState('');
-  const [birthDate, setBirthDate] = useState('');
-  const [address, setAddress] = useState('');
-
-  // Para mostrar un simbolo de "cargando" mientras el API responde
+  const [profile, setProfile] = useState({
+    firstName: '',
+    email: '',
+    middleName: '',
+    lastName1: '',
+    lastName2: '',
+    documentId: '',
+    phone: '',
+    birthDate: '',
+    address: ''
+  });
   const [loading, setLoading] = useState(false);
-  // Para mostrar el mensaje de error
-  const [errorMessage, setErrorMessage] = useState('');
-  // Iniciar el navegador de rutas
-  const navigate = useNavigate();
+  // Para llevar el control de que se está en modo edición
+  const [isEditMode, setIsEditMode] = useState(false);
+  // Para la alerta "toast"
+  const [showToast, setShowToast] = useState(false);
+  const [toastMessage, setToastMessage] = useState('');
+  const [toastType, setToastType] = useState('success');
 
-  // Manejar el evento que sucede cuando el usuario da click en "Iniciar sesión"
-  const handleRegister = async (event) => {
-    // Evitar recarga de la página
-    event.preventDefault();
-    // Eliminar el mensaje de error
-    setErrorMessage('');
-    // activar el icono de cargando
+  // Obtener perfil al cargar el componente
+  useEffect(() => {
+    const requestProfile = async () => {
+      try {
+        setLoading(true);
+        // realizar el llamado al API
+        const result = await getProfile();
+        console.log(result);
+
+        const profileFromAPI = {
+          firstName: result.profile.firstName || '',
+          email: result.profile.email || '',
+          middleName: result.profile.middleName || '',
+          lastName1: result.profile.lastName || '',
+          lastName2: result.profile.secondLastName || '',
+          documentId: result.profile.identityDocument || '',
+          phone: result.profile.phone || '',
+          birthDate: formatDateFromStr(result.profile.birthDate) || '',
+          address: result.profile.address || ''
+        };
+        console.log(profileFromAPI.birthDate)
+        setProfile(profileFromAPI);
+        reset(profileFromAPI);
+
+        console.log("Perfil cargado:", result);
+      } catch (error) {
+        console.error("Error al cargar el perfil:", error);
+        setToastMessage("No se pudo cargar el perfil.");
+        setToastType('error');
+        setShowToast(true);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    requestProfile();
+  }, [reset]);
+
+  // Se ejecuta cuando se hace click en el icono de editar
+  const handleEditClick = () => {
+    setIsEditMode(true);
+  };
+
+  // Se ejecuta cuando se envía el formulario 
+  const onSubmit = async (data) => {
     setLoading(true);
-    // comunicarse con la API
 
     try {
-      // autenticar el usuario usando la API
-      const response = await postRegister(email, password, firstName, middleName,
-        lastName1, lastName2, documentId, birthDate, phone, address);
-      console.log("Nombre:" + firstName)
-      console.log(response)
-
-
-      // TODO: borrar alerta
-      alert("Visualizacion usuario correctamente.");
-      //navigate("/login")
-
-      // Navegar a la página principal
-      // TODO: redireccionar al usuario según el rol 
+      // Formatear la fecha antes de enviar
+      const dataToSend = {
+        ...data,
+        birthDate: formatDateAPI(data.birthDate)
+      };
+      // Enviar al backend
+      await updateUserInf(dataToSend);
+      setToastMessage('¡Perfil actualizado con éxito!');
+      setToastType('success');
+      setIsEditMode(false);
+      setProfile(data);
+      reset(data); // actualiza los valores del formulario con lo enviado
     } catch (error) {
-      if (error.response) {
-        const status = error.response.status;
-        switch (status) {
-          // TODO: cambiar todas las aletas por un modal o algo por el estilo
-          case 400:
-            setErrorMessage("Datos con formato inválido");
-            break;
-          case 409:
-            // Este es el caso en que el los credenciales son incorrectos
-            setErrorMessage("¡Correo no disponible!");
-            break;
-          case 500:
-            setErrorMessage("Error interno del servidor.");
-            break;
-          default:
-            setErrorMessage("Error inesperado.");
-        }
+      console.error('Error al actualizar el perfil:', error);
+      setToastType('error');
+      if (error.response?.status === 400) {
+        setToastMessage('Datos con formato inválido.');
       } else {
-        setErrorMessage("Error de conexión con el servidor.");
+        setToastMessage('No se pudo actualizar el perfil.');
       }
     } finally {
-      // desactivar el icono de cargando
       setLoading(false);
+      // Mostramos el toast
+      setShowToast(true);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
+
+  // Se ejecuta cuando se cancela la modificación
+  const handleCancelClick = async () => {
+    setIsEditMode(false);
+    // restablecer los datos en el formulario 
+    reset(profile);
+  };
+
   return (
-    <div style={{ display: 'flex', justifyContent: 'center' }}>
-      {/* Left Panel with options of the actions */}
-      <Container fluid>
-        <Row>
-          <Col md={3} className="sidebar">
-            <ListGroup variant="flush">
-              <ListGroup.Item action href="#informacion">Información General</ListGroup.Item>
-              <ListGroup.Item action href="#eliminar">Eliminar cuenta</ListGroup.Item>
-              <ListGroup.Item action href="#cerrar-sesion">Cerrar sesión</ListGroup.Item>
-            </ListGroup>
-          </Col>
-          <Col md={9}>
-            <Form onSubmit={handleRegister}
-              style={{
-                border: 'none',
-                boxShadow: 'none',
-                background: 'transparent',
-                width: '100%'
-              }}
-            >
-              <Form.Label className="fw-bold fs-3">Edición Perfil</Form.Label>
+    <Container className="w-80 p-4 bg-light rounded shadow-sm mt-3 mb-5">
+      <Form onSubmit={handleSubmit(onSubmit)} noValidate className='transparent-box'>
+        <div className="d-flex align-items-center justify-content-between mb-3">
+          {/* Titulo */}
+          <Form.Label className="fw-bold fs-3 mb-0">
+            {isEditMode ? "Actualizar Perfil" : "Perfil de Usuario"}
+          </Form.Label>
+          {/* Icono editar perfil */}
+          <FaEdit
+            className size={24} role="button" title="Editar"
+            onClick={handleEditClick}
+            hidden={isEditMode || loading}
+            style={{ cursor: 'pointer', color: '#15616D' }}
+          />
+        </div>
+        {/* "Spinner" */}
+        <Loading visible={loading && !isEditMode} />
+        <div hidden={loading && !isEditMode}>
+          {/* Primer nombre */}
+          <FormField
+            register={register}
+            errors={errors}
+            loading={loading}
+            name="firstName"
+            label="Nombre"
+            placeholder="Ingresa tu primer nombre"
+            required={true}
+            pattern={{
+              value: /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{1,}$/,
+              message: "Debe tener al menos 2 caracteres y comenzar con mayúscula."
+            }}
+            disabled={!isEditMode}
+            isEditMode={isEditMode}
+          />
 
-              <Form.Group className="mb-3" controlId="formBasicName1">
-                <Form.Label>Nombre</Form.Label>
-                <Form.Control
-                  required
-                  type="text"
-                  value={firstName}
-                  onChange={(e) => {
-                    setFirstName(e.target.value);
-                    setErrorMessage('');
-                  }}
-                />
-              </Form.Group>
+          {/* Segundo nombre */}
+          <FormField
+            register={register}
+            errors={errors}
+            loading={loading}
+            name="middleName"
+            label="Segundo nombre"
+            placeholder="Ingresa tu segundo nombre"
+            pattern={{
+              value: /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{1,}$/,
+              message: "Debe tener al menos 2 caracteres y comenzar con mayúscula."
+            }}
+            disabled={!isEditMode}
+            isEditMode={isEditMode}
+          />
 
-              <Form.Group className="mb-3" controlId="formBasicName2">
-                <Form.Label>Segundo nombre</Form.Label>
-                <Form.Control
-                  type="text"
-                  value={middleName}
-                  onChange={(e) => {
-                    setMiddleName(e.target.value);
-                    setErrorMessage('');
-                  }}
-                />
-              </Form.Group>
+          {/* Primer apellido */}
+          <FormField
+            register={register}
+            errors={errors}
+            loading={loading}
+            name="lastName1"
+            label="Primer apellido"
+            placeholder="Ingresa tu primer apellido"
+            required={true}
+            pattern={{
+              value: /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{1,}$/,
+              message: "Debe tener al menos 2 caracteres y comenzar con mayúscula."
+            }}
+            disabled={!isEditMode}
+            isEditMode={isEditMode}
+          />
 
-              <Form.Group controlId="formLastName1">
-                <Form.Label>Primer Apellido</Form.Label>
-                <Form.Control
-                  required
-                  type="text"
-                  value={lastName1}
-                  onChange={(e) => {
-                    setLastName1(e.target.value);
-                    setErrorMessage('');
-                  }}
-                />
+          {/* Segundo apellido */}
+          <FormField
+            register={register}
+            errors={errors}
+            loading={loading}
+            name="lastName2"
+            label="Segundo apellido"
+            placeholder="Ingresa tu segundo apellido"
+            pattern={{
+              value: /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{1,}$/,
+              message: "Debe tener al menos 2 caracteres y comenzar con mayúscula."
+            }}
+            disabled={!isEditMode}
+            isEditMode={isEditMode}
+          />
 
-              </Form.Group>
+          {/* Correo electrónico */}
+          <FormField
+            register={register}
+            errors={errors}
+            loading={loading}
+            name="email"
+            label="Correo electrónico registrado"
+            disabled={true}
+          />
 
-              <Form.Group controlId="formLastName2">
-                <Form.Label>Segundo Apellido</Form.Label>
-                <Form.Control
-                  type="text"
-                  value={lastName2}
-                  onChange={(e) => {
-                    setLastName2(e.target.value);
-                    setErrorMessage('');
-                  }}
-                />
-              </Form.Group>
+          {/* Documento de identidad */}
+          <FormField
+            register={register}
+            errors={errors}
+            loading={loading}
+            name="documentId"
+            label="Documento de identidad"
+            placeholder="Ejemplo: 123456789"
+            required={true}
+            pattern={{
+              value: /^\d{9}$/,
+              message: "Debe tener 9 dígitos."
+            }}
+            disabled={!isEditMode}
+            isEditMode={isEditMode}
+          />
 
-              <Form.Group className="mb-3" controlId="formEmail">
-                <Form.Label>Correo electrónico registrado</Form.Label>
-                <Form.Control
-                  required
-                  type="email"
-                  value={email}
-                  onChange={(e) => {
-                    setEmail(e.target.value);
-                    setErrorMessage('');
-                  }}
-                />
-              </Form.Group>
+          {/* Número de teléfono */}
+          <FormField
+            register={register}
+            errors={errors}
+            loading={loading}
+            name="phone"
+            label="Número de teléfono"
+            placeholder="Ejemplo: 12345678"
+            required={true}
+            pattern={{
+              value: /^\d{8}$/,
+              message: "Debe tener 8 dígitos."
+            }}
+            disabled={!isEditMode}
+            isEditMode={isEditMode}
+          />
 
-              <Form.Group className="mb-3" controlId="formId">
-                <Form.Label>Documento de identidad</Form.Label>
-                <Form.Control
-                  required
-                  type="text"
-                  pattern="[\d]{9}"
-                  value={documentId}
-                  onChange={(e) => {
-                    setDocumentId(e.target.value);
-                    setErrorMessage('');
-                  }}
-                />
+          {/* Fecha de nacimiento */}
+          <FormField
+            register={register}
+            errors={errors}
+            loading={loading}
+            name="birthDate"
+            label="Fecha de nacimiento"
+            type="date"
+            required={true}
+            inputMode="numeric"
+            disabled={!isEditMode}
+            isEditMode={isEditMode}
+            minAge={18}
+          />
 
-              </Form.Group>
+          {/* Dirección de residencia */}
+          <FormField
+            register={register}
+            errors={errors}
+            loading={loading}
+            name="address"
+            label="Dirección de residencia"
+            placeholder="Ingresa tu dirección"
+            as="textarea"
+            rows={3}
+            required={true}
+            pattern={{
+              value: /^(\S+\s+){2,}\S+\s*$/,
+              message: "Debe contener al menos 3 palabras."
+            }}
+            disabled={!isEditMode}
+            isEditMode={isEditMode}
+          />
 
-              <Form.Group className="mb-3" controlId="formTel">
-                <Form.Label>Número telefónico</Form.Label>
-                <Form.Control
-                  required
-                  type="tel"
-                  pattern="[\d]{8}"
-                  value={phone}
-                  onChange={(e) => {
-                    setPhone(e.target.value);
-                    setErrorMessage('');
-                  }}
-                />
+          <div className="d-flex flex-column flex-sm-row justify-content-between gap-3 gap-sm-5">
+            <Button variant="primary" type="submit" disabled={loading} hidden={!isEditMode} className="w-100 ">
+              {loading ? "Actualizando..." : "Actualizar perfil"}
+            </Button>
+            <Button variant="secondary" type="button" disabled={loading} hidden={!isEditMode} className="w-100"
+              onClick={handleCancelClick}>
+              Cancelar
+            </Button>
+          </div>
+        </div>
+        {/* "Spinner Inferior" */}
+        <Loading visible={loading && isEditMode} />
+      </Form>
 
-              </Form.Group>
-
-              <Form.Group className="mb-3" controlId="formBirth">
-                <Form.Label>Fecha de nacimiento</Form.Label>
-                <Form.Control
-                  required
-                  type="text"
-                  pattern="\d{2}-\d{2}-\d{4}"
-                  value={birthDate}
-                  onChange={(e) => {
-                    setBirthDate(e.target.value);
-                    setErrorMessage('');
-                  }}
-                />
-              </Form.Group>
-
-              <Form.Group className="mb-3" controlId="formBasicName">
-                <Form.Label>Dirección de residencia</Form.Label>
-                <Form.Control
-                  required
-                  type="text"
-                  value={address}
-                  onChange={(e) => {
-                    setAddress(e.target.value)
-                    setErrorMessage('');
-                  }}
-                />
-              </Form.Group>
-
-              {loading && <Loading />}
-
-              {errorMessage && (
-                <div className="alert alert-danger text-center p-2 mb-3 mt-3" role="alert">
-                  {errorMessage}
-                </div>
-              )}
-
-            </Form>
-          </Col>
-        </Row>
-      </Container>
-    </div>
+      {/* Mensaje de tipo Toast */}
+      <ToastMessage
+        show={showToast}
+        onClose={() => setShowToast(false)}
+        type={toastType}
+        body={toastMessage}
+      />
+    </Container >
   );
 }
-
 
 export default EditProfile;
