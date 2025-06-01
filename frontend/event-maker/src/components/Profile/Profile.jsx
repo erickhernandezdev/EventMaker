@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from "react-router-dom";
 import { Container, Row, Col, ListGroup } from 'react-bootstrap';
 import "./Profile.css";
@@ -7,7 +7,7 @@ import ChangePassword from './ChangePassword.jsx';
 import EditProfile from './EditProfile.jsx';
 
 function Profile() {
-  // obtenemos el rol del usuario
+  // Obtenemos el rol del usuario
   const userRole = JSON.parse(localStorage.getItem("authData") || "{}").role;
 
   // para saber en que vista estamos
@@ -15,6 +15,19 @@ function Profile() {
 
   // Iniciar el navegador de rutas
   const navigate = useNavigate();
+
+  // verificar que el usuario tenga la sesión iniciada, en caso contrario 
+  // redirigir al login. 
+  useEffect(() => {
+    if (!userRole) {
+      navigate("/login");
+    }
+  }, [navigate, userRole]);
+
+  // Si no hay userRole (sesión no iniciado), no renderizar el resto del componente
+  if (!userRole) {
+    return null;
+  }
 
   // Manejar el cerrar sesión 
   const handleLogout = () => {
