@@ -15,6 +15,7 @@
 }
 
 .full-form {
+  border: none !important;
   width: 100% !important;
   max-width: 100% !important;
   align-items: center !important;

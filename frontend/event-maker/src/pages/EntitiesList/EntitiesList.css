@@ -19,9 +19,9 @@
 }
 
 .btn-add {
-  background-color: #15616d;
-  color: white;
-  border: none;
+  background-color: #F8F9FA;
+  color: black;
+  border: 1px solid rgba(0, 0, 0, 0.25);
   border-radius: 4px;
   padding: 6px 12px;
   font-size: 14px;
@@ -30,7 +30,7 @@
 }
 
 .btn-add:hover {
-  background-color: #086666;
+  background-color: #8a8a8b;
 }
 
 .entity-list {
