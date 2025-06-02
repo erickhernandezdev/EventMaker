@@ -1,48 +1,84 @@
 import React from "react";
+import { Modal, Button, Form } from "react-bootstrap";
+import { useForm } from "react-hook-form";
 import "./editCentroModal.css";
 
-const EditCentroModal = ({
-  formData,
-  onChange,
-  onClose,
-  onSave
-}) => {
+const EditCentroModal = ({ formData, onClose, onSave }) => {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitted },
+  } = useForm({
+    defaultValues: {
+      nombre: formData.NOMBRE,
+      descripcion: formData.DESCRIPCION,
+    },
+  });
+
   return (
-    <div className="edit-modal-overlay">
-      <div className="edit-modal-card">
-        <div className="edit-modal-header">
-          <h2>Modificar centro</h2>
-          <button className="edit-close-button" onClick={onClose}>
-            ×
-          </button>
-        </div>
-        <div className="edit-modal-form">
-          <div className="edit-form-group">
-            <label htmlFor="nombre">Nombre</label>
-            <input
+    <Modal show onHide={onClose} backdrop="static" keyboard={false}>
+      <Modal.Header closeButton>
+        <Modal.Title>Editar Centro</Modal.Title>
+      </Modal.Header>
+      <Form onSubmit={handleSubmit((data) => onSave(data))} className="full-form" noValidate>
+        <Modal.Body>
+          <Form.Group controlId="nombre">
+            <Form.Label>Nombre</Form.Label>
+            <Form.Control
               type="text"
-              id="nombre"
-              name="NOMBRE"
-              value={formData.NOMBRE}
-              onChange={onChange}
+              placeholder="Ingrese el nombre del centro"
+              {...register("nombre", {
+                required: "Se requiere un nombre.",
+                pattern: {
+                  value: /^[a-zA-Z0-9 ]{8,20}$/,
+                  message: "Debe tener entre 8 y 20 caracteres alfanuméricos.",
+                },
+              })}
+              isInvalid={isSubmitted && !!errors.nombre}
             />
-          </div>
-          <div className="edit-form-group">
-            <label htmlFor="descripcion">Descripción</label>
-            <input
-              type="text"
-              id="descripcion"
-              name="DESCRIPCION"
-              value={formData.DESCRIPCION}
-              onChange={onChange}
+            {isSubmitted && errors.nombre && (
+              <Form.Text className="text-danger">
+                {errors.nombre.message}
+              </Form.Text>
+            )}
+          </Form.Group>
+
+          <Form.Group controlId="descripcion">
+            <Form.Label>Descripción</Form.Label>
+            <Form.Control
+              as="textarea"
+              rows={3}
+              placeholder="Ingrese la descripcin del centro"
+              {...register("descripcion", {
+                required: "Se requiere una descripcion.",
+                minLength: {
+                  value: 10,
+                  message: "Debe tener al menos 10 caracteres.",
+                },
+              })}
+              isInvalid={isSubmitted && !!errors.descripcion}
             />
-          </div>
-          <button onClick={onSave} className="edit-save-button">
-            Guardar
-          </button>
-        </div>
-      </div>
-    </div>
+            {isSubmitted && errors.descripcion && (
+              <Form.Text className="text-danger">
+                {errors.descripcion.message}
+              </Form.Text>
+            )}
+          </Form.Group>
+        </Modal.Body>
+
+        <Modal.Footer className="modal-buttons">
+          <Button variant="secondary" onClick={onClose}>
+            Cancelar
+          </Button>
+          <Button
+            variant="primary"
+            onClick={() => document.querySelector("form").requestSubmit()}
+          >
+            Editar
+          </Button>
+        </Modal.Footer>
+      </Form>
+    </Modal>
   );
 };
 

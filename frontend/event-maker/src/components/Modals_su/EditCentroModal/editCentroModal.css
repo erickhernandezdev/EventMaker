@@ -1,4 +1,4 @@
-.edit-modal-overlay {
+.edit-modal-su-overlay {
     position: fixed;
     top: 0;
     left: 0;
@@ -11,7 +11,7 @@
     z-index: 1000;
   }
   
-  .edit-modal-card {
+  .edit-modal-su-card {
     background-color: white;
     border-radius: 20px;
     width: 100%;
@@ -19,7 +19,7 @@
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
   }
   
-  .edit-modal-header {
+  .edit-modal-su-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -27,13 +27,13 @@
     border-bottom: 1px solid #eaeaea;
   }
   
-  .edit-modal-header h2 {
+  .edit-modal-su-header h2 {
     margin: 0;
     font-size: 22px;
     font-weight: bold;
   }
   
-  .edit-close-button {
+  .edit-close-su-button {
     background: none;
     border: none;
     font-size: 20px;
@@ -41,21 +41,21 @@
     color: #666;
   }
   
-  .edit-modal-form {
+  .edit-modal-su-form {
     padding: 16px;
   }
   
-  .edit-form-group {
+  .edit-form-su-group {
     margin-bottom: 16px;
   }
   
-  .edit-form-group label {
+  .edit-form-su-group label {
     display: block;
     margin-bottom: 8px;
     font-size: 14px;
   }
   
-  .edit-form-group input {
+  .edit-form-su-group input {
     width: 100%;
     padding: 8px 12px;
     border: 1px solid #ddd;
@@ -64,7 +64,7 @@
     font-size: 14px;
   }
   
-  .edit-save-button {
+  .edit-save-su-button {
     width: 100%;
     padding: 10px;
     background-color: #15616d;
@@ -76,6 +76,6 @@
     margin-top: 8px;
   }
   
-  .edit-save-button:hover {
+  .edit-save-su-button:hover {
     background-color: #085956;
   }

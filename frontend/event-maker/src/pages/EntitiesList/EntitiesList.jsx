@@ -320,9 +320,13 @@ const EntitiesList = () => {
   };
 
   // Función para manejar el guardado de los cambios en el modal de edición
-  const handleEditSave = async () => {
+  const handleEditSave = async (data) => {
     try {
-      await updateCentro(SelectedEntity.ID_CENTRO_EVENTOS, EditFormData);
+      await updateCentro(SelectedEntity.ID_CENTRO_EVENTOS, {
+        ...EditFormData,
+        NOMBRE: data.nombre,
+        DESCRIPCION: data.descripcion,
+      });
       setEditModalOpen(false);
       fetchData();
     } catch (error) {
