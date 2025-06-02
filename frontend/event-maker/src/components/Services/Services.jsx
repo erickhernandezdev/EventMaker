@@ -17,7 +17,7 @@ export default function Services() {
         <div className="col-md-6 p-4 content service-text">
           <h5 className="fw-bold tittle ms-2">Servicio de Catering</h5>
           <p className="text-muted ms-2" style={{ minHeight: '120px' }}>
-            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Explicabo mollitia ut distinctio ea vitae? Ad praesentium, perferendis ipsam quaerat quis doloribus esse nostrum id minus, alias neque incidunt? Vero eos culpa, harum quae eius beatae similique possimus vitae quia facere illo quisquam ad aliquam! Animi, rem unde! Reiciendis quas numquam tenetur unde pariatur ipsam earum doloribus nisi inventore?
+            Nos encargamos de brindar el mejor servicio para facilitar y cumplir con las expectativas de nuestros clientes, ofreciendo una variedad que se adapta según las peticiones y tipo de evento que lo necesite.
           </p>
           <a href="#" className="btn btn-outline-secondary btn-sm ms-2">Ver más</a>
         </div>

@@ -4,7 +4,7 @@ import "./Profile.css";
 import "../../assets/global.css"
 import EditProfile from "../../components/Profile/EditProfile";
 
-function EditProfile() {
+function EditProfilePage() {
   return (
     <main className="edit-profile-main">
       {/* poner Slider, AboutUs, etc */}
@@ -13,4 +13,4 @@ function EditProfile() {
   );
 }
 
-export default EditProfile;
+export default EditProfilePage;

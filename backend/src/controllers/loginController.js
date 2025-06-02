@@ -24,7 +24,7 @@ export async function postLogin(req, res) {
                 res.status(403).json({ message: "Usuario inactivo" });
                 return
             }
-            // Generar el JWT que espira en 5 min
+            // Generar el JWT que expira en 5 min
             const token = jwt.sign({
                 // Notar que estos son los datos que se pueden extraer el jwt, tanto el email como
                 // el user ID se pueden usar para realizar consultas a la base de datos. El rol es

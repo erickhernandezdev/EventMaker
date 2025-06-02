@@ -65,4 +65,3 @@ export const deleteSalaController = async (req, res) => {
         res.status(500).json({ error: "Error al eliminar la sala" });
     }
 };
-

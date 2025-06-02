@@ -1,8 +1,7 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import { postLogin } from '../../api/login.js'
-// TODO: COMPLETE THE LINK TO
 import "./LoginComponent.css";
 import { useNavigate, Link } from "react-router-dom";
 import Loading from "../Loading/Loading.jsx";
@@ -15,8 +14,23 @@ function Login() {
   const [loading, setLoading] = useState(false);
   // Para mostrar el mensaje de error
   const [errorMessage, setErrorMessage] = useState('');
+  // Para llevar registro de si el usuario tenia la sesión iniciada cuando se cargo el componente.
+  const [isLogin, setIsLogin] = useState(true);
   // Iniciar el navegador de rutas
   const navigate = useNavigate();
+  // Revisar si el usuario ya inicio sesión, si es así, no renderizar el componente y redirigir al perfil
+  useEffect(() => {
+    const authData = JSON.parse(localStorage.getItem("authData") || "{}");
+    if (authData?.role) {
+      navigate("/profile");
+    } else {
+      setIsLogin(false);
+    }
+  }, [navigate]);
+
+  if (isLogin) {
+    return null;
+  }
 
   // Manejar el evento que sucede cuando el usuario da click en "Iniciar sesión"
   const handleInitSesion = async (event) => {
@@ -30,8 +44,6 @@ function Login() {
     try {
       // autenticar el usuario usando la API
       const response = await postLogin(email, password);
-      //TODO: borrar console.log
-      console.log("Respuesta del backend:", response);
 
       // Guardar la info de sesión en localStorage
       localStorage.setItem("authData", JSON.stringify({
@@ -39,10 +51,8 @@ function Login() {
         email: response.email,
         role: response.role
       }));
-      // TODO: borrar alerta
-      // alert("Inicio de sesión exitoso.\nEmail: " + response.email + "\nRol: " + response.role);
       // Navegar a la página principal
-      // TODO: redireccionar al usuario según el rol 
+      // Redireccionar al usuario según el rol 
       if (response.role === 'C') {
         navigate("/")
       } else if (response.role === 'A') {
@@ -54,7 +64,6 @@ function Login() {
       if (error.response) {
         const status = error.response.status;
         switch (status) {
-          // TODO: cambiar todas las aletas por un modal o algo por el estilo
           case 400:
             // Cuando el formato de la contraseña o del correo es invalido.
             // Por seguridad, se le dice al usuario que los credenciales son incorrectos, para evitar revelar 
@@ -93,7 +102,7 @@ function Login() {
         </Form.Group>
 
         <Form.Group className="mb-3" controlId="formBasicEmail">
-          <Form.Label>Usuario</Form.Label>
+          <Form.Label>Usuario*</Form.Label>
           <Form.Control
             required
             type="email"
@@ -107,7 +116,7 @@ function Login() {
         </Form.Group>
 
         <Form.Group className="mb-3" controlId="formBasicPassword">
-          <Form.Label>Contraseña</Form.Label>
+          <Form.Label>Contraseña*</Form.Label>
           <Form.Control
             required
             type="password"

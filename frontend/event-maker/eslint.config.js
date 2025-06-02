@@ -28,6 +28,7 @@ export default [
         'warn',
         { allowConstantExport: true },
       ],
+	'complexity': ['error', { max: 10 }] // Establece un máximo de 10
     },
   },
 ]

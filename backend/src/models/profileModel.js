@@ -1,7 +1,7 @@
 import { executeQueryGetAll } from '../config/databaseConfig.js';
 
 export async function getUserById(idUser, roleUser = null) {
-    let query = `
+  let query = `
     SELECT CORREO_ELECTRONICO, PRIMER_NOMBRE, SEGUNDO_NOMBRE,
       PRIMER_APELLIDO, SEGUNDO_APELLIDO, DOCUMENTO_IDENTIDAD, 
       FECHA_NACIMIENTO, TELEFONO_CONTACTO, DIRECCION_RESIDENCIA,
@@ -9,49 +9,46 @@ export async function getUserById(idUser, roleUser = null) {
     FROM CENTRO_EVENTOS.PERSONAS
     WHERE ID_PERSONA = :idUser
     `;
-    let result;
-    if (roleUser) {
-        query += ` AND ID_ROL_USUARIO = :roleUser`;
-        result = await executeQueryGetAll(query, { idUser, roleUser });
+  let result;
+  if (roleUser) {
+    query += ` AND ID_ROL_USUARIO = :roleUser`;
+    result = await executeQueryGetAll(query, { idUser, roleUser });
 
-    } else {
-        result = await executeQueryGetAll(query, idUser);
-    }
-    if (result.rows.length === 0) {
-        return null;
-    }
-    // extraer las variables de la consulta
-    const [
-        email, firstName, middleName, lastName, secondLastName,
-        identityDocument, birthDate, phone, address, registrationDate,
-        userStatus, role
-    ] = result.rows[0];
+  } else {
+    result = await executeQueryGetAll(query, idUser);
+  }
+  if (result.rows.length === 0) {
+    return null;
+  }
+  // extraer las variables de la consulta
+  const [
+    email, firstName, middleName, lastName, secondLastName,
+    identityDocument, birthDate, phone, address, registrationDate,
+    userStatus, role
+  ] = result.rows[0];
 
-    return {
-        email, firstName, middleName, lastName, secondLastName,
-        identityDocument, birthDate, phone, address, registrationDate,
-        userStatus, role
-    };
+  return {
+    email, firstName, middleName, lastName, secondLastName,
+    identityDocument, birthDate, phone, address, registrationDate,
+    userStatus, role
+  };
 }
 
 // Función que se utiliza para desactivar un usuario
 export async function deactivateUser(idUser) {
-    const query = `
+  const query = `
     UPDATE CENTRO_EVENTOS.PERSONAS
     SET ESTADO = 'I'
     WHERE ID_PERSONA = :idUser
     `;
-    const result = await executeQueryGetAll(query, idUser, { autoCommit: true });
-    return result.rowsAffected > 0;
-
-
+  const result = await executeQueryGetAll(query, idUser, { autoCommit: true });
+  return result.rowsAffected > 0;
 }
 
 // Función utilizada para actualizar un usuario
 export async function updateUser(values) {
-    const query = `
+  const query = `
       UPDATE CENTRO_EVENTOS.PERSONAS SET
-        CORREO_ELECTRONICO = :email,
         PRIMER_NOMBRE = :firstName,
         SEGUNDO_NOMBRE = :middleName,
         PRIMER_APELLIDO = :lastName1,
@@ -63,18 +60,18 @@ export async function updateUser(values) {
       WHERE ID_PERSONA = :idUser
     `;
 
-    const result = await executeQueryGetAll(query, values, { autoCommit: true });
-    return result.rowsAffected > 0;
+  const result = await executeQueryGetAll(query, values, { autoCommit: true });
+  return result.rowsAffected > 0;
 }
 
 
 // Función utilizada para actualizar la contraseña de un usuario
 export async function updateUserPassword(values) {
-    const query = `
+  const query = `
       UPDATE CENTRO_EVENTOS.PERSONAS SET
         HASH_CONTRASENA = :hash
       WHERE ID_PERSONA = :idUser
     `;
-    const result = await executeQueryGetAll(query, values, { autoCommit: true });
-    return result.rowsAffected > 0;
+  const result = await executeQueryGetAll(query, values, { autoCommit: true });
+  return result.rowsAffected > 0;
 }

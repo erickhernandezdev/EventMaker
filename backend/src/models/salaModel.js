@@ -5,8 +5,8 @@ export async function getSalasModel() {
     // Se establece conexión con la base de datos
     const connection = await getConnection();
     // Consulta SQL que queremos ejecutar
-    const query = "SELECT * FROM SALA";
-    console.log("LLEGO LA SOLICITUD");
+    const query = "SELECT * FROM SALAS";
+    console.log("SOLICITUD REALIZADA");
     // 'executeQuery' se encarga de enviar la consulta a la base de datos
     const result = await executeQuery(query);
 
@@ -29,15 +29,21 @@ export async function addSalaModel(datosSala) {
     const connection = await getConnection();
     // Consulta SQL que queremos ejecutar
     const query = `
-    INSERT INTO SALAS (NOMBRE, DESCRIPCION, CAPACIDAD)
-    VALUES (:1, :2, :3)
+    INSERT INTO SALAS (CAPACIDAD, NOMBRE, DESCRIPCION, NUMERO_SALA, PISO, DISPONIBLE, PRECIO_BASE_HORA, ID_CENTRO_EVENTOS, ID_PERSONA)
+    VALUES (:1, :2, :3, :4, :5, :6, :7, :8, :9)
   `;
 
     // Aquí pasamos los valores que se reciben desde el frontend
     const params = [
+        datosSala.CAPACIDAD,
         datosSala.NOMBRE,
         datosSala.DESCRIPCION,
-        datosSala.CAPACIDAD,
+        datosSala.NUMERO_SALA,
+        datosSala.PISO,
+        datosSala.DISPONIBLE,
+        datosSala.PRECIO_BASE_HORA,
+        datosSala.ID_CENTRO_EVENTOS,
+        datosSala.ID_PERSONA,
     ];
 
     console.log("LLEGO LA SOLICITUD");
@@ -51,20 +57,28 @@ export async function addSalaModel(datosSala) {
     return { message: "Sala agregada correctamente" };
 }
 
-// Función que actualiza un centro en la base de datos
+// Función que actualiza una sala en la base de datos
 export async function updateSalaModel(idSala, nuevosDatos) {
     // Se establece conexión con la base de datos
     const connection = await getConnection();
 
     // Consulta SQL de actualización usando el ID de la sala
     const query = `
-    UPDATE SALA
-    SET NOMBRE = :1, DESCRIPCION = :2, CAPACIDAD = :3
-    WHERE ID_SALA = :4
+    UPDATE SALAS
+    SET CAPACIDAD = :1,  
+    NOMBRE = :2, 
+    DESCRIPCION = :3,  
+    NUMERO_SALA = :4,
+    PISO = :5,
+    DISPONIBLE = :6,
+    PRECIO_BASE_HORA = :7, 
+    ID_CENTRO_EVENTOS = :8,
+    ID_PERSONA = :9
+    WHERE ID_SALA = :10
   `;
 
     // Aquí pasamos los nuevos datos que se reciben desde el frontend
-    const values = [nuevosDatos.NOMBRE, nuevosDatos.DESCRIPCION, nuevosDatos.CAPACIDAD, idSala];
+    const values = [nuevosDatos.CAPACIDAD, nuevosDatos.NOMBRE, nuevosDatos.DESCRIPCION, nuevosDatos.NUMERO_SALA, nuevosDatos.PISO, nuevosDatos.DISPONIBLE, nuevosDatos.PRECIO_BASE_HORA, nuevosDatos.ID_CENTRO_EVENTOS, nuevosDatos.ID_PERSONA, idSala];
 
     // 'executeQuery' se encarga de enviar la consulta a la base de datos
     await executeQuery(query, values);
@@ -77,14 +91,14 @@ export async function updateSalaModel(idSala, nuevosDatos) {
 }
 
 // Función que elimina una sala de la base de datos
-export async function deleteCentroModel(idSala) {
+export async function deleteSalaModel(idSala) {
     // Se establece conexión con la base de datos
     const connection = await getConnection();
 
     console.log("Valor de ID Sala:", idSala);
 
     // Consulta SQL de eliminación usando el ID de la Sala
-    const query = "DELETE FROM CENTROS_EVENTOS WHERE ID_SALA = :1";
+    const query = "DELETE FROM SALAS WHERE ID_SALA = :1";
     // Aquí pasamos el ID de la sala que se recibe desde el frontend
     const values = [idSala];
 

@@ -40,13 +40,14 @@ export async function putDeactivateUser(req, res) {
 export async function putUpdateUser(req, res) {
     try {
         const {
-            password, email, firstName, middleName,
+            //password,
+            firstName, middleName,
             lastName1, lastName2, documentId, birthDate,
             phone, address
         } = req.body;
         // Validar el formato de los datos antes de verificar contraseña
         const dataFormat = validateUserInformation({
-            password: "Formato123+", email, firstName, middleName, lastName1,
+            password: "Formato123+", email: "valido@gmail.com", firstName, middleName, lastName1,
             lastName2, documentId, birthDate, phone, address, role: 'C'
         }, 'C'); // 'U' para operación de actualización
         if (dataFormat !== "valid") {
@@ -54,16 +55,16 @@ export async function putUpdateUser(req, res) {
             return;
         }
         // Obtener el hash asociada al correo 
-        const userInformation = await getPasswordHash({ email: req.user.email });
+        // const userInformation = await getPasswordHash({ email: req.user.email });
         // Verificar que la contraseña actual sea correcta
-        if (!(await bcrypt.compare(password, userInformation.hash))) {
-            res.status(401).json({ message: "Contraseña incorrecta" });
-            return;
-        }
+        //if (!(await bcrypt.compare(password, userInformation.hash))) {
+        //    res.status(401).json({ message: "Contraseña incorrecta" });
+        //    return;
+        //}
         // Ejecutar la actualización
         if (await updateUser({
             idUser: req.user.idUser,
-            email, firstName, middleName,
+            firstName, middleName,
             lastName1, lastName2, documentId,
             birthDate, phone, address
         })) {
