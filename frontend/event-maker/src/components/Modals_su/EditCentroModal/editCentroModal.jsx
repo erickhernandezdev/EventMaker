@@ -37,7 +37,7 @@ const EditCentroModal = ({ formData, onClose, onSave }) => {
               isInvalid={isSubmitted && !!errors.nombre}
             />
             {isSubmitted && errors.nombre && (
-              <Form.Text className="ed-ce-text-danger">
+              <Form.Text className="text-danger">
                 {errors.nombre.message}
               </Form.Text>
             )}
@@ -59,7 +59,7 @@ const EditCentroModal = ({ formData, onClose, onSave }) => {
               isInvalid={isSubmitted && !!errors.descripcion}
             />
             {isSubmitted && errors.descripcion && (
-              <Form.Text className="ed-ce-text-danger">
+              <Form.Text className="text-danger">
                 {errors.descripcion.message}
               </Form.Text>
             )}
