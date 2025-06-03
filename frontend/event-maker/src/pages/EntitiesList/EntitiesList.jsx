@@ -9,6 +9,7 @@ import centroImage2 from "../../assets/imgs/background0.jpg";
 import SalaImage1 from "../../assets/imgs/sala1.jpg";
 import SalaImage2 from "../../assets/imgs/sala2.jpg";
 import Loading from "../../components/Loading/Loading.jsx";
+import ToastMessage from "../../components/ToastMessage/ToastMessage.jsx";
 
 // Imports Centros
 import { getAllCentros } from "../../api/centroEventos";
@@ -74,6 +75,10 @@ const EntitiesList = () => {
   const [DeleteModalOpen, setDeleteModalOpen] = useState(false);
   // Estado para establecer si se está modificando una entidad
   const [isModifyingEntity, setIsModifyingEntity] = useState(false);
+  // Para la alerta "toast"
+  const [showToast, setShowToast] = useState(false);
+  const [toastMessage, setToastMessage] = useState("");
+  const [toastType, setToastType] = useState("success");
 
   // Estado para almacenar los datos del formulario de edición
   const [EditFormData, setEditFormData] = useState({
@@ -232,12 +237,16 @@ const EntitiesList = () => {
     try {
       console.log("Nuevo centro:", nuevoCentro);
       await insertCentro(nuevoCentro);
+      setToastMessage("¡Centro agregado con éxito!");
+      setToastType("success");
       setIsModifyingEntity(false);
       setAddModalOpen(false);
       fetchData();
     } catch (error) {
       console.error("Error al agregar centro:", error);
       setIsModifyingEntity(false);
+    } finally {
+      setShowToast(true);
     }
   };
 
@@ -553,6 +562,12 @@ const EntitiesList = () => {
           onClose={() => setViewModalOpen(false)}
         />
       )}
+      <ToastMessage
+        show={showToast}
+        onClose={() => setShowToast(false)}
+        type={toastType}
+        body={toastMessage}
+      />
     </div>
   );
 };
