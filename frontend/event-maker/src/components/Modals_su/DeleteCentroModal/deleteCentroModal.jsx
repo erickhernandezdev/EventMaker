@@ -1,25 +1,25 @@
 import React from "react";
 import "./deleteCentroModal.css";
+import { Modal, Button } from "react-bootstrap";
 
 const DeleteCentroModal = ({ onClose, onConfirm }) => {
-    return (
-      <div className="delete-modal-overlay">
-        <div className="delete-modal-card">
-          <h2 className="delete-modal-title">
-            ¿Seguro que desea eliminar el centro?
-          </h2>
-          <div className="delete-modal-buttons">
-            <button className="delete-modal-button" onClick={onClose}>
-              No
-            </button>
-            <button className="delete-modal-button" onClick={onConfirm}>
-              Sí
-            </button>
-          </div>
+  return (
+    <Modal show onHide={onClose} backdrop="static" keyboard={false} dialogClassName="delete-modal">
+      <Modal.Body className="delete-modal-body">
+        <p className="delete-modal-message">
+          ¿Seguro que desea eliminar el centro?
+        </p>
+        <div className="delete-modal-buttons">
+        <Button variant="secondary" onClick={onClose}>
+          Cancelar
+        </Button>
+        <Button variant="danger" onClick={onConfirm}>
+          Eliminar
+        </Button>
         </div>
-      </div>
-    );
-  };
-  
+      </Modal.Body>
+    </Modal>
+  );
+};
 
 export default DeleteCentroModal;
