@@ -8,6 +8,7 @@ import centroImage1 from "../../assets/imgs/background.jpg";
 import centroImage2 from "../../assets/imgs/background0.jpg";
 import SalaImage1 from "../../assets/imgs/sala1.jpg";
 import SalaImage2 from "../../assets/imgs/sala2.jpg";
+import Loading from "../../components/Loading/Loading.jsx";
 
 // Imports Centros
 import { getAllCentros } from "../../api/centroEventos";
@@ -16,10 +17,10 @@ import { deleteCentro } from "../../api/centroEventos";
 import { updateCentro } from "../../api/centroEventos";
 
 // Imports Admin
-import { getAllAdmins } from "../../api/administradores.js"
-import { insertAdmin } from "../../api/administradores.js"
-import { deleteAdmin } from "../../api/administradores.js"
-import { updateAdmin } from "../../api/administradores.js"
+import { getAllAdmins } from "../../api/administradores.js";
+import { insertAdmin } from "../../api/administradores.js";
+import { deleteAdmin } from "../../api/administradores.js";
+import { updateAdmin } from "../../api/administradores.js";
 
 // Imports Salas
 import { getAllSalas } from "../../api/salas";
@@ -70,6 +71,8 @@ const EntitiesList = () => {
   const [EditModalOpen, setEditModalOpen] = useState(false);
   // Estado para controlar la apertura del modal de eliminación
   const [DeleteModalOpen, setDeleteModalOpen] = useState(false);
+  // Estado para establecer si se está modificando una entidad
+  const [isModifyingEntity, setIsModifyingEntity] = useState(false);
 
   // Estado para almacenar los datos del formulario de edición
   const [EditFormData, setEditFormData] = useState({
@@ -122,6 +125,7 @@ const EntitiesList = () => {
 
   // Carga los datos de la entidad correspondiente
   const fetchData = async () => {
+    setLoading(true);
     try {
       // Dependiendo de la entidad, se cargan los datos correspondientes
       if (entitie === "centros") {
@@ -155,9 +159,9 @@ const EntitiesList = () => {
           TELEFONO_CONTACTO: "08888800",
           DIRECCION_RESIDENCIA: "San José, Costa Rica",
           FECHA_REGISTRO: new Date("2024-01-01T19:21:12"),
-          ESTADO: 'A',
-          ID_ROL_USUARIO: 'A',
-          ID_PERSONA: 41
+          ESTADO: "A",
+          ID_ROL_USUARIO: "A",
+          ID_PERSONA: 41,
         };
 
         //const addData = await updateAdmin(dataAdmin);
@@ -171,7 +175,8 @@ const EntitiesList = () => {
             .map((admin, index) => ({
               ...admin,
               id: admin.PRIMER_NOMBRE,
-              photo: imagenesAdministradores[index % imagenesAdministradores.length],
+              photo:
+                imagenesAdministradores[index % imagenesAdministradores.length],
               name: admin.CORREO_ELECTRONICO,
             }))
             // Se ordenan los centros por ID_CENTRO_EVENTOS
@@ -311,12 +316,18 @@ const EntitiesList = () => {
     setEditFormData({ ...EditFormData, [e.target.name]: e.target.value });
   };
 
-  const handleEditAdminChange = e => {
-    setEditAdminFormData({ ...EditAdminFormData, [e.target.name]: e.target.value });
+  const handleEditAdminChange = (e) => {
+    setEditAdminFormData({
+      ...EditAdminFormData,
+      [e.target.name]: e.target.value,
+    });
   };
 
-  const handleEditSalaChange = e => {
-    setEditSalaFormData({ ...EditSalaFormData, [e.target.name]: e.target.value });
+  const handleEditSalaChange = (e) => {
+    setEditSalaFormData({
+      ...EditSalaFormData,
+      [e.target.name]: e.target.value,
+    });
   };
 
   // Función para manejar el guardado de los cambios en el modal de edición
@@ -358,8 +369,10 @@ const EntitiesList = () => {
 
   // Función para manejar la confirmación de eliminación de Centros
   const handleDeleteConfirm = async () => {
+    setIsModifyingEntity(true);
     try {
       await deleteCentro(SelectedEntity.ID_CENTRO_EVENTOS);
+      setIsModifyingEntity(false);
       setDeleteModalOpen(false);
       fetchData();
     } catch (error) {
@@ -398,7 +411,10 @@ const EntitiesList = () => {
         </button>
       </div>
       {loading ? (
-        <div className="description-message">Cargando datos...</div>
+        <div className="description-message">
+          Cargando datos...
+          <Loading />
+        </div>
       ) : entities.length === 0 ? (
         <div className="description-message">No hay {entitie} disponibles.</div>
       ) : (
@@ -473,6 +489,7 @@ const EntitiesList = () => {
         <DeleteCentroModal
           onClose={() => setDeleteModalOpen(false)}
           onConfirm={handleDeleteConfirm}
+          isLoading={isModifyingEntity}
         />
       )}
 
