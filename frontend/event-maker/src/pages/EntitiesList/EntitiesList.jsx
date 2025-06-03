@@ -45,6 +45,7 @@ import AddSalaModal from "../../components/Modals_ad/AddSalaModal/AddSalaModal.t
 import DeleteSalaModal from "../../components/Modals_ad/DeleteSalaModal/DeleteSalaModal.jsx";
 import ViewSalaModal from "../../components/Modals_ad/ViewSalaModal/ViewSalaModal.jsx";
 import EditSalaModal from "../../components/Modals_ad/EditSalaModal/EditSalaModal.tsx";
+import { set } from "react-hook-form";
 
 // Imágenes de los centros de eventos
 const imagenesCentros = [centroImage1, centroImage2];
@@ -227,12 +228,16 @@ const EntitiesList = () => {
   // Aquí se debería abrir un modal para agregar una nueva entidad
   const handleCrearCentro = async (nuevoCentro) => {
     // Codigo para crear un nuevo centro de eventos
+    setIsModifyingEntity(true);
     try {
       console.log("Nuevo centro:", nuevoCentro);
       await insertCentro(nuevoCentro);
+      setIsModifyingEntity(false);
+      setAddModalOpen(false);
       fetchData();
     } catch (error) {
       console.error("Error al agregar centro:", error);
+      setIsModifyingEntity(false);
     }
   };
 
@@ -377,6 +382,7 @@ const EntitiesList = () => {
       fetchData();
     } catch (error) {
       console.error("Error al actualizar centro:", error);
+      setIsModifyingEntity(false);
     }
   };
 
@@ -511,6 +517,7 @@ const EntitiesList = () => {
         <Add_modal
           onClose={() => setAddModalOpen(false)}
           onCreate={handleCrearCentro}
+          isLoading={isModifyingEntity}
         />
       )}
       {AddModalOpen && entitie === "administradores" && (

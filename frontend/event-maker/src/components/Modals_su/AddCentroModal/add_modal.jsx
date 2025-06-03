@@ -2,8 +2,9 @@ import { useForm } from 'react-hook-form';
 import Modal from 'react-bootstrap/Modal';
 import { Button, Form } from 'react-bootstrap';
 import "./add_modal.css";
+import Loading from '../../Loading/Loading';
 
-function Add_modal({ onClose, onCreate }) {
+function Add_modal({ onClose, onCreate, isLoading }) {
   const {
     // Registra cada campo del formulario
     register,
@@ -26,12 +27,22 @@ function Add_modal({ onClose, onCreate }) {
   };
 
   return (
-    <Modal show onHide={onClose} backdrop="static" keyboard={false}>
+    <Modal show onHide={onClose} backdrop="static" keyboard={false} centered>
+      {!isLoading && (
       <Modal.Header closeButton className="ag-ce-modal-header">
         <Modal.Title>Añadir Centro</Modal.Title>
       </Modal.Header>
+      )}
 
       <Modal.Body className="ag-ce-modal-body">
+      {isLoading ? (
+          <div className="delete-loading-wrapper">
+            <p className="add-modal-message">
+              Agregando centro...
+            </p>
+            <Loading />
+          </div>
+        ) : (
         <Form className="ag-ce-full-form" onSubmit={handleSubmit(onSubmit)} noValidate>
           <Form.Group controlId="nombre" className="ag-ce-form-group">
             <Form.Label className="fs-6">Nombre</Form.Label>
@@ -93,8 +104,10 @@ function Add_modal({ onClose, onCreate }) {
             )}
           </Form.Group>
         </Form>
+        )}
       </Modal.Body>
 
+      {!isLoading && (
       <Modal.Footer className="ag-ce-modal-buttons">
         <Button variant="ag-ce-secondary" onClick={onClose}>
           Cancelar
@@ -103,6 +116,7 @@ function Add_modal({ onClose, onCreate }) {
           Crear
         </Button>
       </Modal.Footer>
+      )}
     </Modal>
   );
 }
