@@ -17,13 +17,13 @@ const EditCentroModal = ({ formData, onClose, onSave }) => {
 
   return (
     <Modal show onHide={onClose} backdrop="static" keyboard={false}>
-      <Modal.Header closeButton>
+      <Modal.Header closeButton className="ed-ce-modal-header">
         <Modal.Title>Editar Centro</Modal.Title>
       </Modal.Header>
-      <Form onSubmit={handleSubmit((data) => onSave(data))} className="full-form" noValidate>
-        <Modal.Body>
-          <Form.Group controlId="nombre">
-            <Form.Label>Nombre</Form.Label>
+      <Form onSubmit={handleSubmit((data) => onSave(data))} className="ed-ce-full-form" noValidate>
+        <Modal.Body className="ed-ce-modal-body">
+          <Form.Group controlId="nombre" className="ed-ce-form-group">
+            <Form.Label className="fs-6">Nombre</Form.Label>
             <Form.Control
               type="text"
               placeholder="Ingrese el nombre del centro"
@@ -37,14 +37,14 @@ const EditCentroModal = ({ formData, onClose, onSave }) => {
               isInvalid={isSubmitted && !!errors.nombre}
             />
             {isSubmitted && errors.nombre && (
-              <Form.Text className="text-danger">
+              <Form.Text className="ed-ce-text-danger">
                 {errors.nombre.message}
               </Form.Text>
             )}
           </Form.Group>
 
-          <Form.Group controlId="descripcion">
-            <Form.Label>Descripción</Form.Label>
+          <Form.Group controlId="descripcion" className="ed-ce-form-group">
+            <Form.Label className="fs-6">Descripción</Form.Label>
             <Form.Control
               as="textarea"
               rows={3}
@@ -59,19 +59,19 @@ const EditCentroModal = ({ formData, onClose, onSave }) => {
               isInvalid={isSubmitted && !!errors.descripcion}
             />
             {isSubmitted && errors.descripcion && (
-              <Form.Text className="text-danger">
+              <Form.Text className="ed-ce-text-danger">
                 {errors.descripcion.message}
               </Form.Text>
             )}
           </Form.Group>
         </Modal.Body>
 
-        <Modal.Footer className="modal-buttons">
-          <Button variant="secondary" onClick={onClose}>
+        <Modal.Footer className="ed-ce-modal-buttons">
+          <Button variant="ed-ce-secondary" onClick={onClose}>
             Cancelar
           </Button>
           <Button
-            variant="primary"
+            variant="ed-ce-primary"
             onClick={() => document.querySelector("form").requestSubmit()}
           >
             Editar
