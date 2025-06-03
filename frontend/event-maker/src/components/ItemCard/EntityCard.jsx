@@ -21,7 +21,7 @@ const EntityCard = ({ entity, type = "default", onView, onEdit, onDelete }) => {
       </div>
 
       <div className="entity-actions">
-        <button className="btn-add" onClick={onView}>
+        <button className="btn-view" onClick={onView}>
           Ver
         </button>
         <button className="btn-edit" onClick={onEdit}>
