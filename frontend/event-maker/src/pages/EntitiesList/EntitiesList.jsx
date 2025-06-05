@@ -252,15 +252,18 @@ const EntitiesList = () => {
 
   const handleCrearAdmin = async (nuevoAdmin) => {
     // Codigo para crear un nuevo centro de eventos
+    setIsModifyingEntity(true);
     try {
       console.log("Nuevo admin:", nuevoAdmin);
       await insertAdmin(nuevoAdmin);
       setToastMessage("Administrador creado con éxito.");
       setToastType("success");
+      setIsModifyingEntity(false);
       setShowToast(true);
       fetchData();
     } catch (error) {
       console.error("Error al agregar admin:", error);
+      setIsModifyingEntity(false);
     }
   };
 
@@ -367,8 +370,10 @@ const EntitiesList = () => {
 
   // Para admin
   const handleAdminEditSave = async () => {
+    setIsModifyingEntity(true);
     try {
       await updateAdmin(SelectedEntity.ID_PERSONA, EditAdminFormData);
+      setIsModifyingEntity(false);
       setEditModalOpen(false);
       setToastMessage("Administrador editado con éxito.");
       setToastType("success");
@@ -376,6 +381,7 @@ const EntitiesList = () => {
       fetchData();
     } catch (error) {
       console.error("Error al actualizar centro:", error);
+      setIsModifyingEntity(false);
     }
   };
 
@@ -501,6 +507,7 @@ const EntitiesList = () => {
           onChange={handleEditAdminChange}
           onSave={handleAdminEditSave}
           onClose={() => setEditModalOpen(false)}
+          isLoading={isModifyingEntity}
         />
       )}
 
@@ -549,6 +556,7 @@ const EntitiesList = () => {
         <AddAdminModal
           onClose={() => setAddModalOpen(false)}
           onCreate={handleCrearAdmin}
+          isLoading={isModifyingEntity}
         />
       )}
       {AddModalOpen && entitie === "salas" && (

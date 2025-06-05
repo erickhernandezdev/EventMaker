@@ -2,8 +2,9 @@ import { useState } from 'react';
 import Modal from 'react-bootstrap/Modal';
 import { Button, Form } from 'react-bootstrap';
 import "./AddAdminModal.css";
+import Loading from '../../Loading/Loading';
 
-function Add_modal({ onClose, onCreate }) {
+function Add_modal({ onClose, onCreate, isLoading }) {
   // Campos
   const [correo, setCorreo] = useState('');
   const [contrasena, setContrasena] = useState('');
@@ -101,11 +102,21 @@ function Add_modal({ onClose, onCreate }) {
   return (
     <>
       <Modal show onHide={onClose} backdrop="static" keyboard={false}>
+        {!isLoading && (
         <Modal.Header closeButton>
           <Modal.Title>Añadir Administrador</Modal.Title>
         </Modal.Header>
+        )}
 
         <Modal.Body>
+        {isLoading ? (
+            <div className="delete-loading-wrapper">
+              <p className="add-modal-message">
+                Agregando Administrador...
+              </p>
+              <Loading />
+            </div>
+          ) : (
           <Form className='full-form' >
             <div className="row">
               <Form.Group controlId="correo" className="col-md-6">
@@ -240,8 +251,10 @@ function Add_modal({ onClose, onCreate }) {
               </Form.Group>
             </div>
           </Form>
+          )}
         </Modal.Body>
 
+        {!isLoading && (
         <Modal.Footer className="modal-buttons">
           <Button className="btn-left-edit" variant="secondary" onClick={onClose}>
             Cancelar
@@ -250,6 +263,7 @@ function Add_modal({ onClose, onCreate }) {
             Agregar
           </Button>
         </Modal.Footer>
+        )}
       </Modal>
     </>
   );

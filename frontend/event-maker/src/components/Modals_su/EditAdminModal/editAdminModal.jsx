@@ -1,11 +1,13 @@
 import React, { useState } from "react";
 import "./editAdminModal.css";
+import Loading from "../../Loading/Loading";
 
 const editAdminModal = ({
   formData,
   onChange,
   onClose,
-  onSave
+  onSave,
+  isLoading,
 }) => {
   const [errors, setErrors] = useState({});
 
@@ -27,7 +29,6 @@ const editAdminModal = ({
       }
     });
 
-    // Validación adicional
     if (
       formData.CORREO_ELECTRONICO &&
       !/^\S+@\S+\.\S+$/.test(formData.CORREO_ELECTRONICO)
@@ -63,34 +64,44 @@ const editAdminModal = ({
   return (
     <div className="edit-modal-overlay">
       <div className="edit-modal-card">
+        {!isLoading && (
         <div className="edit-modal-header">
           <h2>Modificar Administrador</h2>
           <button className="edit-close-button" onClick={onClose}>
             ×
           </button>
         </div>
-        <div className="edit-modal-form">
-          {renderInput("Correo Electrónico", "CORREO_ELECTRONICO")}
-          {renderInput("Primer Nombre", "PRIMER_NOMBRE")}
-          {renderInput("Segundo Nombre", "SEGUNDO_NOMBRE")}
-          {renderInput("Primer Apellido", "PRIMER_APELLIDO")}
-          {renderInput("Segundo Apellido", "SEGUNDO_APELLIDO")}
-          {renderInput("Documento de Identidad", "DOCUMENTO_IDENTIDAD")}
-          {renderInput("Fecha de Nacimiento", "FECHA_NACIMIENTO")}
-          {renderInput("Teléfono", "TELEFONO_CONTACTO")}
-          {renderInput("Dirección de Residencia", "DIRECCION_RESIDENCIA")}
+        )}
 
-          <button
-            onClick={() => {
-              if (validateForm()) {
-                onSave();
-              }
-            }}
-            className="edit-save-button"
-          >
-            Guardar
-          </button>
-        </div>
+        {isLoading ? (
+          <div className="edit-loading-wrapper">
+            <p className="edit-modal-message">Guardando cambios...</p>
+            <Loading />
+          </div>
+        ) : (
+          <div className="edit-modal-form">
+            {renderInput("Correo Electrónico", "CORREO_ELECTRONICO")}
+            {renderInput("Primer Nombre", "PRIMER_NOMBRE")}
+            {renderInput("Segundo Nombre", "SEGUNDO_NOMBRE")}
+            {renderInput("Primer Apellido", "PRIMER_APELLIDO")}
+            {renderInput("Segundo Apellido", "SEGUNDO_APELLIDO")}
+            {renderInput("Documento de Identidad", "DOCUMENTO_IDENTIDAD")}
+            {renderInput("Fecha de Nacimiento", "FECHA_NACIMIENTO")}
+            {renderInput("Teléfono", "TELEFONO_CONTACTO")}
+            {renderInput("Dirección de Residencia", "DIRECCION_RESIDENCIA")}
+
+            <button
+              onClick={() => {
+                if (validateForm()) {
+                  onSave();
+                }
+              }}
+              className="edit-save-button"
+            >
+              Guardar
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
