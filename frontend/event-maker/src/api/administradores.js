@@ -41,3 +41,13 @@ const response = await axiosInstance.delete(`/administradores/${idAdmin}`);
 return response.data;
 }
   
+// Funcion para busqueda de admins.
+export const buscarAdministradores = async (query) => {
+    try{
+        const response = await axios.get(`/api/administradores/search?q=${encodeURIComponent(query || "")}`);
+        return response.data;
+    } catch (err) {
+        console.error("Error al buscar administradores:", err);
+        throw err;
+    }
+};

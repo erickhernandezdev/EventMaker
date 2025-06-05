@@ -46,6 +46,11 @@ import AddSalaModal from "../../components/Modals_ad/AddSalaModal/AddSalaModal.t
 import DeleteSalaModal from "../../components/Modals_ad/DeleteSalaModal/DeleteSalaModal.jsx";
 import ViewSalaModal from "../../components/Modals_ad/ViewSalaModal/ViewSalaModal.jsx";
 import EditSalaModal from "../../components/Modals_ad/EditSalaModal/EditSalaModal.tsx";
+
+// Importar la searchBar
+import SearchBar from "../../components/SearchBar/SearchBar.jsx";
+
+
 import { set } from "react-hook-form";
 
 // Imágenes de los centros de eventos
@@ -438,6 +443,11 @@ const EntitiesList = () => {
     }
   };
 
+  // Funcion para manejar la busqueda
+  const handleSearch = async () => {
+
+  }
+
   return (
     <div className="entity-list-container">
       <div className="entity-list-header">
@@ -445,6 +455,7 @@ const EntitiesList = () => {
         <button className="btn-add" onClick={() => setAddModalOpen(true)}>
           Agregar
         </button>
+        <SearchBar onSearch={handleSearch} placeholder="Buscar administradores..." />
       </div>
       {loading ? (
         <div className="description-message">
