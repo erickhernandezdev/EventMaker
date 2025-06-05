@@ -406,8 +406,10 @@ const EntitiesList = () => {
 
   // Función para manejar la confirmación de eliminación de Administradores
   const handleAdminDeleteConfirm = async () => {
+    setIsModifyingEntity(true);
     try {
       await deleteAdmin(SelectedEntity.ID_PERSONA);
+      setIsModifyingEntity(false);
       setDeleteModalOpen(false);
       setToastMessage("Administrador eliminado con éxito.");
       setToastType("success");
@@ -415,6 +417,7 @@ const EntitiesList = () => {
       fetchData();
     } catch (error) {
       console.error("Error al actualizar admin:", error);
+      setIsModifyingEntity(false);
     }
   };
 
@@ -524,6 +527,7 @@ const EntitiesList = () => {
         <DeleteAdminModal
           onClose={() => setDeleteModalOpen(false)}
           onConfirm={handleAdminDeleteConfirm}
+          isLoading={isModifyingEntity}
         />
       )}
 

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import Modal from 'react-bootstrap/Modal';
-import { Button, Form, Toast, ToastContainer } from 'react-bootstrap';
+import { Button, Form } from 'react-bootstrap';
 import "./AddAdminModal.css";
 
 function Add_modal({ onClose, onCreate }) {
@@ -106,7 +106,7 @@ function Add_modal({ onClose, onCreate }) {
         </Modal.Header>
 
         <Modal.Body>
-          <Form className='full-form'>
+          <Form className='full-form' >
             <div className="row">
               <Form.Group controlId="correo" className="col-md-6">
                 <Form.Label>Correo electrónico</Form.Label>
@@ -243,11 +243,11 @@ function Add_modal({ onClose, onCreate }) {
         </Modal.Body>
 
         <Modal.Footer className="modal-buttons">
-          <Button variant="secondary" onClick={onClose}>
+          <Button className="btn-left-edit" variant="secondary" onClick={onClose}>
             Cancelar
           </Button>
-          <Button variant="primary" onClick={handleSubmit}>
-            Crear Administrador
+          <Button className="btn-right-edit" variant="primary" onClick={handleSubmit}>
+            Agregar
           </Button>
         </Modal.Footer>
       </Modal>

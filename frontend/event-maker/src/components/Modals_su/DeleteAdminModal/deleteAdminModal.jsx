@@ -1,6 +1,6 @@
 import React from "react";
 import ".//deleteAdminModal.css";
-import { Modal, Button, Toast, ToastContainer } from "react-bootstrap";
+import { Modal, Button } from "react-bootstrap";
 import Loading from "../../Loading/Loading";
 
 const DeleteCentroModal = ({ onClose, onConfirm, isLoading }) => {
