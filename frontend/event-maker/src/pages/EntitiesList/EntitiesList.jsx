@@ -255,6 +255,9 @@ const EntitiesList = () => {
     try {
       console.log("Nuevo admin:", nuevoAdmin);
       await insertAdmin(nuevoAdmin);
+      setToastMessage("Administrador creado con éxito.");
+      setToastType("success");
+      setShowToast(true);
       fetchData();
     } catch (error) {
       console.error("Error al agregar admin:", error);
@@ -367,6 +370,9 @@ const EntitiesList = () => {
     try {
       await updateAdmin(SelectedEntity.ID_PERSONA, EditAdminFormData);
       setEditModalOpen(false);
+      setToastMessage("Administrador editado con éxito.");
+      setToastType("success");
+      setShowToast(true);
       fetchData();
     } catch (error) {
       console.error("Error al actualizar centro:", error);
@@ -403,6 +409,9 @@ const EntitiesList = () => {
     try {
       await deleteAdmin(SelectedEntity.ID_PERSONA);
       setDeleteModalOpen(false);
+      setToastMessage("Administrador eliminado con éxito.");
+      setToastType("success");
+      setShowToast(true);
       fetchData();
     } catch (error) {
       console.error("Error al actualizar admin:", error);
