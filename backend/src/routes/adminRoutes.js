@@ -5,6 +5,7 @@ import {
     addAdminController,
     updateAdminController,
     deleteAdminController,
+    searchAdminController,
 } from "../controllers/adminController.js";
 
 const router = express.Router();
@@ -17,5 +18,9 @@ router.post("/administradores", addAdminController);
 router.put("/administradores/:idAdmin", updateAdminController);
 // Cuando la ruta /administradores/:id sea solicitada con delete, se ejecutará la función 'deleteCentro' de controller
 router.delete("/administradores/:idAdmin", deleteAdminController);
+// Busqueda
+// Ejemplo: GET /administradores/search?q=pedro
+router.get("/administradores/search", searchAdminController);
+
 
 export default router;

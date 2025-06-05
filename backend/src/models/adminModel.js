@@ -1,3 +1,4 @@
+import oracledb from "oracledb";
 import { getConnection, executeQuery } from "../config/databaseConfig.js";
 
 // Función que obtiene todas las personas administradoras de la base de datos
@@ -21,6 +22,35 @@ export async function getAdminsModel() {
   } else {
     console.log("No se encontraron Admins en la base de datos.");
     return [];
+  }
+}
+
+// Función que busca administradores por nombre, apellido o correo
+export async function searchAdminsModel(q) {
+  const connection = await getConnection();
+
+  const query = `
+    SELECT *
+    FROM PERSONAS
+    WHERE ID_ROL_USUARIO = 'A'
+      AND (
+        LOWER(PRIMER_NOMBRE)       LIKE '%' || :q || '%'
+        OR LOWER(PRIMER_APELLIDO)  LIKE '%' || :q || '%'
+        OR LOWER(CORREO_ELECTRONICO) LIKE '%' || :q || '%'
+      )
+    ORDER BY ID_PERSONA
+  `;
+
+  const binds = { q };
+  const options = { outFormat: oracledb.OUT_FORMAT_OBJECT };
+
+  try {
+    const result = await connection.execute(query, binds, options);
+    return result.rows; // Devuelve un array de objetos
+  } catch{
+    throw new Error("Error query.");
+  }finally {
+    await connection.close();
   }
 }
 

@@ -2,6 +2,7 @@ import { getAdminsModel } from "../models/adminModel.js";
 import { addAdminModel } from "../models/adminModel.js";
 import { updateAdminModel } from "../models/adminModel.js";
 import { deleteAdminModel } from "../models/adminModel.js";
+import { searchAdminsModel } from "../models/adminModel.js";
 
 // Se encarga de obtener todos los Administradores de la base de datos
 export const getAdminsController = async (req, res) => {
@@ -15,6 +16,19 @@ export const getAdminsController = async (req, res) => {
     res.status(500).json({ error: "Error al obtener los administradores" }); // error 500(server).
   }
 };
+
+// Controlador para búsqueda
+export async function searchAdminController(req, res) {
+  const q = (req.query.q || "").toLowerCase();
+  try {
+    const resultados = await searchAdminsModel(q);
+    res.json(resultados);
+  } catch (error) {
+    console.error("Error en searchAdminController:", error);
+    res.status(500).json({ error: "Error en la busqueda." });
+  }
+}
+
 
 // Se encarga de agregar un nuevo Admin a la base de datos
 export const addAdminController = async (req, res) => {

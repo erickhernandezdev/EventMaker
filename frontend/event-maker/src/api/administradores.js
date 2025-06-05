@@ -42,9 +42,9 @@ return response.data;
 }
   
 // Funcion para busqueda de admins.
-export const buscarAdministradores = async (query) => {
+export const buscarAdministradores = async (q) => {
     try{
-        const response = await axios.get(`/api/administradores/search?q=${encodeURIComponent(query || "")}`);
+        const response = await axiosInstance.get(`/administradores/search?q=${encodeURIComponent(q)}`);
         return response.data;
     } catch (err) {
         console.error("Error al buscar administradores:", err);
