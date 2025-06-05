@@ -1,0 +1,51 @@
+.delete-modal {
+    top: 40% !important;
+    transform: translateY(-40%) !important;
+  }
+
+.delete-modal-body {
+  background-color: white;
+  border-radius: 24px;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.delete-modal-message {
+  font-size: 24px;
+  font-weight: bold;
+  color: #000;
+}
+
+.delete-modal-buttons {
+  background-color: white;
+  border: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: 0 -1px 10px rgba(0, 0, 0, 0.05);
+}
+
+.delete-modal-buttons .btn {
+  flex: 1;
+  background-color: #15616d;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 0;
+  font-size: 16px;
+  font-weight: 500;
+  min-width: 120px;
+  transition: background-color 0.3s ease;
+}
+
+.delete-modal-buttons .btn-secondary {
+  background-color: #6c757d;
+}
+
+.delete-modal-buttons .btn:hover {
+  background-color: #085956;
+}
+
+.delete-modal-buttons .btn-secondary:hover {
+  background-color: #5a6268;
+}

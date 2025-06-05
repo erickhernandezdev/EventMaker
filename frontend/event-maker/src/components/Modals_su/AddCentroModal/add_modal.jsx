@@ -2,8 +2,9 @@ import { useForm } from 'react-hook-form';
 import Modal from 'react-bootstrap/Modal';
 import { Button, Form } from 'react-bootstrap';
 import "./add_modal.css";
+import Loading from '../../Loading/Loading';
 
-function Add_modal({ onClose, onCreate }) {
+function Add_modal({ onClose, onCreate, isLoading }) {
   const {
     // Registra cada campo del formulario
     register,
@@ -26,15 +27,25 @@ function Add_modal({ onClose, onCreate }) {
   };
 
   return (
-    <Modal show onHide={onClose} backdrop="static" keyboard={false}>
-      <Modal.Header closeButton>
+    <Modal show onHide={onClose} backdrop="static" keyboard={false} centered>
+      {!isLoading && (
+      <Modal.Header closeButton className="ag-ce-modal-header">
         <Modal.Title>Añadir Centro</Modal.Title>
       </Modal.Header>
+      )}
 
-      <Modal.Body>
-        <Form className="full-form" onSubmit={handleSubmit(onSubmit)} noValidate>
-          <Form.Group controlId="nombre">
-            <Form.Label>Nombre</Form.Label>
+      <Modal.Body className="ag-ce-modal-body">
+      {isLoading ? (
+          <div className="delete-loading-wrapper">
+            <p className="add-modal-message">
+              Agregando centro...
+            </p>
+            <Loading />
+          </div>
+        ) : (
+        <Form className="ag-ce-full-form" onSubmit={handleSubmit(onSubmit)} noValidate>
+          <Form.Group controlId="nombre" className="ag-ce-form-group">
+            <Form.Label className="fs-6">Nombre</Form.Label>
             <Form.Control
               type="text"
               placeholder="Ingrese el nombre del centro"
@@ -54,8 +65,8 @@ function Add_modal({ onClose, onCreate }) {
             )}
           </Form.Group>
 
-          <Form.Group controlId="descripcion" className="mt-3">
-            <Form.Label>Descripción</Form.Label>
+          <Form.Group controlId="descripcion" className="ag-ce-form-group">
+            <Form.Label className="fs-6">Descripción</Form.Label>
             <Form.Control
               as="textarea"
               rows={3}
@@ -73,7 +84,7 @@ function Add_modal({ onClose, onCreate }) {
           </Form.Group>
 
           <Form.Group controlId="distrito" className="mt-3">
-            <Form.Label>ID Distrito</Form.Label>
+            <Form.Label className="fs-6">ID Distrito</Form.Label>
             <Form.Control
               type="text"
               placeholder="Ingrese el ID del distrito"
@@ -93,16 +104,19 @@ function Add_modal({ onClose, onCreate }) {
             )}
           </Form.Group>
         </Form>
+        )}
       </Modal.Body>
 
-      <Modal.Footer className="modal-buttons">
-        <Button variant="secondary" onClick={onClose}>
+      {!isLoading && (
+      <Modal.Footer className="ag-ce-modal-buttons">
+        <Button variant="ag-ce-secondary" onClick={onClose}>
           Cancelar
         </Button>
-        <Button variant="primary" onClick={() => document.querySelector('form').requestSubmit()}>
+        <Button variant="ag-ce-primary" onClick={() => document.querySelector('form').requestSubmit()}>
           Crear
         </Button>
       </Modal.Footer>
+      )}
     </Modal>
   );
 }

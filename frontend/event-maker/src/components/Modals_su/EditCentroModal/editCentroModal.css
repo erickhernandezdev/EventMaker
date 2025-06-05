@@ -1,81 +1,78 @@
-.edit-modal-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: rgba(0, 0, 0, 0.5);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 1000;
-  }
-  
-  .edit-modal-card {
-    background-color: white;
-    border-radius: 20px;
-    width: 100%;
-    max-width: 400px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-  }
-  
-  .edit-modal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 16px;
-    border-bottom: 1px solid #eaeaea;
-  }
-  
-  .edit-modal-header h2 {
-    margin: 0;
-    font-size: 22px;
-    font-weight: bold;
-  }
-  
-  .edit-close-button {
-    background: none;
-    border: none;
-    font-size: 20px;
-    cursor: pointer;
-    color: #666;
-  }
-  
-  .edit-modal-form {
-    padding: 16px;
-  }
-  
-  .edit-form-group {
-    margin-bottom: 16px;
-  }
-  
-  .edit-form-group label {
-    display: block;
-    margin-bottom: 8px;
-    font-size: 14px;
-  }
-  
-  .edit-form-group input {
-    width: 100%;
-    padding: 8px 12px;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    box-sizing: border-box;
-    font-size: 14px;
-  }
-  
-  .edit-save-button {
-    width: 100%;
-    padding: 10px;
-    background-color: #15616d;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    font-size: 14px;
-    cursor: pointer;
-    margin-top: 8px;
-  }
-  
-  .edit-save-button:hover {
-    background-color: #085956;
-  }
+.ed-ce-modal-body {
+  padding: 1.5rem !important;
+  margin-bottom: 0 !important;
+  width: 100% !important;
+}
+
+.ed-ce-modal-header {
+  margin: 10px 30px 0 30px;
+  border: none !important;
+}
+
+.ed-ce-modal-header .modal-title {
+  font-weight: bolder !important;
+  font-size: 30px !important;
+}
+
+.ed-ce-form-group {
+  margin-bottom: 1.5rem;
+}
+
+.ed-ce-full-form {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.form-control {
+  width: 100% !important;
+}
+
+.modal-title {
+  font-weight: bolder !important;
+  font-size: 30px !important;
+}
+
+.ed-ce-modal-buttons {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 22px;
+  margin-top: 0 !important;
+}
+
+.ed-ce-modal-buttons button {
+  flex: 1;
+  max-width: 150px;
+  color: white;
+}
+
+.btn-ed-ce-primary {
+  margin-left: auto !important;
+  background-color: #0a7d7d !important;
+  border: none !important;
+}
+
+.btn-ed-ce-primary:hover {
+  background-color: #086b6b !important;
+  color: white !important;
+}
+
+.btn-ed-ce-secondary {
+  margin-right: auto !important;
+  background-color: #6c757d !important;
+  border: none !important;
+}
+
+.btn-ed-ce-secondary:hover {
+  background-color: #5a6268 !important;
+  color: white !important;
+}
+
+.edit-modal-message {
+  font-size: 24px;
+  font-weight: bold;
+  color: #000;
+  text-align: center;
+}

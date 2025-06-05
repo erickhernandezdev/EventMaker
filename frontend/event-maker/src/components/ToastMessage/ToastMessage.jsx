@@ -18,7 +18,7 @@ const typeToast = {
 };
 
 // "Alerta" o mensaje de tipo `toast` o "brindis"
-const ToastMessage = ({ show, onClose, type = 'success', body, delay = 3000, redirectMessage }) => {
+const ToastMessage = ({ show, onClose, type = 'success', body, delay = 4000, redirectMessage }) => {
     const properties = typeToast[type] || typeToast.success;
 
     return (

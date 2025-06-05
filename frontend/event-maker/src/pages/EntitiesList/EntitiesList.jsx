@@ -8,6 +8,8 @@ import centroImage1 from "../../assets/imgs/background.jpg";
 import centroImage2 from "../../assets/imgs/background0.jpg";
 import SalaImage1 from "../../assets/imgs/sala1.jpg";
 import SalaImage2 from "../../assets/imgs/sala2.jpg";
+import Loading from "../../components/Loading/Loading.jsx";
+import ToastMessage from "../../components/ToastMessage/ToastMessage.jsx";
 
 // Imports Centros
 import { getAllCentros } from "../../api/centroEventos";
@@ -16,10 +18,10 @@ import { deleteCentro } from "../../api/centroEventos";
 import { updateCentro } from "../../api/centroEventos";
 
 // Imports Admin
-import { getAllAdmins } from "../../api/administradores.js"
-import { insertAdmin } from "../../api/administradores.js"
-import { deleteAdmin } from "../../api/administradores.js"
-import { updateAdmin } from "../../api/administradores.js"
+import { getAllAdmins } from "../../api/administradores.js";
+import { insertAdmin } from "../../api/administradores.js";
+import { deleteAdmin } from "../../api/administradores.js";
+import { updateAdmin } from "../../api/administradores.js";
 
 // Imports Salas
 import { getAllSalas } from "../../api/salas";
@@ -44,6 +46,7 @@ import AddSalaModal from "../../components/Modals_ad/AddSalaModal/AddSalaModal.t
 import DeleteSalaModal from "../../components/Modals_ad/DeleteSalaModal/DeleteSalaModal.jsx";
 import ViewSalaModal from "../../components/Modals_ad/ViewSalaModal/ViewSalaModal.jsx";
 import EditSalaModal from "../../components/Modals_ad/EditSalaModal/EditSalaModal.tsx";
+import { set } from "react-hook-form";
 
 // Imágenes de los centros de eventos
 const imagenesCentros = [centroImage1, centroImage2];
@@ -70,6 +73,12 @@ const EntitiesList = () => {
   const [EditModalOpen, setEditModalOpen] = useState(false);
   // Estado para controlar la apertura del modal de eliminación
   const [DeleteModalOpen, setDeleteModalOpen] = useState(false);
+  // Estado para establecer si se está modificando una entidad
+  const [isModifyingEntity, setIsModifyingEntity] = useState(false);
+  // Para la alerta "toast"
+  const [showToast, setShowToast] = useState(false);
+  const [toastMessage, setToastMessage] = useState("");
+  const [toastType, setToastType] = useState("success");
 
   // Estado para almacenar los datos del formulario de edición
   const [EditFormData, setEditFormData] = useState({
@@ -122,6 +131,7 @@ const EntitiesList = () => {
 
   // Carga los datos de la entidad correspondiente
   const fetchData = async () => {
+    setLoading(true);
     try {
       // Dependiendo de la entidad, se cargan los datos correspondientes
       if (entitie === "centros") {
@@ -155,9 +165,9 @@ const EntitiesList = () => {
           TELEFONO_CONTACTO: "08888800",
           DIRECCION_RESIDENCIA: "San José, Costa Rica",
           FECHA_REGISTRO: new Date("2024-01-01T19:21:12"),
-          ESTADO: 'A',
-          ID_ROL_USUARIO: 'A',
-          ID_PERSONA: 41
+          ESTADO: "A",
+          ID_ROL_USUARIO: "A",
+          ID_PERSONA: 41,
         };
 
         //const addData = await updateAdmin(dataAdmin);
@@ -171,7 +181,8 @@ const EntitiesList = () => {
             .map((admin, index) => ({
               ...admin,
               id: admin.PRIMER_NOMBRE,
-              photo: imagenesAdministradores[index % imagenesAdministradores.length],
+              photo:
+                imagenesAdministradores[index % imagenesAdministradores.length],
               name: admin.CORREO_ELECTRONICO,
             }))
             // Se ordenan los centros por ID_CENTRO_EVENTOS
@@ -222,23 +233,37 @@ const EntitiesList = () => {
   // Aquí se debería abrir un modal para agregar una nueva entidad
   const handleCrearCentro = async (nuevoCentro) => {
     // Codigo para crear un nuevo centro de eventos
+    setIsModifyingEntity(true);
     try {
       console.log("Nuevo centro:", nuevoCentro);
       await insertCentro(nuevoCentro);
+      setToastMessage("¡Centro agregado con éxito!");
+      setToastType("success");
+      setIsModifyingEntity(false);
+      setAddModalOpen(false);
       fetchData();
     } catch (error) {
       console.error("Error al agregar centro:", error);
+      setIsModifyingEntity(false);
+    } finally {
+      setShowToast(true);
     }
   };
 
   const handleCrearAdmin = async (nuevoAdmin) => {
     // Codigo para crear un nuevo centro de eventos
+    setIsModifyingEntity(true);
     try {
       console.log("Nuevo admin:", nuevoAdmin);
       await insertAdmin(nuevoAdmin);
+      setToastMessage("Administrador creado con éxito.");
+      setToastType("success");
+      setIsModifyingEntity(false);
+      setShowToast(true);
       fetchData();
     } catch (error) {
       console.error("Error al agregar admin:", error);
+      setIsModifyingEntity(false);
     }
   };
 
@@ -311,33 +336,52 @@ const EntitiesList = () => {
     setEditFormData({ ...EditFormData, [e.target.name]: e.target.value });
   };
 
-  const handleEditAdminChange = e => {
-    setEditAdminFormData({ ...EditAdminFormData, [e.target.name]: e.target.value });
+  const handleEditAdminChange = (e) => {
+    setEditAdminFormData({
+      ...EditAdminFormData,
+      [e.target.name]: e.target.value,
+    });
   };
 
-  const handleEditSalaChange = e => {
-    setEditSalaFormData({ ...EditSalaFormData, [e.target.name]: e.target.value });
+  const handleEditSalaChange = (e) => {
+    setEditSalaFormData({
+      ...EditSalaFormData,
+      [e.target.name]: e.target.value,
+    });
   };
 
   // Función para manejar el guardado de los cambios en el modal de edición
-  const handleEditSave = async () => {
+  const handleEditSave = async (data) => {
+    setIsModifyingEntity(true);
     try {
-      await updateCentro(SelectedEntity.ID_CENTRO_EVENTOS, EditFormData);
+      await updateCentro(SelectedEntity.ID_CENTRO_EVENTOS, {
+        ...EditFormData,
+        NOMBRE: data.nombre,
+        DESCRIPCION: data.descripcion,
+      });
+      setIsModifyingEntity(false);
       setEditModalOpen(false);
       fetchData();
     } catch (error) {
       console.error("Error al actualizar centro:", error);
+      setIsModifyingEntity(false);
     }
   };
 
   // Para admin
   const handleAdminEditSave = async () => {
+    setIsModifyingEntity(true);
     try {
       await updateAdmin(SelectedEntity.ID_PERSONA, EditAdminFormData);
+      setIsModifyingEntity(false);
       setEditModalOpen(false);
+      setToastMessage("Administrador editado con éxito.");
+      setToastType("success");
+      setShowToast(true);
       fetchData();
     } catch (error) {
       console.error("Error al actualizar centro:", error);
+      setIsModifyingEntity(false);
     }
   };
 
@@ -354,23 +398,32 @@ const EntitiesList = () => {
 
   // Función para manejar la confirmación de eliminación de Centros
   const handleDeleteConfirm = async () => {
+    setIsModifyingEntity(true);
     try {
       await deleteCentro(SelectedEntity.ID_CENTRO_EVENTOS);
+      setIsModifyingEntity(false);
       setDeleteModalOpen(false);
       fetchData();
     } catch (error) {
       console.error("Error al actualizar centro:", error);
+      setIsModifyingEntity(false);
     }
   };
 
   // Función para manejar la confirmación de eliminación de Administradores
   const handleAdminDeleteConfirm = async () => {
+    setIsModifyingEntity(true);
     try {
       await deleteAdmin(SelectedEntity.ID_PERSONA);
+      setIsModifyingEntity(false);
       setDeleteModalOpen(false);
+      setToastMessage("Administrador eliminado con éxito.");
+      setToastType("success");
+      setShowToast(true);
       fetchData();
     } catch (error) {
       console.error("Error al actualizar admin:", error);
+      setIsModifyingEntity(false);
     }
   };
 
@@ -394,7 +447,10 @@ const EntitiesList = () => {
         </button>
       </div>
       {loading ? (
-        <div className="description-message">Cargando datos...</div>
+        <div className="description-message">
+          Cargando datos...
+          <Loading />
+        </div>
       ) : entities.length === 0 ? (
         <div className="description-message">No hay {entitie} disponibles.</div>
       ) : (
@@ -439,9 +495,9 @@ const EntitiesList = () => {
       {EditModalOpen && entitie === "centros" && (
         <EditCentroModal
           formData={EditFormData}
-          onChange={handleEditChange}
           onSave={handleEditSave}
           onClose={() => setEditModalOpen(false)}
+          isLoading={isModifyingEntity}
         />
       )}
 
@@ -451,6 +507,7 @@ const EntitiesList = () => {
           onChange={handleEditAdminChange}
           onSave={handleAdminEditSave}
           onClose={() => setEditModalOpen(false)}
+          isLoading={isModifyingEntity}
         />
       )}
 
@@ -469,6 +526,7 @@ const EntitiesList = () => {
         <DeleteCentroModal
           onClose={() => setDeleteModalOpen(false)}
           onConfirm={handleDeleteConfirm}
+          isLoading={isModifyingEntity}
         />
       )}
 
@@ -476,6 +534,7 @@ const EntitiesList = () => {
         <DeleteAdminModal
           onClose={() => setDeleteModalOpen(false)}
           onConfirm={handleAdminDeleteConfirm}
+          isLoading={isModifyingEntity}
         />
       )}
 
@@ -490,12 +549,14 @@ const EntitiesList = () => {
         <Add_modal
           onClose={() => setAddModalOpen(false)}
           onCreate={handleCrearCentro}
+          isLoading={isModifyingEntity}
         />
       )}
       {AddModalOpen && entitie === "administradores" && (
         <AddAdminModal
           onClose={() => setAddModalOpen(false)}
           onCreate={handleCrearAdmin}
+          isLoading={isModifyingEntity}
         />
       )}
       {AddModalOpen && entitie === "salas" && (
@@ -522,6 +583,12 @@ const EntitiesList = () => {
           onClose={() => setViewModalOpen(false)}
         />
       )}
+      <ToastMessage
+        show={showToast}
+        onClose={() => setShowToast(false)}
+        type={toastType}
+        body={toastMessage}
+      />
     </div>
   );
 };

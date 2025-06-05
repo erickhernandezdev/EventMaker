@@ -1,116 +1,107 @@
-import React from "react";
+import React, { useState } from "react";
 import "./editAdminModal.css";
+import Loading from "../../Loading/Loading";
 
 const editAdminModal = ({
   formData,
   onChange,
   onClose,
-  onSave
+  onSave,
+  isLoading,
 }) => {
+  const [errors, setErrors] = useState({});
+
+  const validateForm = () => {
+    const newErrors = {};
+    const requiredFields = [
+      "CORREO_ELECTRONICO",
+      "PRIMER_NOMBRE",
+      "PRIMER_APELLIDO",
+      "DOCUMENTO_IDENTIDAD",
+      "FECHA_NACIMIENTO",
+      "TELEFONO_CONTACTO",
+      "DIRECCION_RESIDENCIA"
+    ];
+
+    requiredFields.forEach(field => {
+      if (!formData[field] || formData[field].trim() === "") {
+        newErrors[field] = "Este campo es obligatorio";
+      }
+    });
+
+    if (
+      formData.CORREO_ELECTRONICO &&
+      !/^\S+@\S+\.\S+$/.test(formData.CORREO_ELECTRONICO)
+    ) {
+      newErrors.CORREO_ELECTRONICO = "Correo electrónico inválido";
+    }
+
+    if (
+      formData.TELEFONO_CONTACTO &&
+      !/^\d+$/.test(formData.TELEFONO_CONTACTO)
+    ) {
+      newErrors.TELEFONO_CONTACTO = "El teléfono debe tener solo números";
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const renderInput = (label, name, type = "text") => (
+    <div className="edit-form-group">
+      <label htmlFor={name}>{label}</label>
+      <input
+        type={type}
+        id={name}
+        name={name}
+        value={formData[name]}
+        onChange={onChange}
+      />
+      {errors[name] && <div className="edit-error">{errors[name]}</div>}
+    </div>
+  );
+
   return (
     <div className="edit-modal-overlay">
       <div className="edit-modal-card">
+        {!isLoading && (
         <div className="edit-modal-header">
           <h2>Modificar Administrador</h2>
           <button className="edit-close-button" onClick={onClose}>
             ×
           </button>
         </div>
-        <div className="edit-modal-form">
-          <div className="edit-form-group">
-            <label htmlFor="nombre">Correo Electronico</label>
-            <input
-              type="text"
-              id="correo_electronico"
-              name="CORREO_ELECTRONICO"
-              value={formData.CORREO_ELECTRONICO}
-              onChange={onChange}
-            />
+        )}
+
+        {isLoading ? (
+          <div className="edit-loading-wrapper">
+            <p className="edit-modal-message">Guardando cambios...</p>
+            <Loading />
           </div>
-          <div className="edit-form-group">
-            <label htmlFor="descripcion">Primer Nombre</label>
-            <input
-              type="text"
-              id="descripcion"
-              name="PRIMER_NOMBRE"
-              value={formData.PRIMER_NOMBRE}
-              onChange={onChange}
-            />
+        ) : (
+          <div className="edit-modal-form">
+            {renderInput("Correo Electrónico", "CORREO_ELECTRONICO")}
+            {renderInput("Primer Nombre", "PRIMER_NOMBRE")}
+            {renderInput("Segundo Nombre", "SEGUNDO_NOMBRE")}
+            {renderInput("Primer Apellido", "PRIMER_APELLIDO")}
+            {renderInput("Segundo Apellido", "SEGUNDO_APELLIDO")}
+            {renderInput("Documento de Identidad", "DOCUMENTO_IDENTIDAD")}
+            {renderInput("Fecha de Nacimiento", "FECHA_NACIMIENTO")}
+            {renderInput("Teléfono", "TELEFONO_CONTACTO")}
+            {renderInput("Dirección de Residencia", "DIRECCION_RESIDENCIA")}
+
+            <button
+              onClick={() => {
+                if (validateForm()) {
+                  onSave();
+                }
+              }}
+              className="edit-save-button"
+            >
+              Guardar
+            </button>
           </div>
-          <div className="edit-form-group">
-            <label htmlFor="descripcion">Segundo Nombre</label>
-            <input
-              type="text"
-              id="descripcion"
-              name="SEGUNDO_NOMBRE"
-              value={formData.SEGUNDO_NOMBRE}
-              onChange={onChange}
-            />
-          </div>
-          <div className="edit-form-group">
-            <label htmlFor="descripcion">Primer Apellido</label>
-            <input
-              type="text"
-              id="descripcion"
-              name="PRIMER_APELLIDO"
-              value={formData.PRIMER_APELLIDO}
-              onChange={onChange}
-            />
-          </div>
-          <div className="edit-form-group">
-            <label htmlFor="descripcion">Segundo Apellido</label>
-            <input
-              type="text"
-              id="descripcion"
-              name="SEGUNDO_APELLIDO"
-              value={formData.SEGUNDO_APELLIDO}
-              onChange={onChange}
-            />
-          </div>
-          <div className="edit-form-group">
-            <label htmlFor="descripcion">Documento de identidad</label>
-            <input
-              type="text"
-              id="descripcion"
-              name="DOCUMENTO_IDENTIDAD"
-              value={formData.DOCUMENTO_IDENTIDAD}
-              onChange={onChange}
-            />
-          </div>
-          <div className="edit-form-group">
-            <label htmlFor="descripcion">Fecha de nacimiento</label>
-            <input
-              type="text"
-              id="descripcion"
-              name="FECHA_NACIMIENTO"
-              value={formData.FECHA_NACIMIENTO}
-              onChange={onChange}
-            />
-          </div>
-          <div className="edit-form-group">
-            <label htmlFor="descripcion">Telefono</label>
-            <input
-              type="text"
-              id="descripcion"
-              name="TELEFONO_CONTACTO"
-              value={formData.TELEFONO_CONTACTO}
-              onChange={onChange}
-            />
-          </div>
-          <div className="edit-form-group">
-            <label htmlFor="descripcion">Direcion de residencia</label>
-            <input
-              type="text"
-              id="descripcion"
-              name="DIRECCION_RESIDENCIA"
-              value={formData.DIRECCION_RESIDENCIA}
-              onChange={onChange}
-            />
-          </div>
-          <button onClick={onSave} className="edit-save-button">
-            Guardar
-          </button>
-        </div>
+        )}
       </div>
     </div>
   );
