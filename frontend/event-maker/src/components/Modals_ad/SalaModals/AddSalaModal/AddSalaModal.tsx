@@ -1,7 +1,7 @@
 import { useForm } from 'react-hook-form';
 import Modal from 'react-bootstrap/Modal';
 import { Button, Form } from 'react-bootstrap';
-import "../../Modals_su/AddCentroModal/add_modal.css";
+import "../../../Modals_su/AddCentroModal/add_modal.css";
 
 function Add_modal({ onClose, onCreate }) {
     const {

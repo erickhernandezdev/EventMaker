@@ -1,7 +1,7 @@
 import Modal from 'react-bootstrap/Modal';
 import { useForm } from "react-hook-form";
 import { Form, FormGroup } from "react-bootstrap";
-import "../../Modals_su/AddCentroModal/add_modal.css";
+import "../../../Modals_su/AddCentroModal/add_modal.css";
 
 const EditSalaModal = ({ formData, onChange, onClose, onSave }) => {
     // Initialize the form with react-hook-form
