@@ -57,6 +57,9 @@ import EditSalaModal from "../../components/Modals_ad/EditSalaModal/EditSalaModa
 // Importar la SearchBar
 import SearchBar from "../../components/SearchBar/SearchBar.jsx";
 
+// Importar el filtro
+import DropdownFilter from "../../components/DropDownFilter/DropDownFilter.jsx";
+
 // Imágenes de los centros de eventos
 const imagenesCentros = [centroImage1, centroImage2];
 
@@ -91,6 +94,9 @@ const EntitiesList = () => {
     NOMBRE: "",
     DESCRIPCION: "",
   });
+
+  // Opciones del dropdown filter para admin
+  const adminOptions = ['A-Z', 'Z-A', 'Inactivos'];
 
   const [EditAdminFormData, setEditAdminFormData] = useState({
     CORREO_ELECTRONICO: "",
@@ -446,6 +452,12 @@ const EntitiesList = () => {
     }
   };
 
+  // Funcion para procesar el filtrado para admin
+  const handleFilterChange = (option) => {
+    console.log('Filtro seleccionado:', option);
+    // aquí conectás con el backend o cambiás el estado del filtro
+  };
+
   return (
     <div className="entity-list-container">
       <div className="entity-list-header">
@@ -453,10 +465,8 @@ const EntitiesList = () => {
         <button className="btn-add" onClick={() => setAddModalOpen(true)}>
           Agregar
         </button>
-        <SearchBar
-          onSearch={handleSearch}
-          placeholder={`Buscar ${entitie}...`}
-        />
+        <DropdownFilter options={adminOptions} onSelect={handleFilterChange} />
+        <SearchBar onSearch={handleSearch} placeholder={`Buscar ${entitie}...`}/>
       </div>
 
       {loading ? (
