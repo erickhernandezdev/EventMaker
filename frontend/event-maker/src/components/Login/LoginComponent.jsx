@@ -46,11 +46,11 @@ function Login() {
     try {
       // autenticar el usuario usando la API
       const response = await postLogin(email, password);
-
       const authData = {
         jwt: response.jwt,
         email: response.email,
-        role: response.role
+        role: response.role,
+        idUser: response.idUser
       };
       login(authData);
 
