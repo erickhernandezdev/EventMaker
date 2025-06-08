@@ -308,7 +308,7 @@ const EntitiesList = () => {
   };
 
   const handleCrearSala = async (nuevaSala) => {
-    // Codigo para crear un nuevo centro de eventos
+    // Codigo para crear una nueva sala
     setIsModifyingEntity(true);
     try {
       console.log("Nueva sala:", nuevaSala);
@@ -328,12 +328,20 @@ const EntitiesList = () => {
 
   const handleCrearTipoServicio = async (nuevoTipoServicio) => {
     // Codigo para crear un nuevo tipo de servicio
+    setIsModifyingEntity(true);
     try {
-      console.log("Nueva tipo servicio:", nuevoTipoServicio);
+      console.log("Nuevo tipo servicio:", nuevoTipoServicio);
       await insertTiposServicios(nuevoTipoServicio);
+      setToastMessage("¡Tipo de servicio agregado con éxito!");
+      setToastType("success");
+      setIsModifyingEntity(false);
+      setAddModalOpen(false);
       fetchData();
     } catch (error) {
       console.error("Error al agregar tipo servicio:", error);
+      setIsModifyingEntity(false);
+    } finally {
+      setShowToast(true);
     }
   };
 
@@ -475,12 +483,18 @@ const EntitiesList = () => {
 
   // Para tipo servicio
   const handleTipoServicioEditSave = async () => {
+    setIsModifyingEntity(true);
     try {
       await updateTiposServicios(SelectedEntity.ID_TIPO_SERVICIO, EditTipoServicioFormData);
+      setIsModifyingEntity(false);
       setEditModalOpen(false);
+      setToastMessage("Tipo de servicio editado con éxito.");
+      setToastType("success");
+      setShowToast(true);
       fetchData();
     } catch (error) {
-      console.error("Error al actualizar tipo de servicio:", error);
+      console.error("Error al actualizar tipo servicio:", error);
+      setIsModifyingEntity(false);
     }
   };
 
@@ -533,12 +547,18 @@ const EntitiesList = () => {
   };
 
   const handleTipoServicioDeleteConfirm = async () => {
+    setIsModifyingEntity(true);
     try {
       await deleteTiposServicios(SelectedEntity.ID_TIPO_SERVICIO);
+      setIsModifyingEntity(false);
       setDeleteModalOpen(false);
+      setToastMessage("Tipo Servicio eliminado con éxito.");
+      setToastType("success");
+      setShowToast(true);
       fetchData();
     } catch (error) {
-      console.error("Error al actualizar el tipo de servicio:", error);
+      console.error("Error al eliminar tipo servicio:", error);
+      setIsModifyingEntity(false);
     }
   };
 
@@ -631,6 +651,7 @@ const EntitiesList = () => {
           onChange={handleEditTipoServicioChange}
           onSave={handleTipoServicioEditSave}
           onClose={() => setEditModalOpen(false)}
+          isLoading={isModifyingEntity}
         />
       )}
 
@@ -664,6 +685,7 @@ const EntitiesList = () => {
         <DeleteTipoServicioModal
           onClose={() => setDeleteModalOpen(false)}
           onConfirm={handleTipoServicioDeleteConfirm}
+          isLoading={isModifyingEntity}
         />
       )}
 
@@ -695,6 +717,7 @@ const EntitiesList = () => {
         <AddTipoServicioModal
           onClose={() => setAddModalOpen(false)}
           onCreate={handleCrearTipoServicio}
+          isLoading={isModifyingEntity}
         />
       )}
 
@@ -712,6 +735,12 @@ const EntitiesList = () => {
       )}
       {ViewModalOpen && SelectedEntity && entitie === "salas" && (
         <ViewSalaModal
+          entity={SelectedEntity}
+          onClose={() => setViewModalOpen(false)}
+        />
+      )}
+      {ViewModalOpen && SelectedEntity && entitie === "tiposServicios" && (
+        <ViewTipoServicioModal
           entity={SelectedEntity}
           onClose={() => setViewModalOpen(false)}
         />
