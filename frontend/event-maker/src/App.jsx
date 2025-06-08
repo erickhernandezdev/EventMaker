@@ -1,8 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 import Homepage from "./pages/Homepage/Homepage";
 import Admin from "./pages/Admin/Admin";
-import AdminLayout from "./components/Layout/AdminLayout";
-import PublicLayout from "./components/Layout/PublicLayout";
+import Layout from "./components/Layout/Layout";
 import Registro from "./pages/Authentication/Register";
 import SuperUsuario from "./pages/SuperUser/SuperUser";
 import EntitiesList from "./pages/EntitiesList/EntitiesList.jsx";
@@ -16,7 +15,7 @@ function App() {
   return (
     <Routes>
       {/* Todos los usuarios */}
-      <Route element={<PublicLayout />}>
+      <Route element={<Layout />}>
         { /* Rutas públicas*/}
         <Route path="/" element={<Homepage />} />
         <Route path="/registro" element={<Registro />} />
@@ -24,10 +23,7 @@ function App() {
         {/* Usuarios registrados (clientes, administradores y superusuario) */}
         <Route path="/profile" element={<Profile />} />
         {/* Otras rutas públicas */}
-      </Route>
 
-      {/* Admin / Superusuario */}
-      <Route element={<AdminLayout />}>
         {/* Rutas para administradores */}
         <Route element={<ProtectedRoute allowedRoles={["A", "S"]} />}>
           <Route path="/Admin" element={<Admin />} />

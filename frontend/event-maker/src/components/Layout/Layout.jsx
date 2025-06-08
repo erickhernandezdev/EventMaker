@@ -1,13 +1,13 @@
 import { Outlet } from "react-router-dom";
-import ClientNavbar from "../Header/Client/Header";
+import Header from "../Header/Client/Header";
 import ClientFooter from "../Footer/Client/Footer";
 
-import "./PublicLayout.css";
+import "./Layout.css";
 
-function PublicLayout() {
+function Layout() {
   return (
     <div className="layout-container-client">
-      <ClientNavbar />
+      <Header />
       <main className="layout-main-client">
         <Outlet />
       </main>
@@ -16,4 +16,4 @@ function PublicLayout() {
   );
 }
 
-export default PublicLayout;
+export default Layout;
