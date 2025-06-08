@@ -5,10 +5,13 @@ import "./Profile.css";
 import DeleteProfile from './DeleteProfile.jsx';
 import ChangePassword from './ChangePassword.jsx';
 import EditProfile from './EditProfile.jsx';
+import { useAuth } from '../../context/AuthContext.jsx';
 
 function Profile() {
   // Obtenemos el rol del usuario
   const userRole = JSON.parse(localStorage.getItem("authData") || "{}").role;
+
+  const { logout } = useAuth();
 
   // para saber en que vista estamos
   const [view, setView] = useState('profile');
@@ -20,7 +23,7 @@ function Profile() {
   // redirigir al login. 
   useEffect(() => {
     if (!userRole) {
-      navigate("/login");
+      navigate("/");
     }
   }, [navigate, userRole]);
 
@@ -32,8 +35,8 @@ function Profile() {
   // Manejar el cerrar sesión 
   const handleLogout = () => {
     // Borrar credenciales
-    localStorage.removeItem("authData");
-    navigate("/login");
+    logout();
+    navigate("/");
   };
 
   return (

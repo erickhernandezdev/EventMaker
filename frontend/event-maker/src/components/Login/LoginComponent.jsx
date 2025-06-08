@@ -5,6 +5,7 @@ import { postLogin } from '../../api/login.js'
 import "./LoginComponent.css";
 import { useNavigate, Link } from "react-router-dom";
 import Loading from "../Loading/Loading.jsx";
+import { useAuth } from '../../context/AuthContext.jsx';
 
 function Login() {
   // Manejar los estados
@@ -16,6 +17,7 @@ function Login() {
   const [errorMessage, setErrorMessage] = useState('');
   // Para llevar registro de si el usuario tenia la sesión iniciada cuando se cargo el componente.
   const [isLogin, setIsLogin] = useState(true);
+  const {login} = useAuth();
   // Iniciar el navegador de rutas
   const navigate = useNavigate();
   // Revisar si el usuario ya inicio sesión, si es así, no renderizar el componente y redirigir al perfil
@@ -44,13 +46,14 @@ function Login() {
     try {
       // autenticar el usuario usando la API
       const response = await postLogin(email, password);
-
-      // Guardar la info de sesión en localStorage
-      localStorage.setItem("authData", JSON.stringify({
+      const authData = {
         jwt: response.jwt,
         email: response.email,
-        role: response.role
-      }));
+        role: response.role,
+        idUser: response.idUser
+      };
+      login(authData);
+
       // Navegar a la página principal
       // Redireccionar al usuario según el rol 
       if (response.role === 'C') {

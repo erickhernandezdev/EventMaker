@@ -38,7 +38,8 @@ export async function postLogin(req, res) {
                 jwt: token,
                 message: "Inicio de sesión exitoso",
                 email: req.body.email,
-                role: userInformation.role
+                role: userInformation.role,
+                idUser: userInformation.idUser
             })
             return
         }
