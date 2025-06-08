@@ -56,10 +56,10 @@ import ViewAdminModal from "../../components/Modals_su/ViewAdminModal/ViewAdminM
 import AddAdminModal from "../../components/Modals_su/AddAdminModal/AddAdminModal.jsx";
 
 // Import sala modals
-import AddSalaModal from "../../components/Modals_ad/AddSalaModal/AddSalaModal.tsx";
-import DeleteSalaModal from "../../components/Modals_ad/DeleteSalaModal/DeleteSalaModal.jsx";
-import ViewSalaModal from "../../components/Modals_ad/ViewSalaModal/ViewSalaModal.jsx";
-import EditSalaModal from "../../components/Modals_ad/EditSalaModal/EditSalaModal.tsx";
+import AddSalaModal from "../../components/Modals_ad/SalaModals/AddSalaModal/AddSalaModal.tsx";
+import DeleteSalaModal from "../../components/Modals_ad/SalaModals/DeleteSalaModal/DeleteSalaModal.jsx";
+import ViewSalaModal from "../../components/Modals_ad/SalaModals/ViewSalaModal/ViewSalaModal.jsx";
+import EditSalaModal from "../../components/Modals_ad/SalaModals/EditSalaModal/EditSalaModal.tsx";
 
 // Importar la SearchBar
 import SearchBar from "../../components/SearchBar/SearchBar.jsx";

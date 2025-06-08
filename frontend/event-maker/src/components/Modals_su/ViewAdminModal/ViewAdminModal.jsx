@@ -2,7 +2,7 @@ import Modal from 'react-bootstrap/Modal';
 import { Button } from 'react-bootstrap';
 import "./ViewAdminModal.css"
 
-function ViewModal({ entity, onClose }) {
+function ViewAdminModal({ entity, onClose }) {
     return (
         <Modal show onHide={onClose} backdrop="static" keyboard={false}>
             <Modal.Header closeButton>
@@ -46,4 +46,4 @@ function ViewModal({ entity, onClose }) {
     );
 }
 
-export default ViewModal;
+export default ViewAdminModal;

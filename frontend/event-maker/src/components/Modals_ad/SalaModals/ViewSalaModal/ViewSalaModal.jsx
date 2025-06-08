@@ -1,7 +1,7 @@
 import Modal from 'react-bootstrap/Modal';
 import "../../../Modals_su/view_modal/view_modal.css"
 
-function ViewModal({ entity, onClose }) {
+function ViewSalaModal({ entity, onClose }) {
     return (
         <Modal show onHide={onClose} backdrop="static" keyboard={false} centered>
             <Modal.Header closeButton>
@@ -20,4 +20,4 @@ function ViewModal({ entity, onClose }) {
     );
 }
 
-export default ViewModal;
+export default ViewSalaModal;
