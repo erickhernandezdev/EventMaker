@@ -10,6 +10,7 @@ export const AuthProvider = ({ children }) => {
     const stored = localStorage.getItem("authData");
     if (stored) {
       setAuth(JSON.parse(stored));
+      setIsAuthenticated(true);
     }
   }, []);
 
