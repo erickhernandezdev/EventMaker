@@ -1,0 +1,798 @@
+import React, { useState, useEffect } from "react";
+import { useParams } from "react-router-dom";
+import EntityCard from "../../components/ItemCard/EntityCard";
+import "./EntitiesList.css";
+import adminImage1 from "../../assets/imgs/adminPlaceholder.jpeg";
+import adminImage2 from "../../assets/imgs/admin2Placeholder.jpg";
+import centroImage1 from "../../assets/imgs/background.jpg";
+import centroImage2 from "../../assets/imgs/background0.jpg";
+import SalaImage1 from "../../assets/imgs/sala1.jpg";
+import SalaImage2 from "../../assets/imgs/sala2.jpg";
+import Loading from "../../components/Loading/Loading.jsx";
+import ToastMessage from "../../components/ToastMessage/ToastMessage.jsx";
+
+// Imports Centros
+import {
+  getAllCentros,
+  insertCentro,
+  deleteCentro,
+  updateCentro,
+} from "../../api/centroEventos";
+
+// Imports Admin
+import {
+  getAllAdmins,
+  buscarAdministradores,
+  insertAdmin,
+  deleteAdmin,
+  updateAdmin,
+  filtrarAdministradores,
+} from "../../api/administradores.js";
+
+// Imports Salas
+import {
+  getAllSalas,
+  insertSala,
+  deleteSala,
+  updateSala,
+} from "../../api/salas.js";
+
+// Imports Tipos de Servicios
+import { getAllTiposServicios } from "../../api/tiposServicios";
+import { insertTiposServicios } from "../../api/tiposServicios";
+import { deleteTiposServicios } from "../../api/tiposServicios";
+import { updateTiposServicios } from "../../api/tiposServicios";
+
+// Import centro modals
+import EditCentroModal from "../../components/Modals_su/EditCentroModal/editCentroModal";
+import DeleteCentroModal from "../../components/Modals_su/DeleteCentroModal/deleteCentroModal";
+import AddCentroModal from "../../components/Modals_su/AddCentroModal/add_modal.jsx";
+import ViewCentroModal from "../../components/Modals_su/view_modal/view_modal";
+
+// Import admin modals
+import EditAdminModal from "../../components/Modals_su/EditAdminModal/editAdminModal.jsx";
+import DeleteAdminModal from "../../components/Modals_su/DeleteAdminModal/deleteAdminModal.jsx";
+import ViewAdminModal from "../../components/Modals_su/ViewAdminModal/ViewAdminModal.jsx";
+import AddAdminModal from "../../components/Modals_su/AddAdminModal/AddAdminModal.jsx";
+
+// Import sala modals
+import AddSalaModal from "../../components/Modals_ad/SalaModals/AddSalaModal/AddSalaModal.tsx";
+import DeleteSalaModal from "../../components/Modals_ad/SalaModals/DeleteSalaModal/DeleteSalaModal.jsx";
+import ViewSalaModal from "../../components/Modals_ad/SalaModals/ViewSalaModal/ViewSalaModal.jsx";
+import EditSalaModal from "../../components/Modals_ad/SalaModals/EditSalaModal/EditSalaModal.tsx";
+
+// Importar la SearchBar
+import SearchBar from "../../components/SearchBar/SearchBar.jsx";
+
+// Importar el filtro
+import DropdownFilter from "../../components/DropDownFilter/DropDownFilter.jsx";
+
+import { set } from "react-hook-form";
+
+// Import tipos servicio modals
+import AddTipoServicioModal from "../../components/Modals_ad/TiposServiciosModals/AddTSModal/AddTSModal.tsx";
+import DeleteTipoServicioModal from "../../components/Modals_ad/TiposServiciosModals/DeleteTSModal/DeleteTSModal.tsx";
+import ViewTipoServicioModal from "../../components/Modals_ad/TiposServiciosModals/ViewTSModal/ViewTSModal.tsx";
+import EditTipoServicioModal from "../../components/Modals_ad/TiposServiciosModals/EditTSModal/EditTSModal.tsx";
+
+// Imágenes de los centros de eventos
+const imagenesCentros = [centroImage1, centroImage2];
+
+// Imágenes de los administradores
+const imagenesAdministradores = [adminImage1, adminImage2];
+
+// Imágenes de las salas
+const imagenesSalas = [SalaImage1, SalaImage2];
+
+// Imágenes de los tipos de servicio
+const imagenesTipoServicio = [SalaImage1, SalaImage2];
+
+const EntitiesList = () => {
+  // Extrae el parámetro entitie de la URL
+  const { entitie } = useParams();
+
+  // Estado para almacenar los datos de las entidades
+  const [entities, setEntities] = useState([]);
+
+  // Estado para controlar la carga de datos
+  const [loading, setLoading] = useState(true);
+
+  // Estados para manejar modales
+  const [ViewModalOpen, setViewModalOpen] = useState(false);
+  const [AddModalOpen, setAddModalOpen] = useState(false);
+  const [EditModalOpen, setEditModalOpen] = useState(false);
+  const [DeleteModalOpen, setDeleteModalOpen] = useState(false);
+
+  
+  // Estado para controlar si hay una operación en curso
+  const [isModifyingEntity, setIsModifyingEntity] = useState(false);
+
+  // Estados de formulario de edición
+  const [EditFormData, setEditFormData] = useState({
+    NOMBRE: "",
+    DESCRIPCION: "",
+  });
+
+  // Opciones del dropdown filter para admin
+  const adminOptions = [
+    { value: 'AZ', label: 'A-Z' },
+    { value: 'ZA', label: 'Z-A' },
+    { value: 'INACTIVOS', label: 'Inactivos' }
+  ];
+
+  const [EditAdminFormData, setEditAdminFormData] = useState({
+    CORREO_ELECTRONICO: "",
+    HASH_CONTRASENA: "",
+    PRIMER_NOMBRE: "",
+    SEGUNDO_NOMBRE: "",
+    PRIMER_APELLIDO: "",
+    SEGUNDO_APELLIDO: "",
+    DOCUMENTO_IDENTIDAD: "",
+    FECHA_NACIMIENTO: "",
+    TELEFONO_CONTACTO: "",
+    DIRECCION_RESIDENCIA: "",
+    FECHA_REGISTRO: "",
+    ESTADO: "",
+    ID_ROL_USUARIO: "",
+  });
+
+  const [EditSalaFormData, setEditSalaFormData] = useState({
+    CAPACIDAD: "",
+    NOMBRE: "",
+    DESCRIPCION: "",
+    NUMERO_SALA: "",
+    PISO: "",
+    DISPONIBLE: "",
+    PRECIO_BASE_HORA: "",
+    ID_CENTRO_EVENTOS: 88,
+    ID_PERSONA: 16,
+  });
+
+  // Estado para almacenar los datos del formulario de edición de un tipo de servicio.
+  const [EditTipoServicioFormData, setEditTipoServicioFormData] = useState({
+    NOMBRE: "",
+    DESCRIPCION: "",
+    ID_PERSONA: 16,
+    IMAGEN_CARTA: "",
+  });
+
+  // Estado para almacenar la entidad seleccionada para editar o eliminar
+  const [SelectedEntity, setSelectedEntity] = useState(null);
+
+  // Estados para paginación
+  const itemsPerPage = 4;
+  const [currentPage, setCurrentPage] = useState(1);
+
+  // Estados para ToastMessage
+  const [showToast, setShowToast] = useState(false);
+  const [toastMessage, setToastMessage] = useState("");
+  const [toastType, setToastType] = useState("success");
+
+  // Título dinámico basado en la ruta
+  const title = entitie
+    ? entitie.charAt(0).toUpperCase() + entitie.slice(1)
+    : "Entidad";
+
+  // -----------------------------
+  // Funciones de mapeo de datos
+  // -----------------------------
+  const mapAndSetCentros = (data) => {
+    const mapped = data
+      .map((c, idx) => ({
+        ...c,
+        id: c.ID_CENTRO_EVENTOS,
+        photo: imagenesCentros[idx % imagenesCentros.length],
+        name: c.NOMBRE,
+      }));
+    setEntities(mapped);
+  };
+
+  // Mapeo para admins sin sort.
+  const mapAndSetAdmins = (data) => {
+    const mapped = data.map((a, idx) => ({
+      ...a,
+      id: a.ID_PERSONA, // Correcto: Usa el ID único de la base de datos.
+      photo: imagenesAdministradores[idx % imagenesAdministradores.length],
+      name: a.PRIMER_NOMBRE, // Restaurado para mostrar el nombre en la tarjeta.
+    }));
+    setEntities(mapped);
+  };
+
+  const mapAndSetSalas = (data) => {
+    const mapped = data
+      .map((s, idx) => ({
+        ...s,
+        id: s.ID_SALA,
+        photo: imagenesSalas[idx % imagenesSalas.length],
+        name: s.NOMBRE,
+      }));
+    setEntities(mapped);
+  };
+
+  // Carga inicial y recarga
+  const fetchData = async () => {
+    setLoading(true);
+    try {
+      if (entitie === "centros") {
+        const data = await getAllCentros();
+        if (data.length === 0) {
+          setEntities([]);
+        } else {
+          mapAndSetCentros(data);
+        }
+      } else if (entitie === "administradores") {
+        const data = await getAllAdmins();
+        if (data.length === 0) {
+          setEntities([]);
+        } else {
+          mapAndSetAdmins(data);
+        }
+      } else if (entitie === "salas") { // --------------------------- SALAS ---------------------------
+        const data = await getAllSalas();
+        if (data.length === 0) {
+          setEntities([]);
+        } else {
+          mapAndSetSalas(data);
+        }
+      } else if (entitie === "tiposServicios") { // --------------------------- TIPOS DE SERVICIO ---------------------------
+        const data = await getAllTiposServicios();
+        // Si no hay datos, se establece un array vacío
+        if (data.length === 0) {
+          setEntities([]);
+        } else {
+          // Si hay datos, se asignan las imágenes a los tipos de servicio
+          const tiposServicioConImagen = data
+            .map((tipo_servicio) => ({
+              ...tipo_servicio,
+              photo: '/images/tiposServicio/' + tipo_servicio.IMAGEN_CARTA + '.jpg',
+              name: tipo_servicio.NOMBRE,
+            }))
+            // Se ordenan las salas por ID_TIPO_SERVICIO
+            .sort((a, b) => a.ID_TIPO_SERVICIO - b.ID_TIPO_SERVICIO);
+          setEntities(tiposServicioConImagen);
+        }
+      }
+    } catch (error) {
+      console.error("Error al cargar entidades:", error);
+    }
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    fetchData();
+    setCurrentPage(1);
+  }, [entitie]);
+
+  // Búsqueda según entidad
+  const handleSearch = async (query) => {
+    setLoading(true);
+    setCurrentPage(1);
+    try {
+      if (entitie === "administradores") {
+        const resultados = await buscarAdministradores(query);
+        mapAndSetAdmins(resultados);
+      }
+    } catch (error) {
+      console.error("Error en búsqueda:", error);
+      // Si ocurre error, recargamos la lista completa
+      await fetchData();
+    }
+    setLoading(false);
+  };
+
+  // Paginación
+  const indexOfLast = currentPage * itemsPerPage;
+  const indexOfFirst = indexOfLast - itemsPerPage;
+  const currentItems = entities.slice(indexOfFirst, indexOfLast);
+  const totalPages = Math.ceil(entities.length / itemsPerPage);
+
+  // Funciones CRUD para cada tipo
+  const handleCrearCentro = async (nuevoCentro) => {
+    setIsModifyingEntity(true);
+    try {
+      await insertCentro(nuevoCentro);
+      setToastMessage("¡Centro agregado con éxito!");
+      setToastType("success");
+      setAddModalOpen(false);
+      await fetchData();
+    } catch (error) {
+      console.error("Error al agregar centro:", error);
+      setToastMessage("Error al agregar centro.");
+      setToastType("error");
+    } finally {
+      setIsModifyingEntity(false);
+      setShowToast(true);
+    }
+  };
+
+  const handleCrearAdmin = async (nuevoAdmin) => {
+    setIsModifyingEntity(true);
+    try {
+      await insertAdmin(nuevoAdmin);
+      setToastMessage("Administrador creado con éxito.");
+      setToastType("success");
+      setShowToast(true);
+      await fetchData();
+    } catch (error) {
+      console.error("Error al agregar admin:", error);
+      setToastMessage("Error al agregar administrador.");
+      setToastType("error");
+      setShowToast(true);
+    } finally {
+      setIsModifyingEntity(false);
+    }
+  };
+
+  const handleCrearSala = async (nuevaSala) => {
+    // Codigo para crear una nueva sala
+    setIsModifyingEntity(true);
+    try {
+      await insertSala(nuevaSala);
+      setToastMessage("¡Sala agregada con éxito!");
+      setToastType("success");
+      setIsModifyingEntity(false);
+      setAddModalOpen(false);
+      fetchData();
+    } catch (error) {
+      console.error("Error al agregar sala:", error);
+      setIsModifyingEntity(false);
+    } finally {
+      setShowToast(true);
+    }
+  };
+
+  const handleCrearTipoServicio = async (nuevoTipoServicio) => {
+    // Codigo para crear un nuevo tipo de servicio
+    setIsModifyingEntity(true);
+    try {
+      console.log("Nuevo tipo servicio:", nuevoTipoServicio);
+      await insertTiposServicios(nuevoTipoServicio);
+      setToastMessage("¡Tipo de servicio agregado con éxito!");
+      setToastType("success");
+      setIsModifyingEntity(false);
+      setAddModalOpen(false);
+      fetchData();
+    } catch (error) {
+      console.error("Error al agregar tipo servicio:", error);
+      setIsModifyingEntity(false);
+    } finally {
+      setShowToast(true);
+    }
+  };
+
+  // modales view
+  const openViewModal = (entity) => {
+    setSelectedEntity(entity);
+    setViewModalOpen(true);
+  };
+
+  const openEditModal = (entity) => {
+    setSelectedEntity(entity);
+    if (entitie === "centros") {
+      setEditFormData({
+        NOMBRE: entity.NOMBRE,
+        DESCRIPCION: entity.DESCRIPCION,
+      });
+    } else if (entitie === "administradores") {
+      setEditAdminFormData({
+        CORREO_ELECTRONICO: entity.CORREO_ELECTRONICO,
+        HASH_CONTRASENA: entity.HASH_CONTRASENA,
+        PRIMER_NOMBRE: entity.PRIMER_NOMBRE,
+        SEGUNDO_NOMBRE: entity.SEGUNDO_NOMBRE,
+        PRIMER_APELLIDO: entity.PRIMER_APELLIDO,
+        SEGUNDO_APELLIDO: entity.SEGUNDO_APELLIDO,
+        DOCUMENTO_IDENTIDAD: entity.DOCUMENTO_IDENTIDAD,
+        FECHA_NACIMIENTO: entity.FECHA_NACIMIENTO,
+        TELEFONO_CONTACTO: entity.TELEFONO_CONTACTO,
+        DIRECCION_RESIDENCIA: entity.DIRECCION_RESIDENCIA,
+        FECHA_REGISTRO: entity.FECHA_REGISTRO,
+        ESTADO: entity.ESTADO,
+        ID_ROL_USUARIO: entity.ID_ROL_USUARIO,
+      });
+    } else if (entitie === "salas") {
+      setEditSalaFormData({
+        CAPACIDAD: entity.CAPACIDAD,
+        NOMBRE: entity.NOMBRE,
+        DESCRIPCION: entity.DESCRIPCION,
+        NUMERO_SALA: entity.NUMERO_SALA,
+        PISO: entity.PISO,
+        DISPONIBLE: entity.DISPONIBLE,
+        PRECIO_BASE_HORA: entity.PRECIO_BASE_HORA,
+        ID_CENTRO_EVENTOS: entity.ID_CENTRO_EVENTOS,
+        ID_PERSONA: entity.ID_PERSONA,
+      });
+    } else if (entitie === "tiposServicios") {
+      setEditTipoServicioFormData({
+        NOMBRE: entity.NOMBRE,
+        DESCRIPCION: entity.DESCRIPCION,
+        ID_PERSONA: 16,
+        IMAGEN_CARTA: entity.IMAGEN_CARTA,
+      });
+    }
+    setEditModalOpen(true);
+  };
+
+  const openDeleteModal = (entity) => {
+    setSelectedEntity(entity);
+    setDeleteModalOpen(true);
+  };
+
+  // Handlers de cambio en formularios
+  const handleEditChange = (e) => {
+    setEditFormData({ ...EditFormData, [e.target.name]: e.target.value });
+  };
+
+  const handleEditAdminChange = (e) => {
+    setEditAdminFormData({
+      ...EditAdminFormData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleEditSalaChange = (e) => {
+    setEditSalaFormData({
+      ...EditSalaFormData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  // Guardar cambios en edición
+  const handleEditSave = async () => {
+    setIsModifyingEntity(true);
+    try {
+      await updateCentro(SelectedEntity.ID_CENTRO_EVENTOS, EditFormData);
+      setToastMessage("Centro editado con éxito.");
+      setToastType("success");
+      setShowToast(true);
+      setEditModalOpen(false);
+      await fetchData();
+    } catch (error) {
+      console.error("Error al actualizar centro:", error);
+      setToastMessage("Error al editar centro.");
+      setToastType("error");
+      setShowToast(true);
+    } finally {
+      setIsModifyingEntity(false);
+    }
+  };
+
+  const handleAdminEditSave = async () => {
+    setIsModifyingEntity(true);
+    try {
+      await updateAdmin(SelectedEntity.ID_PERSONA, EditAdminFormData);
+      setToastMessage("Administrador editado con éxito.");
+      setToastType("success");
+      setShowToast(true);
+      setEditModalOpen(false);
+      await fetchData();
+    } catch (error) {
+      console.error("Error al actualizar administrador:", error);
+      setToastMessage("Error al editar administrador.");
+      setToastType("error");
+      setShowToast(true);
+    } finally {
+      setIsModifyingEntity(false);
+    }
+  };
+
+  const handleSalaEditSave = async () => {
+    setIsModifyingEntity(true);
+    try {
+      await updateSala(SelectedEntity.ID_SALA, EditSalaFormData);
+      setIsModifyingEntity(false);
+      setEditModalOpen(false);
+      setToastMessage("Sala editada con éxito.");
+      setToastType("success");
+      setShowToast(true);
+      fetchData();
+    } catch (error) {
+      console.error("Error al actualizar sala:", error);
+      setIsModifyingEntity(false);
+    }
+  };
+
+  // Para tipo servicio
+  const handleTipoServicioEditSave = async () => {
+    setIsModifyingEntity(true);
+    try {
+      await updateTiposServicios(SelectedEntity.ID_TIPO_SERVICIO, EditTipoServicioFormData);
+      setIsModifyingEntity(false);
+      setEditModalOpen(false);
+      setToastMessage("Tipo de servicio editado con éxito.");
+      setToastType("success");
+      setShowToast(true);
+      fetchData();
+    } catch (error) {
+      console.error("Error al actualizar tipo servicio:", error);
+      setIsModifyingEntity(false);
+    }
+  };
+
+  // Confirmar eliminación
+  const handleDeleteConfirm = async () => {
+    setIsModifyingEntity(true);
+    try {
+      if (entitie === "centros") {
+        await deleteCentro(SelectedEntity.ID_CENTRO_EVENTOS);
+        setToastMessage("Centro eliminado con éxito.");
+      } else if (entitie === "administradores") {
+        await deleteAdmin(SelectedEntity.ID_PERSONA);
+        setToastMessage("Administrador eliminado con éxito.");
+      } else if (entitie === "salas") {
+        await deleteSala(SelectedEntity.ID_SALA);
+        setToastMessage("Sala eliminada con éxito.");
+      }
+      setToastType("success");
+      setShowToast(true);
+      setDeleteModalOpen(false);
+      await fetchData();
+    } catch (error) {
+      console.error("Error al eliminar:", error);
+      setToastMessage("Error al eliminar entidad.");
+      setToastType("error");
+      setShowToast(true);
+    } finally {
+      setIsModifyingEntity(false);
+    }
+  };
+
+  // Funcion para procesar el filtrado para admin
+  const handleFilterChange = async (selectedOption) => {
+    setLoading(true);
+    setCurrentPage(1);
+
+    try {
+      const filterValue = selectedOption.value || selectedOption;
+      const data = await filtrarAdministradores(filterValue);
+      mapAndSetAdmins(data); 
+    } catch (error) {
+      console.error("Error al filtrar:", error);
+      setToastMessage("Error al aplicar el filtro.");
+      setToastType("error");
+      setShowToast(true);
+    } finally {
+        setLoading(false);
+    }
+  };
+  
+  // Función para manejar la confirmación de eliminación de Salas
+  const handleSalaDeleteConfirm = async () => {
+    setIsModifyingEntity(true);
+    try {
+      await deleteSala(SelectedEntity.ID_SALA);
+      setIsModifyingEntity(false);
+      setDeleteModalOpen(false);
+      setToastMessage("Sala eliminado con éxito.");
+      setToastType("success");
+      setShowToast(true);
+      fetchData();
+    } catch (error) {
+      console.error("Error al eliminar sala:", error);
+      setIsModifyingEntity(false);
+    }
+  };
+
+  const handleTipoServicioDeleteConfirm = async () => {
+    setIsModifyingEntity(true);
+    try {
+      await deleteTiposServicios(SelectedEntity.ID_TIPO_SERVICIO);
+      setIsModifyingEntity(false);
+      setDeleteModalOpen(false);
+      setToastMessage("Tipo Servicio eliminado con éxito.");
+      setToastType("success");
+      setShowToast(true);
+      fetchData();
+    } catch (error) {
+      console.error("Error al eliminar tipo servicio:", error);
+      setIsModifyingEntity(false);
+    }
+
+    setLoading(false);
+  };
+
+  return (
+    <div className="entity-list-container">
+      <div className="entity-list-header">
+        <h2>{title}</h2>
+        <button className="btn-add" onClick={() => setAddModalOpen(true)}>
+          Agregar
+        </button>
+        <DropdownFilter options={adminOptions} onSelect={handleFilterChange} />
+        <SearchBar onSearch={handleSearch} placeholder={`Buscar ${entitie}...`}/>
+      </div>
+
+      {loading ? (
+        <div className="description-message">
+          Cargando datos... <Loading />
+        </div>
+      ) : entities.length === 0 ? (
+        <div className="description-message">
+          No hay {entitie} disponibles.
+        </div>
+      ) : (
+        <>
+          <div className="entity-list">
+            {currentItems.map((item) => (
+              <EntityCard
+                key={item.id}
+                entity={item}
+                type={entitie}
+                onView={() => openViewModal(item)}
+                onEdit={() => openEditModal(item)}
+                onDelete={() => openDeleteModal(item)}
+              />
+            ))}
+          </div>
+
+          <div className="entity-pagination">
+            <button
+              className="btn-pagination"
+              onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
+              disabled={currentPage === 1}
+            >
+              ← Anterior
+            </button>
+            <span className="pagination-info">
+              Página {currentPage} de {totalPages}
+            </span>
+            <button
+              className="btn-pagination"
+              onClick={() =>
+                setCurrentPage((p) => Math.min(p + 1, totalPages))
+              }
+              disabled={currentPage === totalPages}
+            >
+              Siguiente →
+            </button>
+          </div>
+        </>
+      )}
+
+      {/* Modales de edición */}
+      {EditModalOpen && entitie === "centros" && (
+        <EditCentroModal
+          formData={EditFormData}
+          onSave={handleEditSave}
+          onClose={() => setEditModalOpen(false)}
+          isLoading={isModifyingEntity}
+        />
+      )}
+      {EditModalOpen && entitie === "administradores" && (
+        <EditAdminModal
+          formData={EditAdminFormData}
+          onChange={handleEditAdminChange}
+          onSave={handleAdminEditSave}
+          onClose={() => setEditModalOpen(false)}
+          isLoading={isModifyingEntity}
+        />
+      )}
+      {EditModalOpen && entitie === "salas" && (
+        <EditSalaModal
+          formData={EditSalaFormData}
+          onChange={handleEditSalaChange}
+          onSave={handleSalaEditSave}
+          onClose={() => setEditModalOpen(false)}
+          isLoading={isModifyingEntity}
+        />
+      )}
+
+      {EditModalOpen && entitie === "tiposServicios" && (
+        <EditTipoServicioModal
+          formData={EditTipoServicioFormData}
+          onChange={handleEditTipoServicioChange}
+          onSave={handleTipoServicioEditSave}
+          onClose={() => setEditModalOpen(false)}
+          isLoading={isModifyingEntity}
+        />
+      )}
+
+      {/* Modales de eliminación */}
+      {DeleteModalOpen && entitie === "centros" && (
+        <DeleteCentroModal
+          onClose={() => setDeleteModalOpen(false)}
+          onConfirm={handleDeleteConfirm}
+          isLoading={isModifyingEntity}
+        />
+      )}
+      {DeleteModalOpen && entitie === "administradores" && (
+        <DeleteAdminModal
+          onClose={() => setDeleteModalOpen(false)}
+          onConfirm={handleDeleteConfirm}
+          isLoading={isModifyingEntity}
+        />
+      )}
+      {DeleteModalOpen && entitie === "salas" && (
+        <DeleteSalaModal
+          onClose={() => setDeleteModalOpen(false)}
+          onConfirm={handleDeleteConfirm}
+          isLoading={isModifyingEntity}
+        />
+      )}
+
+      {/* Modales de creación */}
+      {DeleteModalOpen && entitie === "salas" && (
+        <DeleteSalaModal
+          onClose={() => setDeleteModalOpen(false)}
+          onConfirm={handleSalaDeleteConfirm}
+          isLoading={isModifyingEntity}
+        />
+      )}
+
+      {DeleteModalOpen && entitie === "tiposServicios" && (
+        <DeleteTipoServicioModal
+          onClose={() => setDeleteModalOpen(false)}
+          onConfirm={handleTipoServicioDeleteConfirm}
+          isLoading={isModifyingEntity}
+        />
+      )}
+
+      {AddModalOpen && entitie === "centros" && (
+        <AddCentroModal
+          onClose={() => setAddModalOpen(false)}
+          onCreate={handleCrearCentro}
+          isLoading={isModifyingEntity}
+        />
+      )}
+
+      {AddModalOpen && entitie === "administradores" && (
+        <AddAdminModal
+          onClose={() => setAddModalOpen(false)}
+          onCreate={handleCrearAdmin}
+          isLoading={isModifyingEntity}
+        />
+      )}
+
+      {AddModalOpen && entitie === "salas" && (
+        <AddSalaModal
+          onClose={() => setAddModalOpen(false)}
+          onCreate={handleCrearSala}
+          isLoading={isModifyingEntity}
+        />
+      )}
+
+      {/* Modales de visualización */}
+      {AddModalOpen && entitie === "tiposServicios" && (
+        <AddTipoServicioModal
+          onClose={() => setAddModalOpen(false)}
+          onCreate={handleCrearTipoServicio}
+          isLoading={isModifyingEntity}
+        />
+      )}
+
+      {ViewModalOpen && SelectedEntity && entitie === "centros" && (
+        <ViewCentroModal
+          entity={SelectedEntity}
+          onClose={() => setViewModalOpen(false)}
+        />
+      )}
+      {ViewModalOpen && SelectedEntity && entitie === "administradores" && (
+        <ViewAdminModal
+          entity={SelectedEntity}
+          onClose={() => setViewModalOpen(false)}
+        />
+      )}
+      {ViewModalOpen && SelectedEntity && entitie === "salas" && (
+        <ViewSalaModal
+          entity={SelectedEntity}
+          onClose={() => setViewModalOpen(false)}
+        />
+      )}
+
+      {/* Toast de notificaciones */}
+      {ViewModalOpen && SelectedEntity && entitie === "tiposServicios" && (
+        <ViewTipoServicioModal
+          entity={SelectedEntity}
+          onClose={() => setViewModalOpen(false)}
+        />
+      )}
+      <ToastMessage
+        show={showToast}
+        onClose={() => setShowToast(false)}
+        type={toastType}
+        body={toastMessage}
+      />
+    </div>
+  );
+};
+
+export default EntitiesList;
