@@ -1,0 +1,36 @@
+/* /components/SearchBar.css */
+
+/* Contenedor que empuja el input hacia la derecha */
+.search-container {
+  display: flex;
+  justify-content: flex-end;
+  /* Si deseas que ocupe todo el ancho disponible: */
+  width: 100%;
+  /* Opcional: margen superior/inferior si lo usas en navbar */
+  /* margin: 0.5rem 0; */
+}
+
+/* Estilos del input en sí */
+.search-input {
+  width: 250px;            /* Ajusta el ancho aquí */
+  padding: 6px 10px;       /* Espaciado interno */
+  border: 1px solid #ccc;  /* Color del borde */
+  border-radius: 4px;      /* Esquinas redondeadas */
+  font-size: 14px;         /* Tamaño de letra */
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Variantes de ancho (opcional) */
+.search-input.wide {
+  width: 400px;
+}
+
+.search-input.narrow {
+  width: 150px;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #0a7d7d;         /* Color del borde al enfocar */
+  box-shadow: 0 0 0 2px rgba(10, 125, 125, 0.2);
+}
