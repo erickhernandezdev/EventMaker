@@ -6,6 +6,9 @@ import Registro from "./pages/Authentication/Register";
 import SuperUsuario from "./pages/SuperUser/SuperUser";
 import EntitiesList from "./pages/EntitiesList/EntitiesList.jsx";
 import Login from "./components/Login/LoginComponent";
+import Carrito from "./pages/Carrito/Carrito.jsx";
+import Contacto from "./pages/Contacto/Contacto.jsx";
+import Salas from "./pages/Salas/Salas.jsx";
 import Profile from "./components/Profile/Profile";
 import SessionExpired from "./components/SessionExpired/SessionExpired";
 import NotAllowed from "./components/NotAllowed/NotAllowed";
@@ -22,6 +25,9 @@ function App() {
         <Route path="/login" element={<Login />} />
         {/* Usuarios registrados (clientes, administradores y superusuario) */}
         <Route path="/profile" element={<Profile />} />
+        <Route path="/carrito" element={<Carrito />} />
+        <Route path="/contacto" element={<Contacto />} />
+        <Route path="/salas" element={<Salas />} />
         {/* Otras rutas públicas */}
 
         {/* Rutas para administradores */}
