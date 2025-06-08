@@ -191,9 +191,9 @@ const EntitiesList = () => {
   const mapAndSetAdmins = (data) => {
     const mapped = data.map((a, idx) => ({
       ...a,
-      id: a.ID_PERSONA, // Correcto: Usa el ID único de la base de datos.
+      id: a.CORREO_ELECTRONICO, // Usa el ID único de la base de datos. Sino no sirve.
       photo: imagenesAdministradores[idx % imagenesAdministradores.length],
-      name: a.PRIMER_NOMBRE, // Restaurado para mostrar el nombre en la tarjeta.
+      name: a.PRIMER_NOMBRE,
     }));
     setEntities(mapped);
   };
