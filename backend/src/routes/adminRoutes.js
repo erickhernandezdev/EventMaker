@@ -6,6 +6,7 @@ import {
     updateAdminController,
     deleteAdminController,
     searchAdminController,
+    searchAdminControllerByFilter,
 } from "../controllers/adminController.js";
 
 const router = express.Router();
@@ -21,6 +22,8 @@ router.delete("/administradores/:idAdmin", deleteAdminController);
 // Busqueda
 // Ejemplo: GET /administradores/search?q=pedro
 router.get("/administradores/search", searchAdminController);
-
+// Filtrado
+// GET /administradores/filter?status=A
+router.get("/administradores/filter", searchAdminControllerByFilter);
 
 export default router;

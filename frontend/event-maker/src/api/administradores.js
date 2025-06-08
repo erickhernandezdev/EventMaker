@@ -51,3 +51,15 @@ export const buscarAdministradores = async (q) => {
         throw err;
     }
 };
+
+// Funcion para filtrar los admins.
+export const filtrarAdministradores = async (filtro) => {
+  try {
+    const response = await axiosInstance.get(`/administradores/filter?status=${encodeURIComponent(filtro)}`);
+    return response.data;
+  } catch (err) {
+    console.error("Error al filtrar administradores:", err);
+    throw err;
+  }
+};
+

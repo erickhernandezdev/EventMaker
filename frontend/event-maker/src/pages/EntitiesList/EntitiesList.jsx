@@ -26,6 +26,7 @@ import {
   insertAdmin,
   deleteAdmin,
   updateAdmin,
+  filtrarAdministradores,
 } from "../../api/administradores.js";
 
 // Imports Salas
@@ -96,7 +97,11 @@ const EntitiesList = () => {
   });
 
   // Opciones del dropdown filter para admin
-  const adminOptions = ['A-Z', 'Z-A', 'Inactivos'];
+  const adminOptions = [
+    { value: 'AZ', label: 'A-Z' },
+    { value: 'ZA', label: 'Z-A' },
+    { value: 'INACTIVOS', label: 'Inactivos' }
+  ];
 
   const [EditAdminFormData, setEditAdminFormData] = useState({
     CORREO_ELECTRONICO: "",
@@ -158,15 +163,15 @@ const EntitiesList = () => {
     setEntities(mapped);
   };
 
+  // Mapeo para admins sin sort.
   const mapAndSetAdmins = (data) => {
-    const mapped = data
-      .map((a, idx) => ({
-        ...a,
-        id: a.CORREO_ELECTRONICO,
-        photo: imagenesAdministradores[idx % imagenesAdministradores.length],
-        name: a.PRIMER_NOMBRE,
-      }))
-      .sort((a, b) => a.ID_PERSONA - b.ID_PERSONA);
+    const mapped = data.map((a, idx) => ({
+      ...a,
+      id: a.PRIMER_NOMBRE,
+      photo: imagenesAdministradores[idx % imagenesAdministradores.length],
+      name: a.CORREO_ELECTRONICO,
+    }));
+    // La línea .sort() ha sido eliminada.
     setEntities(mapped);
   };
 
@@ -453,9 +458,25 @@ const EntitiesList = () => {
   };
 
   // Funcion para procesar el filtrado para admin
-  const handleFilterChange = (option) => {
-    console.log('Filtro seleccionado:', option);
-    // aquí conectás con el backend o cambiás el estado del filtro
+  const handleFilterChange = async (selectedOption) => {
+    setLoading(true);
+    setCurrentPage(1);
+
+    try {
+      const filterValue = selectedOption.value || selectedOption;
+      const data = await filtrarAdministradores(filterValue);
+
+      // Mapear los nuevos datos.
+      mapAndSetAdmins(data); 
+
+    } catch (error) {
+      console.error("Error al filtrar:", error);
+      setToastMessage("Error al aplicar el filtro.");
+      setToastType("error");
+      setShowToast(true);
+    }
+
+    setLoading(false);
   };
 
   return (

@@ -54,6 +54,72 @@ export async function searchAdminsModel(q) {
   }
 }
 
+// Funcion que filtra segun el estado recibido como parametro. El manejo de parametros y el filtrado como tal sera realizado en PL/SQL.
+export async function searchAdminsByFilterModel(filtro) {
+    // --- 
+  console.log(`[Modelo] Filtro recibido para la consulta: '${filtro}'`);
+
+  const connection = await getConnection();
+
+  const binds = {
+    filtro,
+    result: { type: oracledb.CURSOR, dir: oracledb.BIND_OUT },
+  };
+
+  const plsql = `
+    DECLARE
+      sql_query CLOB;
+    BEGIN
+      IF :filtro = 'AZ' THEN
+        OPEN :result FOR
+          SELECT * FROM PERSONAS
+          WHERE ID_ROL_USUARIO = 'A'
+            AND ESTADO = 'A'
+          ORDER BY PRIMER_NOMBRE ASC;
+
+      ELSIF :filtro = 'ZA' THEN
+        OPEN :result FOR
+          SELECT * FROM PERSONAS
+          WHERE ID_ROL_USUARIO = 'A'
+            AND ESTADO = 'A'
+          ORDER BY PRIMER_NOMBRE DESC;
+
+      ELSIF :filtro = 'INACTIVOS' THEN
+        OPEN :result FOR
+          SELECT * FROM PERSONAS
+          WHERE ID_ROL_USUARIO = 'A'
+            AND ESTADO = 'I'
+          ORDER BY PRIMER_NOMBRE ASC;
+
+      ELSE
+        -- Si el filtro no es válido, retornar vacía
+        OPEN :result FOR SELECT * FROM PERSONAS WHERE 1 = 0;
+      END IF;
+    END;
+  `;
+
+  try {
+    const result = await connection.execute(plsql, binds, {
+      outFormat: oracledb.OUT_FORMAT_OBJECT,
+    });
+
+    const resultSet = result.outBinds.result;
+    const rows = await resultSet.getRows();
+
+        // --- 
+    console.log(`[Modelo] La consulta PL/SQL para el filtro '${filtro}' devolvió ${rows.length} filas.`);
+
+    await resultSet.close();
+    return rows;
+  } catch (error) {
+    console.error("Error al ejecutar PL/SQL para filtro:", error);
+    throw new Error("Error al filtrar administradores modelo.");
+  } finally {
+    await connection.close();
+  }
+}
+
+
 // Función que agrega un nuevo Admin a la base de datos
 export async function addAdminModel(datosAdmin) {
   // Se establece conexión con la base de datos
