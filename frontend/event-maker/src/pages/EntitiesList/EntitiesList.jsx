@@ -308,13 +308,21 @@ const EntitiesList = () => {
   };
 
   const handleCrearSala = async (nuevaSala) => {
-    // Codigo para crear una nueva sala
+    // Codigo para crear un nuevo centro de eventos
+    setIsModifyingEntity(true);
     try {
       console.log("Nueva sala:", nuevaSala);
       await insertSala(nuevaSala);
+      setToastMessage("¡Sala agregada con éxito!");
+      setToastType("success");
+      setIsModifyingEntity(false);
+      setAddModalOpen(false);
       fetchData();
     } catch (error) {
       console.error("Error al agregar sala:", error);
+      setIsModifyingEntity(false);
+    } finally {
+      setShowToast(true);
     }
   };
 
@@ -450,12 +458,18 @@ const EntitiesList = () => {
 
   // Para sala
   const handleSalaEditSave = async () => {
+    setIsModifyingEntity(true);
     try {
       await updateSala(SelectedEntity.ID_SALA, EditSalaFormData);
+      setIsModifyingEntity(false);
       setEditModalOpen(false);
+      setToastMessage("Sala editada con éxito.");
+      setToastType("success");
+      setShowToast(true);
       fetchData();
     } catch (error) {
       console.error("Error al actualizar sala:", error);
+      setIsModifyingEntity(false);
     }
   };
 
@@ -503,12 +517,18 @@ const EntitiesList = () => {
 
   // Función para manejar la confirmación de eliminación de Salas
   const handleSalaDeleteConfirm = async () => {
+    setIsModifyingEntity(true);
     try {
       await deleteSala(SelectedEntity.ID_SALA);
+      setIsModifyingEntity(false);
       setDeleteModalOpen(false);
+      setToastMessage("Sala eliminado con éxito.");
+      setToastType("success");
+      setShowToast(true);
       fetchData();
     } catch (error) {
-      console.error("Error al actualizar sala:", error);
+      console.error("Error al eliminar sala:", error);
+      setIsModifyingEntity(false);
     }
   };
 
@@ -601,6 +621,7 @@ const EntitiesList = () => {
           onChange={handleEditSalaChange}
           onSave={handleSalaEditSave}
           onClose={() => setEditModalOpen(false)}
+          isLoading={isModifyingEntity}
         />
       )}
 
@@ -635,6 +656,7 @@ const EntitiesList = () => {
         <DeleteSalaModal
           onClose={() => setDeleteModalOpen(false)}
           onConfirm={handleSalaDeleteConfirm}
+          isLoading={isModifyingEntity}
         />
       )}
 
@@ -665,6 +687,7 @@ const EntitiesList = () => {
         <AddSalaModal
           onClose={() => setAddModalOpen(false)}
           onCreate={handleCrearSala}
+          isLoading={isModifyingEntity}
         />
       )}
 
