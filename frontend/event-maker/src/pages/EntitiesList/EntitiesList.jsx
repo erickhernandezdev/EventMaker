@@ -56,10 +56,10 @@ import ViewAdminModal from "../../components/Modals_su/ViewAdminModal/ViewAdminM
 import AddAdminModal from "../../components/Modals_su/AddAdminModal/AddAdminModal.jsx";
 
 // Import sala modals
-import AddSalaModal from "../../components/Modals_ad/AddSalaModal/AddSalaModal.tsx";
-import DeleteSalaModal from "../../components/Modals_ad/DeleteSalaModal/DeleteSalaModal.jsx";
-import ViewSalaModal from "../../components/Modals_ad/ViewSalaModal/ViewSalaModal.jsx";
-import EditSalaModal from "../../components/Modals_ad/EditSalaModal/EditSalaModal.tsx";
+import AddSalaModal from "../../components/Modals_ad/SalaModals/AddSalaModal/AddSalaModal.tsx";
+import DeleteSalaModal from "../../components/Modals_ad/SalaModals/DeleteSalaModal/DeleteSalaModal.jsx";
+import ViewSalaModal from "../../components/Modals_ad/SalaModals/ViewSalaModal/ViewSalaModal.jsx";
+import EditSalaModal from "../../components/Modals_ad/SalaModals/EditSalaModal/EditSalaModal.tsx";
 
 // Importar la SearchBar
 import SearchBar from "../../components/SearchBar/SearchBar.jsx";
@@ -183,8 +183,7 @@ const EntitiesList = () => {
         id: c.ID_CENTRO_EVENTOS,
         photo: imagenesCentros[idx % imagenesCentros.length],
         name: c.NOMBRE,
-      }))
-      .sort((a, b) => a.ID_CENTRO_EVENTOS - b.ID_CENTRO_EVENTOS);
+      }));
     setEntities(mapped);
   };
 
@@ -192,11 +191,10 @@ const EntitiesList = () => {
   const mapAndSetAdmins = (data) => {
     const mapped = data.map((a, idx) => ({
       ...a,
-      id: a.PRIMER_NOMBRE,
+      id: a.CORREO_ELECTRONICO, // Usa el ID único de la base de datos. Sino no sirve.
       photo: imagenesAdministradores[idx % imagenesAdministradores.length],
-      name: a.CORREO_ELECTRONICO,
+      name: a.PRIMER_NOMBRE,
     }));
-    // La línea .sort() ha sido eliminada.
     setEntities(mapped);
   };
 
@@ -207,8 +205,7 @@ const EntitiesList = () => {
         id: s.ID_SALA,
         photo: imagenesSalas[idx % imagenesSalas.length],
         name: s.NOMBRE,
-      }))
-      .sort((a, b) => a.ID_SALA - b.ID_SALA);
+      }));
     setEntities(mapped);
   };
 
@@ -249,9 +246,7 @@ const EntitiesList = () => {
               ...tipo_servicio,
               photo: '/images/tiposServicio/' + tipo_servicio.IMAGEN_CARTA + '.jpg',
               name: tipo_servicio.NOMBRE,
-            }))
-            // Se ordenan las salas por ID_TIPO_SERVICIO
-            .sort((a, b) => a.ID_TIPO_SERVICIO - b.ID_TIPO_SERVICIO);
+            }));
           setEntities(tiposServicioConImagen);
         }
       }
@@ -547,15 +542,14 @@ const EntitiesList = () => {
     try {
       const filterValue = selectedOption.value || selectedOption;
       const data = await filtrarAdministradores(filterValue);
-
-      // Mapear los nuevos datos.
       mapAndSetAdmins(data); 
-
     } catch (error) {
       console.error("Error al filtrar:", error);
       setToastMessage("Error al aplicar el filtro.");
       setToastType("error");
       setShowToast(true);
+    } finally {
+        setLoading(false);
     }
   };
   

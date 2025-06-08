@@ -4,7 +4,7 @@ import { Button, Form } from 'react-bootstrap';
 import "./add_modal.css";
 import Loading from '../../Loading/Loading';
 
-function Add_modal({ onClose, onCreate, isLoading }) {
+function AddCentroModal({ onClose, onCreate, isLoading }) {
   const {
     // Registra cada campo del formulario
     register,
@@ -121,4 +121,4 @@ function Add_modal({ onClose, onCreate, isLoading }) {
   );
 }
 
-export default Add_modal;
+export default AddCentroModal;
