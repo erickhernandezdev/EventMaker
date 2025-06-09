@@ -4,9 +4,11 @@ import "./EntityCard.css";
 const EntityCard = ({ entity, type = "default", onView, onEdit, onDelete }) => {
   return (
     <div className="entity-item">
-      <div className="entity-photo">
-        <img src={entity.photo} alt={entity.name} />
-      </div>
+      {entity.photo && (
+        <div className="entity-photo">
+          <img src={entity.photo} alt={entity.name} />
+        </div>
+      )}
 
       <div className="entity-info">
         <h3 className="entity-name">{entity.name}</h3>

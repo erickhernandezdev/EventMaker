@@ -35,7 +35,7 @@ async function runApp() {
     app.use("/api", salasRoutes);
     app.use("/api", tiposServiciosRoutes);
 
-    app.use("api/clients", routerClient)
+    app.use("/api/clients", routerClient)
     // Evitar que Express comparta en HTTP el framework que se está utilizando
     app.disable('x-powered-by');
 

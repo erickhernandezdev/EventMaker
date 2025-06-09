@@ -37,6 +37,10 @@ import {
   updateSala,
 } from "../../api/salas.js";
 
+import {
+  getAllClients
+} from "../../api/clients.js";
+
 // Imports Tipos de Servicios
 import { getAllTiposServicios } from "../../api/tiposServicios";
 import { insertTiposServicios } from "../../api/tiposServicios";
@@ -67,8 +71,6 @@ import SearchBar from "../../components/SearchBar/SearchBar.jsx";
 // Importar el filtro
 import DropdownFilter from "../../components/DropDownFilter/DropDownFilter.jsx";
 
-import { set } from "react-hook-form";
-
 // Import tipos servicio modals
 import AddTipoServicioModal from "../../components/Modals_ad/TiposServiciosModals/AddTSModal/AddTSModal.jsx";
 import DeleteTipoServicioModal from "../../components/Modals_ad/TiposServiciosModals/DeleteTSModal/DeleteTSModal.jsx";
@@ -83,9 +85,6 @@ const imagenesAdministradores = [adminImage1, adminImage2];
 
 // Imágenes de las salas
 const imagenesSalas = [SalaImage1, SalaImage2];
-
-// Imágenes de los tipos de servicio
-const imagenesTipoServicio = [SalaImage1, SalaImage2];
 
 const EntitiesList = () => {
   // Extrae el parámetro entitie de la URL
@@ -209,6 +208,16 @@ const EntitiesList = () => {
     setEntities(mapped);
   };
 
+  // Mapeo para clientes ¿sin sort?.
+  const mapAndSetClients = (data) => {
+    const mapped = data.map((a) => ({
+      ...a,
+      id: a.CORREO_ELECTRONICO,
+      name: a.PRIMER_NOMBRE + " " + a.PRIMER_APELLIDO,
+    }));
+    setEntities(mapped);
+  };
+
   // Carga inicial y recarga
   const fetchData = async () => {
     setLoading(true);
@@ -248,6 +257,14 @@ const EntitiesList = () => {
               name: tipo_servicio.NOMBRE,
             }));
           setEntities(tiposServicioConImagen);
+        }
+      } else if (entitie == "clientes") {
+        const data = await getAllClients();
+        console.log(data);
+        if (data.length === 0) {
+          setEntities([]);
+        } else {
+          mapAndSetClients(data);
         }
       }
     } catch (error) {
@@ -413,11 +430,6 @@ const EntitiesList = () => {
   const openDeleteModal = (entity) => {
     setSelectedEntity(entity);
     setDeleteModalOpen(true);
-  };
-
-  // Handlers de cambio en formularios
-  const handleEditChange = (e) => {
-    setEditFormData({ ...EditFormData, [e.target.name]: e.target.value });
   };
 
   const handleEditAdminChange = (e) => {
@@ -597,11 +609,13 @@ const EntitiesList = () => {
 
   return (
     <div className="entity-list-container">
-      <div className="entity-list-header">
+      <div className="entity-list-header mt-4 mb-3">
         <h2>{title}</h2>
-        <button className="btn-add" onClick={() => setAddModalOpen(true)}>
-          Agregar
-        </button>
+        {entitie !== "clientes" && (
+          <button className="btn-add" onClick={() => setAddModalOpen(true)}>
+            Agregar
+          </button>
+        )}
         <DropdownFilter options={adminOptions} onSelect={handleFilterChange} />
         <SearchBar onSearch={handleSearch} placeholder={`Buscar ${entitie}...`} />
       </div>
