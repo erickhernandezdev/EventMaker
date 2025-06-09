@@ -14,7 +14,7 @@ const EditServicioModal = ({ formData, onClose, onSave, isLoading }) => {
       nombre: formData.NOMBRE,
       descripcion: formData.DESCRIPCION,
       disponible: formData.DISPONIBLE,
-      precio: formData.PRECIO_UNIDAD_SERVICIO
+      precio: formData.PRECIO_UNIDAD_SERVICIO,
     },
   });
 
@@ -85,9 +85,7 @@ const EditServicioModal = ({ formData, onClose, onSave, isLoading }) => {
 
             <Form.Group controlId="disponible" className="ed-ce-form-group">
               <Form.Label className="fs-6">Disponibilidad</Form.Label>
-              <Form.Control
-                type="text"
-                placeholder="Ingrese 1 si está disponible, 0 si no"
+              <Form.Select
                 {...register("disponible", {
                   required: "Se requiere un estado de disponibilidad.",
                   pattern: {
@@ -96,7 +94,11 @@ const EditServicioModal = ({ formData, onClose, onSave, isLoading }) => {
                   },
                 })}
                 isInvalid={isSubmitted && !!errors.disponible}
-              />
+              >
+                <option value="">Seleccione...</option>
+                <option value="1">Disponible</option>
+                <option value="0">No Disponible</option>
+              </Form.Select>
               {isSubmitted && errors.disponible && (
                 <Form.Text className="text-danger">
                   {errors.disponible.message}
@@ -125,7 +127,6 @@ const EditServicioModal = ({ formData, onClose, onSave, isLoading }) => {
                 </Form.Text>
               )}
             </Form.Group>
-
           </Modal.Body>
         )}
 
