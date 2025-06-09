@@ -5,7 +5,14 @@ export async function getServiciosModel() {
   // Se establece conexión con la base de datos
   const connection = await getConnection();
   // Consulta SQL que queremos ejecutar
-  const query = "SELECT * FROM SERVICIOS";
+  const query = `
+    SELECT s.*, 
+           ts.NOMBRE AS NOMBRE_TIPO_SERVICIO, 
+           p.CORREO_ELECTRONICO AS CORREO_ELECTRONICO_PERSONA
+    FROM CENTRO_EVENTOS.SERVICIOS s
+    INNER JOIN CENTRO_EVENTOS.TIPOS_SERVICIOS ts ON s.ID_TIPO_SERVICIO = ts.ID_TIPO_SERVICIO
+    INNER JOIN CENTRO_EVENTOS.PERSONAS p ON s.ID_PERSONA = p.ID_PERSONA
+  `;
   // 'executeQuery' se encarga de enviar la consulta a la base de datos
   const result = await executeQuery(query);
 
