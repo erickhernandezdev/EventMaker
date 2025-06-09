@@ -8,13 +8,13 @@ import {
 
 const router = express.Router();
 
-// Cuando la ruta /centros sea solicitada con get, se ejecutará la función 'getCentros' de controller
+// Cuando la ruta /servicios sea solicitada con get, se ejecutará la función 'getServicios' de controller
 router.get("/servicios", getServiciosController);
-// Cuando la ruta /centros sea solicitada con post, se ejecutará la función 'addCentro' de controller
+// Cuando la ruta /servicios sea solicitada con post, se ejecutará la función 'addServicio' de controller
 router.post("/servicios", addServicioController);
-// Cuando la ruta /centros/:id sea solicitada con put, se ejecutará la función 'updateCentro' de controller
+// Cuando la ruta /servicios/:id sea solicitada con put, se ejecutará la función 'updateServicio' de controller
 router.put("/servicios/:idServicio", updateServicioController);
-// Cuando la ruta /centros/:id sea solicitada con delete, se ejecutará la función 'deleteCentro' de controller
+// Cuando la ruta /servicios/:id sea solicitada con delete, se ejecutará la función 'deleteServicio' de controller
 router.delete("/servicios/:idServicio", deleteServicioController);
 
 export default router;
