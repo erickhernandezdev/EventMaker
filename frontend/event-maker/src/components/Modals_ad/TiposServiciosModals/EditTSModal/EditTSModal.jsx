@@ -13,8 +13,7 @@ const EditTipoServicioModal = ({ formData, onClose, onSave, isLoading }) => {
     } = useForm({
         defaultValues: {
             NOMBRE: formData.NOMBRE,
-            DESCRIPCION: formData.DESCRIPCION,
-            IMAGEN_CARTA: formData.IMAGEN_CARTA,
+            DESCRIPCION: formData.DESCRIPCION
         },
     });
 
@@ -87,26 +86,6 @@ const EditTipoServicioModal = ({ formData, onClose, onSave, isLoading }) => {
                             />
                             {errors.DESCRIPCION && (
                                 <Form.Text className="text-danger">{errors.DESCRIPCION.message}</Form.Text>
-                            )}
-                        </FormGroup>
-
-                        {/* IMAGEN CARTA */}
-                        <FormGroup>
-                            <Form.Label>Imagen Carta</Form.Label>
-                            <Form.Control
-                                type="text"
-                                id="imagen_carta"
-                                {...register("IMAGEN_CARTA", {
-                                    required: "La imagen de carta es obligatoria.",
-                                    pattern: {
-                                        value: path_regex,
-                                        message: "Debe tener entre 4 y 25 caracteres alfanuméricos."
-                                    },
-                                })}
-                                isInvalid={isSubmitted && !!errors.IMAGEN_CARTA}
-                            />
-                            {errors.IMAGEN_CARTA && (
-                                <Form.Text className="text-danger">{errors.IMAGEN_CARTA.message}</Form.Text>
                             )}
                         </FormGroup>
                     </Modal.Body>

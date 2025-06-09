@@ -102,7 +102,6 @@ const EntitiesList = () => {
   const [EditModalOpen, setEditModalOpen] = useState(false);
   const [DeleteModalOpen, setDeleteModalOpen] = useState(false);
 
-
   // Estado para controlar si hay una operación en curso
   const [isModifyingEntity, setIsModifyingEntity] = useState(false);
 
@@ -168,9 +167,12 @@ const EntitiesList = () => {
   const [toastType, setToastType] = useState("success");
 
   // Título dinámico basado en la ruta
-  const title = entitie
+  var title = entitie
     ? entitie.charAt(0).toUpperCase() + entitie.slice(1)
     : "Entidad";
+  if (entitie == "tiposServicios") {
+    title = "Tipos de Servicio";
+  }
 
   // -----------------------------
   // Funciones de mapeo de datos
@@ -197,12 +199,23 @@ const EntitiesList = () => {
     setEntities(mapped);
   };
 
+  // Mapeo para salas sin sort.
   const mapAndSetSalas = (data) => {
     const mapped = data
       .map((s, idx) => ({
         ...s,
         id: s.ID_SALA,
         photo: imagenesSalas[idx % imagenesSalas.length],
+        name: s.NOMBRE,
+      }));
+    setEntities(mapped);
+  };
+
+  const mapAndSetTiposServicios = (data) => {
+    const mapped = data
+      .map((s, idx) => ({
+        ...s,
+        id: s.ID_TIPO_SERVICIO,
         name: s.NOMBRE,
       }));
     setEntities(mapped);
@@ -249,14 +262,7 @@ const EntitiesList = () => {
         if (data.length === 0) {
           setEntities([]);
         } else {
-          // Si hay datos, se asignan las imágenes a los tipos de servicio
-          const tiposServicioConImagen = data
-            .map((tipo_servicio) => ({
-              ...tipo_servicio,
-              photo: '/images/tiposServicio/' + tipo_servicio.IMAGEN_CARTA + '.jpg',
-              name: tipo_servicio.NOMBRE,
-            }));
-          setEntities(tiposServicioConImagen);
+          mapAndSetTiposServicios(data)
         }
       } else if (entitie == "clientes") {
         const data = await getAllClients();
@@ -538,6 +544,9 @@ const EntitiesList = () => {
       } else if (entitie === "salas") {
         await deleteSala(SelectedEntity.ID_SALA);
         setToastMessage("Sala eliminada con éxito.");
+      } else if (entitie === "tiposServicios") {
+        await deleteSala(SelectedEntity.ID_TIPO_SERVICIO);
+        setToastMessage("Tipo de Servicio eliminada con éxito.");
       }
       setToastType("success");
       setShowToast(true);
@@ -603,8 +612,6 @@ const EntitiesList = () => {
       console.error("Error al eliminar tipo servicio:", error);
       setIsModifyingEntity(false);
     }
-
-    setLoading(false);
   };
 
   return (

@@ -19,9 +19,9 @@ router.put("/tiposServicios/:idTipoServicio", updateTiposServiciosController);
 // Cuando la ruta /salas/:id sea solicitada con delete, se ejecutará la función 'deleteSala' de controller
 router.delete("/tiposServicios/:idTipoServicio", deleteTiposServiciosController);
 // Ejemplo: GET /tiposServicios/search?q=pedro
-router.get("/tiposServicios/search", searchSalaController);
+router.get("/tiposServicios/search", searchTiposServiciosController);
 // Filtrado
 // GET /tiposServicios/filter?status=A
-router.get("/tiposServicios/filter", searchSalaControllerByFilter);
+router.get("/tiposServicios/filter", searchTiposServiciosControllerByFilter);
 
 export default router;
