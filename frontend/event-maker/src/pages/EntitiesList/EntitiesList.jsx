@@ -56,10 +56,10 @@ import ViewAdminModal from "../../components/Modals_su/ViewAdminModal/ViewAdminM
 import AddAdminModal from "../../components/Modals_su/AddAdminModal/AddAdminModal.jsx";
 
 // Import sala modals
-import AddSalaModal from "../../components/Modals_ad/SalaModals/AddSalaModal/AddSalaModal.tsx";
+import AddSalaModal from "../../components/Modals_ad/SalaModals/AddSalaModal/AddSalaModal.jsx";
 import DeleteSalaModal from "../../components/Modals_ad/SalaModals/DeleteSalaModal/DeleteSalaModal.jsx";
 import ViewSalaModal from "../../components/Modals_ad/SalaModals/ViewSalaModal/ViewSalaModal.jsx";
-import EditSalaModal from "../../components/Modals_ad/SalaModals/EditSalaModal/EditSalaModal.tsx";
+import EditSalaModal from "../../components/Modals_ad/SalaModals/EditSalaModal/EditSalaModal.jsx";
 
 // Importar la SearchBar
 import SearchBar from "../../components/SearchBar/SearchBar.jsx";
@@ -70,10 +70,10 @@ import DropdownFilter from "../../components/DropDownFilter/DropDownFilter.jsx";
 import { set } from "react-hook-form";
 
 // Import tipos servicio modals
-import AddTipoServicioModal from "../../components/Modals_ad/TiposServiciosModals/AddTSModal/AddTSModal.tsx";
-import DeleteTipoServicioModal from "../../components/Modals_ad/TiposServiciosModals/DeleteTSModal/DeleteTSModal.tsx";
-import ViewTipoServicioModal from "../../components/Modals_ad/TiposServiciosModals/ViewTSModal/ViewTSModal.tsx";
-import EditTipoServicioModal from "../../components/Modals_ad/TiposServiciosModals/EditTSModal/EditTSModal.tsx";
+import AddTipoServicioModal from "../../components/Modals_ad/TiposServiciosModals/AddTSModal/AddTSModal.jsx";
+import DeleteTipoServicioModal from "../../components/Modals_ad/TiposServiciosModals/DeleteTSModal/DeleteTSModal.jsx";
+import ViewTipoServicioModal from "../../components/Modals_ad/TiposServiciosModals/ViewTSModal/ViewTSModal.jsx";
+import EditTipoServicioModal from "../../components/Modals_ad/TiposServiciosModals/EditTSModal/EditTSModal.jsx";
 
 // Imágenes de los centros de eventos
 const imagenesCentros = [centroImage1, centroImage2];
@@ -103,7 +103,7 @@ const EntitiesList = () => {
   const [EditModalOpen, setEditModalOpen] = useState(false);
   const [DeleteModalOpen, setDeleteModalOpen] = useState(false);
 
-  
+
   // Estado para controlar si hay una operación en curso
   const [isModifyingEntity, setIsModifyingEntity] = useState(false);
 
@@ -434,6 +434,13 @@ const EntitiesList = () => {
     });
   };
 
+  const handleEditTipoServicioChange = (e) => {
+    setEditTipoServicioFormData({
+      ...EditTipoServicioFormData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
   // Guardar cambios en edición
   const handleEditSave = async () => {
     setIsModifyingEntity(true);
@@ -542,17 +549,17 @@ const EntitiesList = () => {
     try {
       const filterValue = selectedOption.value || selectedOption;
       const data = await filtrarAdministradores(filterValue);
-      mapAndSetAdmins(data); 
+      mapAndSetAdmins(data);
     } catch (error) {
       console.error("Error al filtrar:", error);
       setToastMessage("Error al aplicar el filtro.");
       setToastType("error");
       setShowToast(true);
     } finally {
-        setLoading(false);
+      setLoading(false);
     }
   };
-  
+
   // Función para manejar la confirmación de eliminación de Salas
   const handleSalaDeleteConfirm = async () => {
     setIsModifyingEntity(true);
@@ -596,7 +603,7 @@ const EntitiesList = () => {
           Agregar
         </button>
         <DropdownFilter options={adminOptions} onSelect={handleFilterChange} />
-        <SearchBar onSearch={handleSearch} placeholder={`Buscar ${entitie}...`}/>
+        <SearchBar onSearch={handleSearch} placeholder={`Buscar ${entitie}...`} />
       </div>
 
       {loading ? (

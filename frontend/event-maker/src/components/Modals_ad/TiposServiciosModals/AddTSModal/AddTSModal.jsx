@@ -38,7 +38,7 @@ function Add_modal({ onClose, onCreate, isLoading }) {
                 </Modal.Header>
             )}
 
-            <Modal.Body>
+            <Modal.Body className="ag-ce-modal-body">
                 {isLoading ? (
                     <div className="delete-loading-wrapper">
                         <p className="add-modal-message">
@@ -47,7 +47,7 @@ function Add_modal({ onClose, onCreate, isLoading }) {
                         <Loading />
                     </div>
                 ) : (
-                    <Form className='full-form' onSubmit={handleSubmit(onSubmit)} noValidate>
+                    <Form className='ag-ce-full-form' onSubmit={handleSubmit(onSubmit)} noValidate>
 
                         {/* NOMBRE */}
                         <Form.Group controlId="nombre">
@@ -65,7 +65,7 @@ function Add_modal({ onClose, onCreate, isLoading }) {
                                 isInvalid={isSubmitted && !!errors.nombre}
                             />
                             {isSubmitted && errors.nombre && (
-                                <Form.Text className="text-danger"> {errors.nombre.message as String} </Form.Text>
+                                <Form.Text className="text-danger"> {errors.nombre.message} </Form.Text>
                             )}
                         </Form.Group>
 
@@ -85,7 +85,7 @@ function Add_modal({ onClose, onCreate, isLoading }) {
                                 isInvalid={isSubmitted && !!errors.descripcion}
                             />
                             {isSubmitted && errors.descripcion && (
-                                <Form.Text className="text-danger"> {errors.descripcion.message as String} </Form.Text>
+                                <Form.Text className="text-danger"> {errors.descripcion.message} </Form.Text>
                             )}
                         </Form.Group>
 
@@ -105,7 +105,7 @@ function Add_modal({ onClose, onCreate, isLoading }) {
                                 isInvalid={isSubmitted && !!errors.nombre}
                             />
                             {isSubmitted && errors.imagen_carta && (
-                                <Form.Text className="text-danger"> {errors.imagen_carta.message as String} </Form.Text>
+                                <Form.Text className="text-danger"> {errors.imagen_carta.message} </Form.Text>
                             )}
                         </Form.Group>
 

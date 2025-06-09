@@ -4,12 +4,12 @@ import { Form, FormGroup, Button } from "react-bootstrap";
 import "../../../Modals_su/AddCentroModal/add_modal.css";
 import Loading from '../../../Loading/Loading';
 
-const EditTipoServicioModal = ({ formData, onChange, onClose, onSave, isLoading }) => {
+const EditTipoServicioModal = ({ formData, onClose, onSave, isLoading }) => {
     // Initialize the form with react-hook-form
     const {
         register,
         handleSubmit,
-        formState: { errors },
+        formState: { errors, isSubmitted },
     } = useForm({
         defaultValues: {
             NOMBRE: formData.NOMBRE,
@@ -35,7 +35,11 @@ const EditTipoServicioModal = ({ formData, onChange, onClose, onSave, isLoading 
                     <Modal.Title>Editar Tipo Servicio</Modal.Title>
                 </Modal.Header>
             )}
-            < Modal.Body >
+            <Form
+                onSubmit={handleSubmit((data) => onSave(data))}
+                className="ed-ce-full-form"
+                noValidate
+            >
                 {isLoading ? (
                     <div className="delete-loading-wrapper">
                         <p className="add-modal-message">
@@ -44,8 +48,7 @@ const EditTipoServicioModal = ({ formData, onChange, onClose, onSave, isLoading 
                         <Loading />
                     </div>
                 ) : (
-                    <Form className="full-form" onSubmit={handleSubmit(onSubmit)} noValidate>
-
+                    <Modal.Body className="ed-ce-modal-body">
                         {/* NOMBRE */}
                         <FormGroup>
                             <Form.Label>Nombre</Form.Label>
@@ -59,10 +62,10 @@ const EditTipoServicioModal = ({ formData, onChange, onClose, onSave, isLoading 
                                         message: "Debe tener entre 8 y 20 caracteres alfanuméricos."
                                     },
                                 })}
-                                onChange={onChange}
+                                isInvalid={isSubmitted && !!errors.NOMBRE}
                             />
                             {errors.NOMBRE && (
-                                <Form.Text className="text-danger">{errors.NOMBRE.message as String}</Form.Text>
+                                <Form.Text className="text-danger">{errors.NOMBRE.message}</Form.Text>
                             )}
                         </FormGroup>
 
@@ -80,10 +83,10 @@ const EditTipoServicioModal = ({ formData, onChange, onClose, onSave, isLoading 
                                         message: "Debe tener entre 10 y 50 caracteres alfanuméricos."
                                     },
                                 })}
-                                onChange={onChange}
+                                isInvalid={isSubmitted && !!errors.DESCRIPCION}
                             />
                             {errors.DESCRIPCION && (
-                                <Form.Text className="text-danger">{errors.DESCRIPCION.message as String}</Form.Text>
+                                <Form.Text className="text-danger">{errors.DESCRIPCION.message}</Form.Text>
                             )}
                         </FormGroup>
 
@@ -100,13 +103,13 @@ const EditTipoServicioModal = ({ formData, onChange, onClose, onSave, isLoading 
                                         message: "Debe tener entre 4 y 25 caracteres alfanuméricos."
                                     },
                                 })}
-                                onChange={onChange}
+                                isInvalid={isSubmitted && !!errors.IMAGEN_CARTA}
                             />
                             {errors.IMAGEN_CARTA && (
-                                <Form.Text className="text-danger">{errors.IMAGEN_CARTA.message as String}</Form.Text>
+                                <Form.Text className="text-danger">{errors.IMAGEN_CARTA.message}</Form.Text>
                             )}
                         </FormGroup>
-                    </Form>
+                    </Modal.Body>
                 )}
                 {!isLoading && (
                     <Modal.Footer className="ag-ce-modal-buttons">
@@ -118,7 +121,7 @@ const EditTipoServicioModal = ({ formData, onChange, onClose, onSave, isLoading 
                         </Button>
                     </Modal.Footer>
                 )}
-            </Modal.Body>
+            </Form>
         </Modal >
     );
 };

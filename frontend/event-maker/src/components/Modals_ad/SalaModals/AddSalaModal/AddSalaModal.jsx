@@ -74,7 +74,7 @@ function AddSalaModal({ onClose, onCreate, isLoading }) {
                                 isInvalid={isSubmitted && !!errors.nombre}
                             />
                             {isSubmitted && errors.nombre && (
-                                <Form.Text className="text-danger"> {errors.nombre.message as String} </Form.Text>
+                                <Form.Text className="text-danger"> {errors.nombre.message} </Form.Text>
                             )}
                         </Form.Group>
 
@@ -94,7 +94,7 @@ function AddSalaModal({ onClose, onCreate, isLoading }) {
                                 isInvalid={isSubmitted && !!errors.descripcion}
                             />
                             {isSubmitted && errors.descripcion && (
-                                <Form.Text className="text-danger"> {errors.descripcion.message as String} </Form.Text>
+                                <Form.Text className="text-danger"> {errors.descripcion.message} </Form.Text>
                             )}
                         </Form.Group>
 
@@ -114,7 +114,7 @@ function AddSalaModal({ onClose, onCreate, isLoading }) {
                                 isInvalid={isSubmitted && !!errors.capacidad}
                             />
                             {isSubmitted && errors.capacidad && (
-                                <Form.Text className="text-danger"> {errors.capacidad.message as String} </Form.Text>
+                                <Form.Text className="text-danger"> {errors.capacidad.message} </Form.Text>
                             )}
                         </Form.Group>
 
@@ -134,7 +134,7 @@ function AddSalaModal({ onClose, onCreate, isLoading }) {
                                 isInvalid={isSubmitted && !!errors.num_sala}
                             />
                             {isSubmitted && errors.num_sala && (
-                                <Form.Text className="text-danger"> {errors.num_sala.message as String} </Form.Text>
+                                <Form.Text className="text-danger"> {errors.num_sala.message} </Form.Text>
                             )}
                         </Form.Group>
 
@@ -154,7 +154,7 @@ function AddSalaModal({ onClose, onCreate, isLoading }) {
                                 isInvalid={isSubmitted && !!errors.piso}
                             />
                             {isSubmitted && errors.piso && (
-                                <Form.Text className="text-danger"> {errors.piso.message as String} </Form.Text>
+                                <Form.Text className="text-danger"> {errors.piso.message} </Form.Text>
                             )}
                         </Form.Group>
 
@@ -184,7 +184,7 @@ function AddSalaModal({ onClose, onCreate, isLoading }) {
                                 isInvalid={isSubmitted && !!errors.precio_base_hora}
                             />
                             {isSubmitted && errors.precio_base_hora && (
-                                <Form.Text className="text-danger"> {errors.precio_base_hora.message as String} </Form.Text>
+                                <Form.Text className="text-danger"> {errors.precio_base_hora.message} </Form.Text>
                             )}
                         </Form.Group>
                     </Form>

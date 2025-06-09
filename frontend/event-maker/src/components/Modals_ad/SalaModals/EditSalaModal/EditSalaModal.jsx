@@ -4,12 +4,12 @@ import { Form, FormGroup, Button } from "react-bootstrap";
 import "../../../Modals_su/AddCentroModal/add_modal.css";
 import Loading from "../../../Loading/Loading";
 
-const EditSalaModal = ({ formData, onChange, onClose, onSave, isLoading }) => {
+const EditSalaModal = ({ formData, onClose, onSave, isLoading }) => {
     // Initialize the form with react-hook-form
     const {
         register,
         handleSubmit,
-        formState: { errors },
+        formState: { errors, isSubmitted },
     } = useForm({
         defaultValues: {
             NOMBRE: formData.NOMBRE,
@@ -21,11 +21,6 @@ const EditSalaModal = ({ formData, onChange, onClose, onSave, isLoading }) => {
             PRECIO_BASE_HORA: formData.PRECIO_BASE_HORA
         },
     });
-
-    // Handle form submission
-    const onSubmit = (data) => {
-        onSave(data);
-    };
 
     // REGEX PARA VALIDAR FIELDS
     const name_regex = /^[a-zA-Z0-9 ,._\/]{4,20}$/;
@@ -42,7 +37,11 @@ const EditSalaModal = ({ formData, onChange, onClose, onSave, isLoading }) => {
                     <Modal.Title>Editar Sala</Modal.Title>
                 </Modal.Header>
             )}
-            <Modal.Body>
+            <Form
+                onSubmit={handleSubmit((data) => onSave(data))}
+                className="ed-ce-full-form"
+                noValidate
+            >
                 {isLoading ? (
                     <Modal.Body className="ed-ce-modal-body">
                         <div className="delete-loading-wrapper">
@@ -51,10 +50,10 @@ const EditSalaModal = ({ formData, onChange, onClose, onSave, isLoading }) => {
                         </div>
                     </Modal.Body>
                 ) : (
-                    <Form className="full-form" onSubmit={handleSubmit(onSubmit)} noValidate>
+                    <Modal.Body className="ed-ce-modal-body">
 
                         {/* NOMBRE */}
-                        <FormGroup>
+                        <FormGroup className="ed-ce-form-group">
                             <Form.Label>Nombre</Form.Label>
                             <Form.Control
                                 type="text"
@@ -66,10 +65,11 @@ const EditSalaModal = ({ formData, onChange, onClose, onSave, isLoading }) => {
                                         message: "Debe tener entre 8 y 20 caracteres alfanuméricos."
                                     },
                                 })}
-                                onChange={onChange}
                             />
-                            {errors.NOMBRE && (
-                                <Form.Text className="text-danger">{errors.NOMBRE.message as String}</Form.Text>
+                            {isSubmitted && errors.NOMBRE && (
+                                <Form.Text className="text-danger">
+                                    {errors.NOMBRE.message}
+                                </Form.Text>
                             )}
                         </FormGroup>
 
@@ -87,10 +87,11 @@ const EditSalaModal = ({ formData, onChange, onClose, onSave, isLoading }) => {
                                         message: "Debe tener entre 10 y 50 caracteres alfanuméricos."
                                     },
                                 })}
-                                onChange={onChange}
                             />
-                            {errors.DESCRIPCION && (
-                                <Form.Text className="text-danger">{errors.DESCRIPCION.message as String}</Form.Text>
+                            {isSubmitted && errors.DESCRIPCION && (
+                                <Form.Text className="text-danger">
+                                    {errors.DESCRIPCION.message}
+                                </Form.Text>
                             )}
                         </FormGroup>
 
@@ -107,10 +108,11 @@ const EditSalaModal = ({ formData, onChange, onClose, onSave, isLoading }) => {
                                         message: "Debe estar en 10 y 130."
                                     },
                                 })}
-                                onChange={onChange}
                             />
-                            {errors.CAPACIDAD && (
-                                <Form.Text className="text-danger">{errors.CAPACIDAD.message as String}</Form.Text>
+                            {isSubmitted && errors.CAPACIDAD && (
+                                <Form.Text className="text-danger">
+                                    {errors.CAPACIDAD.message}
+                                </Form.Text>
                             )}
                         </FormGroup>
 
@@ -127,10 +129,11 @@ const EditSalaModal = ({ formData, onChange, onClose, onSave, isLoading }) => {
                                         message: "Debe estar en 0 y 100."
                                     },
                                 })}
-                                onChange={onChange}
                             />
-                            {errors.NUMERO_SALA && (
-                                <Form.Text className="text-danger">{errors.NUMERO_SALA.message as String}</Form.Text>
+                            {isSubmitted && errors.NUMERO_SALA && (
+                                <Form.Text className="text-danger">
+                                    {errors.NUMERO_SALA.message}
+                                </Form.Text>
                             )}
                         </FormGroup>
 
@@ -147,17 +150,18 @@ const EditSalaModal = ({ formData, onChange, onClose, onSave, isLoading }) => {
                                         message: "Debe estar en 1 y 5."
                                     },
                                 })}
-                                onChange={onChange}
                             />
-                            {errors.PISO && (
-                                <Form.Text className="text-danger">{errors.PISO.message as String}</Form.Text>
+                            {isSubmitted && errors.PISO && (
+                                <Form.Text className="text-danger">
+                                    {errors.PISO.message}
+                                </Form.Text>
                             )}
                         </FormGroup>
 
                         {/* DISPONIBLE */}
                         <Form.Group controlId="disponible">
                             <Form.Label>Disponibilidad</Form.Label>
-                            <Form.Select {...register("DISPONIBLE")} onChange={onChange}>
+                            <Form.Select {...register("DISPONIBLE")}>
                                 <option value={0}>Disponible</option>
                                 <option value={1}>Ocupada</option>
                             </Form.Select>
@@ -177,10 +181,11 @@ const EditSalaModal = ({ formData, onChange, onClose, onSave, isLoading }) => {
                                         message: "Debe estar en 10 000 y 35 000."
                                     },
                                 })}
-                                onChange={onChange}
                             />
-                            {errors.PRECIO_BASE_HORA && (
-                                <Form.Text className="text-danger">{errors.PRECIO_BASE_HORA.message as String}</Form.Text>
+                            {isSubmitted && errors.PRECIO_BASE_HORA && (
+                                <Form.Text className="text-danger">
+                                    {errors.PRECIO_BASE_HORA.message}
+                                </Form.Text>
                             )}
                         </FormGroup>
 
@@ -197,10 +202,10 @@ const EditSalaModal = ({ formData, onChange, onClose, onSave, isLoading }) => {
                                 </Button>
                             </Modal.Footer>
                         )}
-                    </Form>
+                    </Modal.Body>
                 )}
-            </Modal.Body>
-        </Modal>
+            </Form>
+        </Modal >
     );
 };
 
