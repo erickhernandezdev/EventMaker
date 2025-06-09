@@ -6,7 +6,6 @@ export async function getServiciosModel() {
   const connection = await getConnection();
   // Consulta SQL que queremos ejecutar
   const query = "SELECT * FROM SERVICIOS";
-  console.log("LLEGO LA SOLICITUD");
   // 'executeQuery' se encarga de enviar la consulta a la base de datos
   const result = await executeQuery(query);
 
@@ -23,7 +22,7 @@ export async function getServiciosModel() {
   }
 }
 
-// Función que agrega un nuevo centro a la base de datos
+// Función que agrega un nuevo servicio a la base de datos
 export async function addServicioModel(datosServicio) {
   // Se establece conexión con la base de datos
   const connection = await getConnection();
@@ -42,7 +41,6 @@ export async function addServicioModel(datosServicio) {
     datosServicio.ID_TIPO_SERVICIO,
   ];
 
-  console.log("LLEGO LA SOLICITUD");
   // 'executeQuery' se encarga de enviar la consulta a la base de datos
   await executeQuery(query, params);
 
@@ -53,15 +51,12 @@ export async function addServicioModel(datosServicio) {
   return { message: "Servicio agregado correctamente" };
 }
 
-// Función que actualiza un centro en la base de datos
+// Función que actualiza un servicio en la base de datos
 export async function updateServicioModel(idServicio, nuevosDatos) {
   // Se establece conexión con la base de datos
   const connection = await getConnection();
 
-  console.log("ID del servicio a actualizar (MODEL):", idServicio);
-  console.log("Nuevos datos del servicio (MODEL):", nuevosDatos);
-
-  // Consulta SQL de actualización usando el ID del centro
+  // Consulta SQL de actualización usando el ID del servicio
   const query = `
     UPDATE CENTRO_EVENTOS.SERVICIOS 
     SET NOMBRE = :1, DESCRIPCION = :2, DISPONIBLE = :3, PRECIO_UNIDAD_SERVICIO = :4
@@ -87,16 +82,14 @@ export async function updateServicioModel(idServicio, nuevosDatos) {
   return { message: "Servicio modificado correctamente" };
 }
 
-// Función que elimina un centro de la base de datos
+// Función que elimina un servicio de la base de datos
 export async function deleteServicioModel(idServicio) {
   // Se establece conexión con la base de datos
   const connection = await getConnection();
 
-  console.log("Valor de ID servicio:", idServicio);
-
-  // Consulta SQL de eliminación usando el ID del centro
+  // Consulta SQL de eliminación usando el ID del servicio
   const query = "DELETE FROM CENTRO_EVENTOS.SERVICIOS WHERE ID_SERVICIO = :1";
-  // Aquí pasamos el ID del centro que se recibe desde el frontend
+  // Aquí pasamos el ID del servicio que se recibe desde el frontend
   const values = [idServicio];
 
   // Se ejecuta la consulta con el parámetro que se pasa desde el frontend
