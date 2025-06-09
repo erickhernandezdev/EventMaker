@@ -40,3 +40,25 @@ export async function deleteTiposServicios(idTipoServicio) {
     // Se retornan los datos devueltos por el backend
     return response.data;
 }
+
+// Funcion para busqueda de tipos de servicio.
+export const buscarTiposServicios = async (q) => {
+    try {
+        const response = await axiosInstance.get(`/tiposServicios/search?q=${encodeURIComponent(q)}`);
+        return response.data;
+    } catch (err) {
+        console.error("Error al buscar tipos de servicio:", err);
+        throw err;
+    }
+};
+
+// Funcion para filtrar los tipos de servicio.
+export const filtrarTiposServicios = async (filtro) => {
+    try {
+        const response = await axiosInstance.get(`/tiposServicios/filter?status=${encodeURIComponent(filtro)}`);
+        return response.data;
+    } catch (err) {
+        console.error("Error al filtrar tipos de servicio:", err);
+        throw err;
+    }
+};

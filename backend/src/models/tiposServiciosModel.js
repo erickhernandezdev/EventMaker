@@ -101,3 +101,87 @@ export async function deleteTiposServiciosModel(idTipoServicio) {
     // Retornamos un mensaje que indica que la eliminación fue ejecutada
     return { mensaje: `Tipo de Servicio con ID ${idTipoServicio} eliminado correctamente.` };
 }
+
+// Función que busca administradores por nombre, apellido o correo
+export async function searchTiposServiciosModel(q) {
+    const connection = await getConnection();
+
+    const query = `
+    SELECT *
+    FROM TIPOS_SERVICIOS
+    WHERE
+    LOWER(NOMBRE)       LIKE '%' || :q || '%'
+    ORDER BY ID_TIPO_SERVICIO;
+  `;
+
+    const binds = { q };
+    const options = { outFormat: oracledb.OUT_FORMAT_OBJECT };
+
+    try {
+        const result = await connection.execute(query, binds, options);
+        return result.rows; // Devuelve un array de objetos
+    } catch {
+        throw new Error("Error query.");
+    } finally {
+        await connection.close();
+    }
+}
+
+// Funcion que filtra segun el estado recibido como parametro. El manejo de parametros y el filtrado como tal sera realizado en PL/SQL.
+export async function searchTiposServiciosByFilterModel(filtro) {
+    // --- 
+    console.log(`[Modelo] Filtro recibido para la consulta: '${filtro}'`);
+
+    const connection = await getConnection();
+
+    const binds = {
+        filtro,
+        result: { type: oracledb.CURSOR, dir: oracledb.BIND_OUT },
+    };
+
+    const plsql = `
+    DECLARE
+      sql_query CLOB;
+    BEGIN
+      IF :filtro = 'AZ' THEN
+        OPEN :result FOR
+          SELECT * FROM TIPOS_SERVICIOS
+          ORDER BY NOMBRE ASC;
+
+      ELSIF :filtro = 'ZA' THEN
+        OPEN :result FOR
+          SELECT * FROM TIPOS_SERVICIOS
+          ORDER BY NOMBRE DESC;
+
+      ELSIF :filtro = 'INACTIVOS' THEN
+        OPEN :result FOR
+          SELECT * TIPOS_SERVICIOS
+          ORDER BY NOMBRE ASC;
+
+      ELSE
+        -- Si el filtro no es válido, retornar vacía
+        OPEN :result FOR SELECT * FROM TIPOS_SERVICIOS WHERE 1 = 0;
+      END IF;
+    END;
+  `;
+
+    try {
+        const result = await connection.execute(plsql, binds, {
+            outFormat: oracledb.OUT_FORMAT_OBJECT,
+        });
+
+        const resultSet = result.outBinds.result;
+        const rows = await resultSet.getRows();
+
+        // --- 
+        console.log(`[Modelo] La consulta PL/SQL para el filtro '${filtro}' devolvió ${rows.length} filas.`);
+
+        await resultSet.close();
+        return rows;
+    } catch (error) {
+        console.error("Error al ejecutar PL/SQL para filtro:", error);
+        throw new Error("Error al filtrar salas modelo.");
+    } finally {
+        await connection.close();
+    }
+}

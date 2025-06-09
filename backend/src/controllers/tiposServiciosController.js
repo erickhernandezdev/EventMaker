@@ -66,3 +66,40 @@ export const deleteTiposServiciosController = async (req, res) => {
         res.status(500).json({ error: "Error al eliminar el tipo de servicio." });
     }
 };
+
+// Controlador para búsqueda
+export async function searchSalaController(req, res) {
+    const q = (req.query.q || "").toLowerCase();
+    try {
+        const resultados = await searchSalasModel(q);
+        res.json(resultados);
+    } catch (error) {
+        console.error("Error en searchSalaController:", error);
+        res.status(500).json({ error: "Error en la busqueda." });
+    }
+}
+
+// Controlador para el filtrado
+export const searchSalaControllerByFilter = async (req, res) => {
+    try {
+        const estado = req.query.status;
+
+        ////
+        console.log(`[Controlador] Filtro recibido: '${estado}' (Tipo: ${typeof estado})`);
+
+        if (!estado) {
+            return res.status(400).json({ error: "Debe proporcionar un estado de filtrado." });
+        }
+        console.log("From Controller", estado);
+
+        const resultado = await searchSalasByFilterModel(estado);
+
+        ////
+        console.log(`[Controlador] Resultado recibido del modelo: ${resultado.length} filas.`);
+
+        res.json(resultado);
+    } catch (error) {
+        console.error("Error en el controlador de filtrado:", error);
+        res.status(500).json({ error: "Error al filtrar salas controlador." });
+    }
+};
