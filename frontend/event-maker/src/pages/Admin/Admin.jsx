@@ -25,6 +25,12 @@ export default function Admin() {
       image: TSImage,
       path: "/admin/tiposServicios",
     },
+    {
+      id: 4,
+      name: "Servicios Adicionales",
+      image: TSImage,
+      path: "/admin/servicios",
+    },
   ];
 
   return (
