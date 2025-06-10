@@ -71,7 +71,7 @@ import AddCentroModal from "../../components/Modals_su/AddCentroModal/add_modal.
 import ViewCentroModal from "../../components/Modals_su/view_modal/view_modal";
 
 // Import admin modals
-import EditAdminModal from "../../components/Modals_su/EditAdminModal/editAdminModal.jsx";
+import EditAdminModal2 from "../../components/Modals_su/EditAdminModal/editAdminModal2.jsx";
 import DeleteAdminModal from "../../components/Modals_su/DeleteAdminModal/deleteAdminModal.jsx";
 import ViewAdminModal from "../../components/Modals_su/ViewAdminModal/ViewAdminModal.jsx";
 import AddAdminModal from "../../components/Modals_su/AddAdminModal/AddAdminModal.jsx";
@@ -547,10 +547,10 @@ const EntitiesList = ({ entitie, title }) => {
     }
   };
 
-  const handleAdminEditSave = async () => {
+  const handleAdminEditSave = async (nuevosDatos) => {
     setIsModifyingEntity(true);
     try {
-      await updateAdmin(SelectedEntity.ID_PERSONA, EditAdminFormData);
+      await updateAdmin(SelectedEntity.ID_PERSONA, nuevosDatos);
       setToastMessage("Administrador editado con éxito.");
       setToastType("success");
       setShowToast(true);
@@ -566,10 +566,10 @@ const EntitiesList = ({ entitie, title }) => {
     }
   };
 
-  const handleClientEditSave = async () => {
+  const handleClientEditSave = async (nuevosDatos) => {
     setIsModifyingEntity(true);
     try {
-      await updateClient(SelectedEntity.ID_PERSONA, EditAdminFormData);
+      await updateClient(SelectedEntity.ID_PERSONA, nuevosDatos);
       setToastMessage("Cliente editado con éxito.");
       setToastType("success");
       setShowToast(true);
@@ -847,7 +847,7 @@ const EntitiesList = ({ entitie, title }) => {
       )}
       {EditModalOpen && (entitie === "administradores" || entitie === "clientes") &&
         (
-          <EditAdminModal
+          <EditAdminModal2
             formData={EditAdminFormData}
             onChange={handleEditAdminChange}
             onSave={entitie === "administradores" ? handleAdminEditSave : handleClientEditSave}
