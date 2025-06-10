@@ -1,4 +1,4 @@
-import { getClientListFromDB } from "../models/clientsModels.js";
+import { getClientListFromDB, searchClientsModel } from "../models/clientsModels.js";
 import { getUserById } from "../models/profileModel.js";
 
 // Función utilizada para devolver la lista de clientes 
@@ -24,6 +24,19 @@ export async function getClientById(req, res) {
 
     } catch (error) {
         res.status(500).json({ error: "Error del servidor", message: error.message });
+    }
+}
+
+
+// Controlador para búsqueda de clientes
+export async function searchClientController(req, res) {
+    const q = (req.query.q || "").toLowerCase();
+    try {
+        const resultados = await searchClientsModel(q);
+        res.json(resultados);
+    } catch (error) {
+        console.error("Error en searchClientController:", error);
+        res.status(500).json({ error: "Error en la busqueda." });
     }
 }
 

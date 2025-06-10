@@ -42,10 +42,13 @@ import {
   filtrarSalas,
 } from "../../api/salas.js";
 
+
+// Imports clientes
 import {
   getAllClients,
   deleteClient,
-  updateClient
+  updateClient,
+  buscarClientes
 } from "../../api/clients.js";
 
 // Imports Servicios
@@ -336,6 +339,9 @@ const EntitiesList = ({ entitie, title }) => {
       } else if (entitie === "tiposServicios") {
         const resultados = await buscarTiposServicios(query);
         mapAndSetTiposServicios(resultados);
+      } else if (entitie == "clientes") {
+        const resultados = await buscarClientes(query);
+        mapAndSetClients(resultados);
       }
     } catch (error) {
       console.error("Error en búsqueda:", error);
