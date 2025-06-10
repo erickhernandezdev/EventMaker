@@ -9,11 +9,18 @@ const Header = () => {
   const { isAuthenticated, auth } = useAuth();
   const role = auth?.role;
 
+  const getLogoLink = () => {
+    if (role === "A") return "/admin";
+    if (role === "S") return "/superuser";
+    if (role === "C") return "/";
+    if (!isAuthenticated) return "/";
+  };
+
   return (
     <Navbar expand="lg" fixed="top" bg="white" className="py-2 shadow-sm">
       <Container>
         <Navbar.Brand href="#">
-          <Link to="/">
+          <Link to={getLogoLink()}>
             <img
               src={logo}
               className="logo"
@@ -26,7 +33,7 @@ const Header = () => {
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
         <Navbar.Collapse id="basic-navbar-nav" className="justify-content-end">
           <div className="d-flex gap-3">
-            {(!isAuthenticated) && (
+            {!isAuthenticated && (
               <>
                 <Link to="/salas" className="nav-link">
                   Salas
@@ -43,7 +50,7 @@ const Header = () => {
               </>
             )}
 
-            {(isAuthenticated && role == "C") && (
+            {isAuthenticated && role == "C" && (
               <>
                 <Link to="/salas" className="nav-link">
                   Salas
@@ -60,8 +67,22 @@ const Header = () => {
               </>
             )}
 
-            {(isAuthenticated && (role == "A" || role == "S")) && (
+            {isAuthenticated && role == "A" && (
               <>
+                <Link to="/admin" className="nav-link">
+                  Panel de Administración
+                </Link>
+                <Link to="/profile" className="nav-link">
+                  Cuenta
+                </Link>
+              </>
+            )}
+
+            {isAuthenticated && role == "S" && (
+              <>
+                <Link to="/superuser" className="nav-link">
+                  Panel de Superusuario
+                </Link>
                 <Link to="/profile" className="nav-link">
                   Cuenta
                 </Link>
