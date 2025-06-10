@@ -935,7 +935,9 @@ const EntitiesList = ({ entitie, title }) => {
         {entitie != "tiposServicios" ? (
           <SearchBar onSearch={handleSearch} placeholder={`Buscar ${entitie}...`} />
         ) : (<SearchBar onSearch={handleSearch} placeholder={`Buscar tipo de servicio...`} />)}
-
+        {entitie == "tipoEquipo" && (
+          <DropdownFilter options={filterOptionsClient} onSelect={handleClientFilterChange} />
+        )}
       </div>
 
       {loading ? (

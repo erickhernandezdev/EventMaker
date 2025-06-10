@@ -54,16 +54,16 @@ function AddTipoModal({ onClose, onCreate, isLoading }) {
             noValidate
           >
             <Form.Group controlId="nombre" className="ag-ce-form-group">
-              <Form.Label className="fs-6">Nombre</Form.Label>
+              <Form.Label className="fs-6">Nombre *</Form.Label>
               <Form.Control
                 type="text"
                 placeholder="Ingrese el nombre del tipo de equipo"
                 {...register("nombre", {
                   required: "Se requiere un nombre.",
                   pattern: {
-                    value: /^[a-zA-Z0-9]{5,20}$/,
+                    value: /^[a-zA-Z0-9\s]{5,30}$/,
                     message:
-                      "Debe tener entre 5 y 20 caracteres alfanuméricos.",
+                      "Debe tener entre 5 y 30 caracteres alfanuméricos.",
                   },
                 })}
                 isInvalid={isSubmitted && !!errors.nombre}
@@ -76,7 +76,7 @@ function AddTipoModal({ onClose, onCreate, isLoading }) {
             </Form.Group>
 
             <Form.Group controlId="descripcion" className="ag-ce-form-group">
-              <Form.Label className="fs-6">Descripción</Form.Label>
+              <Form.Label className="fs-6">Descripción *</Form.Label>
               <Form.Control
                 as="textarea"
                 rows={3}
@@ -112,70 +112,6 @@ function AddTipoModal({ onClose, onCreate, isLoading }) {
     </Modal>
   );
 
-  // AQUI PRIMER RETURN 
-  return (
-    <>
-      <Modal show onHide={onClose} backdrop="static" keyboard={false}>
-        {!isLoading && (
-          <Modal.Header closeButton>
-            <Modal.Title>Añadir tipo de equipo </Modal.Title>
-          </Modal.Header>
-        )}
-
-        <Modal.Body>
-          {isLoading ? (
-            <div className="delete-loading-wrapper">
-              <p className="add-modal-message">Agregando tipo de equipo...</p>
-              <Loading />
-            </div>
-          ) : (
-            <Form>
-              <Form.Group controlId="nombreEquipo" className="mb-3">
-                <Form.Label>Nombre del Tipo de Equipo *</Form.Label>
-                <Form.Control
-                  type="text"
-                  value={nombreEquipo}
-                  onChange={(e) => setNombre(e.target.value)}
-                  placeholder="Ej: Proyector"
-                  isInvalid={!!errores.nombreEquipo}
-                />
-                <Form.Control.Feedback type="invalid">
-                  {errores.nombreEquipo}
-                </Form.Control.Feedback>
-              </Form.Group>
-
-              <Form.Group controlId="descripcion" className="mb-3">
-                <Form.Label>Descripción * </Form.Label>
-                <Form.Control
-                  as="textarea"
-                  rows={3}
-                  value={descripcion}
-                  onChange={(e) => setDescripcion(e.target.value)}
-                  placeholder="Ideal para visualizar videos y presentaciones."
-                  isInvalid={!!errores.descripcion}
-                />
-                <Form.Control.Feedback type="invalid">
-                  {errores.descripcion}
-                </Form.Control.Feedback>
-              </Form.Group>
-            </Form>
-          )}
-        </Modal.Body>
-
-
-        {!isLoading && (
-          <Modal.Footer className="modal-buttons">
-            <Button className="btn-left-edit" variant="secondary" onClick={onClose}>
-              Cancelar
-            </Button>
-            <Button className="btn-right-edit" variant="primary" onClick={handleSubmit}>
-              Agregar
-            </Button>
-          </Modal.Footer>
-        )}
-      </Modal>
-    </>
-  ); // FIN RETURN 
 }
 
 export default AddTipoModal;
