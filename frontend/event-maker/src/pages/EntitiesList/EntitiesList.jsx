@@ -171,7 +171,6 @@ const EntitiesList = ({ entitie, title }) => {
     NOMBRE: "",
     DESCRIPCION: "",
     ID_PERSONA: 16,
-    IMAGEN_CARTA: "",
   });
 
   // Estado para almacenar los datos del formulario de edición de un servicio adicional.
@@ -585,10 +584,10 @@ const EntitiesList = ({ entitie, title }) => {
     }
   };
 
-  const handleSalaEditSave = async () => {
+  const handleSalaEditSave = async (nuevosDatos) => {
     setIsModifyingEntity(true);
     try {
-      await updateSala(SelectedEntity.ID_SALA, EditSalaFormData);
+      await updateSala(SelectedEntity.ID_SALA, nuevosDatos);
       setIsModifyingEntity(false);
       setEditModalOpen(false);
       setToastMessage("Sala editada con éxito.");
@@ -602,10 +601,10 @@ const EntitiesList = ({ entitie, title }) => {
   };
 
   // Para tipo servicio
-  const handleTipoServicioEditSave = async () => {
+  const handleTipoServicioEditSave = async (nuevosDatos) => {
     setIsModifyingEntity(true);
     try {
-      await updateTiposServicios(SelectedEntity.ID_TIPO_SERVICIO, EditTipoServicioFormData);
+      await updateTiposServicios(SelectedEntity.ID_TIPO_SERVICIO, nuevosDatos);
       setIsModifyingEntity(false);
       setEditModalOpen(false);
       setToastMessage("Tipo de servicio editado con éxito.");
@@ -858,7 +857,6 @@ const EntitiesList = ({ entitie, title }) => {
       {EditModalOpen && entitie === "salas" && (
         <EditSalaModal
           formData={EditSalaFormData}
-          onChange={handleEditSalaChange}
           onSave={handleSalaEditSave}
           onClose={() => setEditModalOpen(false)}
           isLoading={isModifyingEntity}
@@ -868,7 +866,6 @@ const EntitiesList = ({ entitie, title }) => {
       {EditModalOpen && entitie === "tiposServicios" && (
         <EditTipoServicioModal
           formData={EditTipoServicioFormData}
-          onChange={handleEditTipoServicioChange}
           onSave={handleTipoServicioEditSave}
           onClose={() => setEditModalOpen(false)}
           isLoading={isModifyingEntity}

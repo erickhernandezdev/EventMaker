@@ -18,7 +18,9 @@ const EditSalaModal = ({ formData, onClose, onSave, isLoading }) => {
             NUMERO_SALA: formData.NUMERO_SALA,
             PISO: formData.PISO,
             DISPONIBLE: formData.DISPONIBLE,
-            PRECIO_BASE_HORA: formData.PRECIO_BASE_HORA
+            PRECIO_BASE_HORA: formData.PRECIO_BASE_HORA,
+            ID_PERSONA: formData.ID_PERSONA,
+            ID_CENTRO_EVENTOS: formData.ID_CENTRO_EVENTOS
         },
     });
 
