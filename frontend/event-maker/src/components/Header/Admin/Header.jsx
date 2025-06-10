@@ -8,16 +8,15 @@ const AdminHeader = () => {
   return (
     <Navbar expand="lg" fixed="top" bg="white" className="py-2 shadow-sm">
       <Container>
-        <Navbar.Brand href="#">
-          <Link to="/">
+        <Navbar.Brand as={Link} to="/">
           <img
             src={logo}
             className="logo"
             alt="Event Maker Logo"
             style={{ height: "40px" }}
           />
-          </Link>
         </Navbar.Brand>
+
 
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
         <Navbar.Collapse id="basic-navbar-nav" className="justify-content-end">

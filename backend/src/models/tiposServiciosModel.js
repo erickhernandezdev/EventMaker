@@ -62,12 +62,12 @@ export async function updateTiposServiciosModel(idTipoServicio, nuevosDatos) {
     UPDATE TIPOS_SERVICIOS
     SET NOMBRE = :1, 
     DESCRIPCION = :2,  
-    ID_PERSONA = :3,
+    ID_PERSONA = :3
     WHERE ID_TIPO_SERVICIO = :4
   `;
 
   // Aquí pasamos los nuevos datos que se reciben desde el frontend
-  const values = [nuevosDatos.NOMBRE, nuevosDatos.DESCRIPCION, nuevosDatos.ID_PERSONA, nuevosDatos.IMAGEN_CARTA, idTipoServicio];
+  const values = [nuevosDatos.NOMBRE, nuevosDatos.DESCRIPCION, nuevosDatos.ID_PERSONA, idTipoServicio];
 
   // 'executeQuery' se encarga de enviar la consulta a la base de datos
   await executeQuery(query, values);
