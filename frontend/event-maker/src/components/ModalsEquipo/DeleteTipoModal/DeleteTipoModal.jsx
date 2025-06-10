@@ -1,9 +1,8 @@
-import React from "react";
-import "./DeleteTipoModal.css";
+import "../../Modals_su/DeleteCentroModal/deleteCentroModal.css";
 import { Modal, Button } from "react-bootstrap";
 import Loading from "../../Loading/Loading";
 
-const DeleteCentroModal = ({ onClose, onConfirm, isLoading }) => {
+const DeleteTipoModal = ({ onClose, onConfirm, isLoading }) => {
   return (
     <Modal
       show
@@ -16,14 +15,14 @@ const DeleteCentroModal = ({ onClose, onConfirm, isLoading }) => {
         {isLoading ? (
           <div className="delete-loading-wrapper">
             <p className="delete-modal-message">
-              Eliminando el Administrador...
+              Eliminando el tipo de equipo...
             </p>
             <Loading />
           </div>
         ) : (
           <>
             <p className="delete-modal-message">
-              ¿Seguro que desea eliminar el admin?
+              ¿Seguro que desea eliminar el tipo de equipo?
             </p>
             <div className="delete-modal-buttons">
               <Button variant="secondary" onClick={onClose}>
@@ -40,4 +39,4 @@ const DeleteCentroModal = ({ onClose, onConfirm, isLoading }) => {
   );
 };
 
-export default DeleteCentroModal;
+export default DeleteTipoModal;

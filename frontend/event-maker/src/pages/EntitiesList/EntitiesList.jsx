@@ -130,6 +130,9 @@ const imagenesSalas = [SalaImage1, SalaImage2];
 const imagenesTipo = [tipoEquipoImage1, tipoEquipoImage2];
 
 const EntitiesList = ({ entitie, title }) => {
+  console.log(`Request made to: http://localhost:3000/api/${entitie}`);
+
+  console.log('Entitie:', entitie); // Aquí se imprime lo que está llegando
   // Estado para almacenar los datos de las entidades
   const [entities, setEntities] = useState([]);
 
@@ -200,6 +203,11 @@ const EntitiesList = ({ entitie, title }) => {
     DESCRIPCION: "",
     DISPONIBLE: "",
     PRECIO_UNIDAD_SERVICIO: "",
+  });
+
+  const [EditTipoEquipoFormData, setEditTipoFormData] = useState({
+    NOMBRE: "",
+    DESCRIPCION: "",
   });
 
   // Estado para almacenar la entidad seleccionada para editar o eliminar
@@ -590,7 +598,7 @@ const EntitiesList = ({ entitie, title }) => {
 
   const handleEditTipoChange = (e) => {
     setEditTipoFormData({
-      ...EditTipoFormData,
+      ...EditTipoEquipoFormData,
       [e.target.name]: e.target.value,
     });
   };
@@ -708,7 +716,7 @@ const EntitiesList = ({ entitie, title }) => {
   const handleTipoEditSave = async () => {
     setIsModifyingEntity(true);
     try {
-      await updateEquiposTipo(SelectedEntity.ID_TIPO_EQUIPO, EditTipoFormData);
+      await updateEquiposTipo(SelectedEntity.ID_TIPO_EQUIPO, EditTipoEquipoFormData);
       setToastMessage("Tipo de equipo editado con éxito.");
       setToastType("success");
       setShowToast(true);
@@ -974,7 +982,7 @@ const EntitiesList = ({ entitie, title }) => {
       )}
       {EditModalOpen && entitie === "tipoEquipo" && (
         <EditTipoModal
-          formData={EditTipoFormData}
+          formData={EditTipoEquipoFormData}
           onChange={handleEditTipoChange}
           onSave={handleTipoEditSave}
           onClose={() => setEditModalOpen(false)}
