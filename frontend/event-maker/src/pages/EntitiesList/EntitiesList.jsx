@@ -44,6 +44,12 @@ import {
   getAllClients
 } from "../../api/clients.js";
 
+// Imports Servicios
+import { getAllServicios } from "../../api/servicios.js";
+import { insertServicio } from "../../api/servicios.js";
+import { updateServicio } from "../../api/servicios.js";
+import { deleteServicio } from "../../api/servicios.js";
+
 // Imports Tipos de Servicios
 import {
   getAllTiposServicios,
@@ -491,6 +497,13 @@ const EntitiesList = () => {
         NOMBRE: entity.NOMBRE,
         DESCRIPCION: entity.DESCRIPCION,
         ID_PERSONA: 16,
+      });
+    } else if (entitie === "servicios") {
+      setEditServicioFormData({
+        NOMBRE: entity.NOMBRE,
+        DESCRIPCION: entity.DESCRIPCION,
+        DISPONIBLE: entity.DISPONIBLE,
+        PRECIO_UNIDAD_SERVICIO: entity.PRECIO_UNIDAD_SERVICIO,
       });
     }
     setEditModalOpen(true);
