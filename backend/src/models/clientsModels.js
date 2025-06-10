@@ -55,3 +55,37 @@ export async function searchClientsModel(q) {
     await connection.close();
   }
 }
+
+
+// Funcion que filtra segun el estado recibido como parametro. Utiliza un procedimiento PL/SQL.
+export async function searchClientByFilterModel(filtro) {
+
+  const connection = await getConnection();
+
+  // Parámetros que se envían al procedimiento PL/SQL
+  const binds = {
+    filtro,
+    result: { type: oracledb.CURSOR, dir: oracledb.BIND_OUT } // Cursor de salida con los resultados
+  };
+
+  try {
+    // llamada al procedimiento del paquete Oracle
+    const result = await connection.execute(
+      `BEGIN PKG_CLIENTES.FILTRAR_CLIENTES(:filtro, :result); END;`,
+      binds,
+      { outFormat: oracledb.OUT_FORMAT_OBJECT }
+    );
+
+    // Procesamos los resultados del cursor
+    const resultSet = result.outBinds.result;
+    const rows = await resultSet.getRows();
+    await resultSet.close();
+
+    return rows; // Devuelve la lista de administradores
+  } catch (error) {
+    console.error("Error al ejecutar PL/SQL para filtro:", error);
+    throw new Error("Error al filtrar los clientes.");
+  } finally {
+    await connection.close();
+  }
+}

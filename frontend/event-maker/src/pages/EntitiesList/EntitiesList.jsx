@@ -48,7 +48,8 @@ import {
   getAllClients,
   deleteClient,
   updateClient,
-  buscarClientes
+  buscarClientes,
+  filtrarClientes
 } from "../../api/clients.js";
 
 // Imports Servicios
@@ -700,6 +701,25 @@ const EntitiesList = ({ entitie, title }) => {
     }
   };
 
+  // Funcion para procesar el filtrado para admin
+  const handleClientFilterChange = async (selectedOption) => {
+    setLoading(true);
+    setCurrentPage(1);
+
+    try {
+      const filterValue = selectedOption.value || selectedOption;
+      const data = await filtrarClientes(filterValue);
+      mapAndSetClients(data);
+    } catch (error) {
+      console.error("Error al filtrar:", error);
+      setToastMessage("Error al aplicar el filtro.");
+      setToastType("error");
+      setShowToast(true);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   // Funcion para procesar el filtrado para salas
   const handleSalaFilterChange = async (selectedOption) => {
     setLoading(true);
@@ -782,6 +802,9 @@ const EntitiesList = ({ entitie, title }) => {
         )}
         {entitie == "administradores" && (
           <DropdownFilter options={filterOptions} onSelect={handleAdminFilterChange} />
+        )}
+        {entitie == "clientes" && (
+          <DropdownFilter options={filterOptions} onSelect={handleClientFilterChange} />
         )}
         {entitie == "salas" && (
           <DropdownFilter options={filterOptions} onSelect={handleSalaFilterChange} />
