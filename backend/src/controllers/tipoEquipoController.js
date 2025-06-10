@@ -8,9 +8,9 @@ import { searchTiposModel } from "../models/tipoEquipoModel.js";
 export const getTipoController = async (req, res) => {
   try {
     // Llamamos a la función para obtener los datos desde la base de datos
-    const Tipo = await getTipoModel();
+    const tipo = await getTipoModel();
     // Se envia la respuesta en formato JSON con los datos
-    res.json(Tipo);
+    res.json(tipo);
   } catch (error) {
     console.error("Error en el controlador:", error);
     res.status(500).json({ error: "Error al obtener los tipos de equipo" }); // error 500(server).

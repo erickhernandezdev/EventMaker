@@ -7,7 +7,7 @@ export async function getTipoModel() {
 
   // Consulta SQL que queremos ejecutar
   const query = "SELECT * FROM TIPOS_EQUIPOS";
-  console.log("LLEGO LA SOLICITUD");
+  console.log("LLEGO LA SOLICITUD tipo equipo model");
   // 'executeQuery' se encarga de enviar la consulta a la base de datos
   const result = await executeQuery(query);
 
@@ -58,46 +58,31 @@ export async function addTipoModel(datosTipoEquipo) {
   // Se establece conexión con la base de datos
   const connection = await getConnection();
 
-  // Verificamos si ya existe un tipo de equipo con el mismo nombre
-  const checkQuery =
-    `SELECT COUNT(1) AS TOTAL_TIPO_EQUIPO
-    FROM CENTRO_EVENTOS.TIPOS_EQUIPOS
-    WHERE LOWER(NOMBRE) = LOWER(:nombre)`;
-
-  const checkResult = await connection.execute(checkQuery, { nombre: datosTipoEquipo.NOMBRE });
-
-  const total = checkResult.rows[0].TOTAL_TIPO_EQUIPO;
-  if (total > 0) {
-    await connection.close();
-    throw new Error("Ya existe el nombre de ese tipo de equipo.");
-  }
-
-  // Consulta SQL que queremos ejecutar
   const insertQuery = `
-  INSERT INTO CENTRO_EVENTOS.TIPOS_EQUIPOS (NOMBRE, DESCRIPCION, ID_PERSONA)
-  VALUES (:nombre, :descripcion, :idPersona)`;
+  INSERT INTO TIPOS_EQUIPOS (NOMBRE, DESCRIPCION, ID_PERSONA)
+  VALUES (:1, :2, :3)
+`;
 
-  // Aquí pasamos los valores que se reciben desde el frontend
-  const params = {
-    nombre: datosTipoEquipo.NOMBRE,
-    descripcion: datosTipoEquipo.DESCRIPCION,
-    idPersona: datosTipoEquipo.ID_PERSONA,
-  };
+  const params = [
+    datosTipoEquipo.NOMBRE,
+    datosTipoEquipo.DESCRIPCION,
+    datosTipoEquipo.ID_PERSONA,
+  ];
 
+  console.log("Datos recibidos para insertar tipo de equipo:", datosTipoEquipo);
+
+  console.log("Ejecutando query ADD tIPO mODEL...");
 
   console.log("LLEGO LA SOLICITUD query en TIPO EQUIPO MODEL");
 
-  try {
-    // 'executeQuery' se encarga de enviar la consulta a la base de datos
-    await executeQuery(insertQuery, params);
-    // Retornamos un mensaje que indica que la inserción fue ejecutada
-    return { message: "Tipo de equipo agregado correctamente" };
-  } catch (error) {
-    throw new Error("Error en insertar tipos de equipos.");
-  } finally {
-    // Se cierra la conexión con la base de datos
-    await connection.close();
-  }
+  // 'executeQuery' se encarga de enviar la consulta a la base de datos
+  await executeQuery(insertQuery, params);
+
+  // Se cierra la conexión con la base de datos
+  await connection.close();
+
+  // Retornamos un mensaje que indica que la inserción fue ejecutada
+  return { message: "Tipo de equipo agregado correctamente" };
 }
 
 // Función que actualiza un tipo de equipo en la base de datos
