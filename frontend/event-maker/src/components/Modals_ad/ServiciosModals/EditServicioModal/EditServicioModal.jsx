@@ -33,7 +33,7 @@ const EditServicioModal = ({ formData, onClose, onSave, isLoading }) => {
         {isLoading ? (
           <Modal.Body className="ed-ce-modal-body">
             <div className="delete-loading-wrapper">
-              <p className="add-modal-message">Editando centro...</p>
+              <p className="add-modal-message">Editando servicio...</p>
               <Loading />
             </div>
           </Modal.Body>
@@ -43,7 +43,7 @@ const EditServicioModal = ({ formData, onClose, onSave, isLoading }) => {
               <Form.Label className="fs-6">Nombre</Form.Label>
               <Form.Control
                 type="text"
-                placeholder="Ingrese el nombre del centro"
+                placeholder="Ingrese el nombre del servicio"
                 {...register("nombre", {
                   required: "Se requiere un nombre.",
                   pattern: {
@@ -66,7 +66,7 @@ const EditServicioModal = ({ formData, onClose, onSave, isLoading }) => {
               <Form.Control
                 as="textarea"
                 rows={3}
-                placeholder="Ingrese la descripcin del centro"
+                placeholder="Ingrese la descripcion del servicio"
                 {...register("descripcion", {
                   required: "Se requiere una descripcion.",
                   minLength: {
