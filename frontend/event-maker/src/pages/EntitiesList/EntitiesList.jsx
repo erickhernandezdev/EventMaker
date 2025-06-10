@@ -42,7 +42,8 @@ import {
 
 import {
   getAllClients,
-  deleteClient
+  deleteClient,
+  updateClient
 } from "../../api/clients.js";
 
 // Imports Tipos de Servicios
@@ -498,8 +499,7 @@ const EntitiesList = () => {
   const handleClientEditSave = async () => {
     setIsModifyingEntity(true);
     try {
-      alert("XD");
-      //await updateAdmin(SelectedEntity.ID_PERSONA, EditAdminFormData);
+      await updateClient(SelectedEntity.ID_PERSONA, EditAdminFormData);
       setToastMessage("Cliente editado con éxito.");
       setToastType("success");
       setShowToast(true);

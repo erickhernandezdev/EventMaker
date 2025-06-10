@@ -18,3 +18,12 @@ export async function deleteClient(idAdmin) {
     // Se retornan los datos devueltos por el backend
     return response.data;
 }
+
+// Función que actualiza los datos de un cliente en la base de datos
+// NOTA: por el momento, el parámetro se llama idAdmin porque está usando la misma función que se escribió para
+// actualizar administradores. 
+export async function updateClient(idAdmin, newData) {
+    // Solicitud PUT al endpoint `/clients` del backend
+    const response = await axiosInstance.put(`/clients/${idAdmin}`, newData);
+    return response.data;
+}
