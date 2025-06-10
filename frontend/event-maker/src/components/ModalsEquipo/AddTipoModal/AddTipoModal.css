@@ -18,6 +18,8 @@
   width: 100% !important;
   max-width: 100% !important;
   align-items: center !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
 .full-form .form-group {

@@ -65,10 +65,10 @@ import ViewSalaModal from "../../components/Modals_ad/ViewSalaModal/ViewSalaModa
 import EditSalaModal from "../../components/Modals_ad/EditSalaModal/EditSalaModal.tsx";
 
 // Import tipo de equipo modals PENDIENTE VOY POR ACÁ HACIENDO LOS MODALES                     ****************************
-// import EditTipoModal from "../../components/ModalsEquipo/EditTipoModal/EditTipoModal.jsx";
-// import DeleteTipoModal from "../../components/ModalsEquipo/DeleteTipoModal/DeleteTipoModal.jsx";
-//import ViewTipoModal from "../../components/ModalsEquipo/ViewTipoModal/ViewTipoModal.jsx";
-//import AddTipoModal from "../../components/ModalsEquipo/AddTipoModal/AddTipoModal.jsx";
+import EditTipoModal from "../../components/ModalsEquipo/EditTipoModal/EditTipoModal.jsx";
+import DeleteTipoModal from "../../components/ModalsEquipo/DeleteTipoModal/DeleteTipoModal.jsx";
+import ViewTipoModal from "../../components/ModalsEquipo/ViewTipoModal/ViewTipoModal.jsx";
+import AddTipoModal from "../../components/ModalsEquipo/AddTipoModal/AddTipoModal.jsx";
 
 // Importar la SearchBar
 import SearchBar from "../../components/SearchBar/SearchBar.jsx";
@@ -633,7 +633,7 @@ const EntitiesList = () => {
           isLoading={isModifyingEntity}
         />
       )}
-      {/*EditModalOpen && entitie === "tipoEquipo" && (
+      {EditModalOpen && entitie === "tipoEquipo" && (
         <EditTipoModal
           formData={EditTipoFormData}
           onChange={handleEditTipoChange}
@@ -641,7 +641,7 @@ const EntitiesList = () => {
           onClose={() => setEditModalOpen(false)}
           isLoading={isModifyingEntity}
         />
-      ) */}
+      )}
       {/* Modales de eliminación */}
       {DeleteModalOpen && entitie === "centros" && (
         <DeleteCentroModal
@@ -664,13 +664,13 @@ const EntitiesList = () => {
           isLoading={isModifyingEntity}
         />
       )}
-      {/* DeleteModalOpen && entitie === "tipoEquipo" && (
+      {DeleteModalOpen && entitie === "tipoEquipo" && (
         <DeleteTipoModal
           onClose={() => setDeleteModalOpen(false)}
           onConfirm={handleDeleteConfirm}
           isLoading={isModifyingEntity}
         />
-      ) */}
+      )}
       {/* Modales de creación */}
       {AddModalOpen && entitie === "centros" && (
         <AddCentroModal
@@ -693,13 +693,13 @@ const EntitiesList = () => {
           isLoading={isModifyingEntity}
         />
       )}
-      {/*AddModalOpen && entitie === "tipoEquipo" && (
+      {AddModalOpen && entitie === "tipoEquipo" && (
         <AddTipoModal
           onClose={() => setAddModalOpen(false)}
           onCreate={handleCrearTipo}
           isLoading={isModifyingEntity}
         />
-      )/*}
+      )}
 
       {/* Modales de visualización */}
       {ViewModalOpen && SelectedEntity && entitie === "centros" && (
@@ -720,12 +720,12 @@ const EntitiesList = () => {
           onClose={() => setViewModalOpen(false)}
         />
       )}
-      {/*ViewModalOpen && SelectedEntity && entitie === "tipoEquipo" && (
+      {ViewModalOpen && SelectedEntity && entitie === "tipoEquipo" && (
         <ViewTipoModal
           entity={SelectedEntity}
           onClose={() => setViewModalOpen(false)}
         />
-      )*/}
+      )}
 
       {/* Toast de notificaciones */}
       <ToastMessage

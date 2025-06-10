@@ -1,5 +1,8 @@
 import React, { useState } from "react";
-import "./editTipoModal.css";
+import { useForm } from 'react-hook-form';
+import Modal from 'react-bootstrap/Modal';
+import { Button, Form } from 'react-bootstrap';
+import "./EditTipoModal.css";
 import Loading from "../../Loading/Loading";
 
 const editTipoEquipoModal = ({
@@ -9,38 +12,17 @@ const editTipoEquipoModal = ({
   onSave,
   isLoading,
 }) => {
-  const [errors, setErrors] = useState({});
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitted },
+  } = useForm({
+    defaultValues: {
+      nombre: formData.NOMBRE,
+      descripcion: formData.DESCRIPCION,
+    },
+  });
 
-  const validateForm = () => {
-    const newErrors = {};
-    const requiredFields = [
-      "NOMBRE",
-      "DESCRIPCION"
-    ];
-
-    requiredFields.forEach(field => {
-      if (!formData[field] || formData[field].trim() === "") {
-        newErrors[field] = "Este campo es obligatorio";
-      }
-    });
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
-
-  const renderInput = (label, name, type = "text") => (
-    <div className="edit-form-group">
-      <label htmlFor={name}>{label}</label>
-      <input
-        type={type}
-        id={name}
-        name={name}
-        value={formData[name]}
-        onChange={onChange}
-      />
-      {errors[name] && <div className="edit-error">{errors[name]}</div>}
-    </div>
-  );
 
   return (
     <div className="edit-modal-overlay">

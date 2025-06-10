@@ -78,11 +78,12 @@ export async function addTipoModel(datosTipoEquipo) {
   VALUES (:nombre, :descripcion, :idPersona)`;
 
   // Aquí pasamos los valores que se reciben desde el frontend
-  const params = [
-    datosTipoEquipo.NOMBRE,
-    datosTipoEquipo.DESCRIPCION,
-    datosTipoEquipo.ID_PERSONA,
-  ];
+  const params = {
+    nombre: datosTipoEquipo.NOMBRE,
+    descripcion: datosTipoEquipo.DESCRIPCION,
+    idPersona: datosTipoEquipo.ID_PERSONA,
+  };
+
 
   console.log("LLEGO LA SOLICITUD query en TIPO EQUIPO MODEL");
 
