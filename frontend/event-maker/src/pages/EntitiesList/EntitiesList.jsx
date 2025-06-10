@@ -22,6 +22,8 @@ import {
   insertCentro,
   deleteCentro,
   updateCentro,
+  buscarCentros,
+  filtrarCentros,
 } from "../../api/centroEventos";
 
 // Imports Admin
@@ -51,10 +53,14 @@ import {
 } from "../../api/clients.js";
 
 // Imports Servicios
-import { getAllServicios } from "../../api/servicios.js";
-import { insertServicio } from "../../api/servicios.js";
-import { updateServicio } from "../../api/servicios.js";
-import { deleteServicio } from "../../api/servicios.js";
+import {
+  getAllServicios,
+  insertServicio,
+  updateServicio,
+  deleteServicio,
+  buscarServicios,
+  filtrarServicios,
+} from "../../api/servicios.js";
 
 // Imports Tipos de Servicios
 import {
@@ -385,6 +391,12 @@ const EntitiesList = ({ entitie, title }) => {
         mapAndSetTiposServicios(resultados);
       } else if (entitie === "tipoEquipo") {
 
+      } else if (entitie === "servicios") {
+        const resultados = await buscarServicios(query);
+        mapAndSetServicios(resultados);
+      } else if (entitie === "centros") {
+        const resultados = await buscarCentros(query);
+        mapAndSetCentros(resultados);
       }
     } catch (error) {
       console.error("Error en búsqueda:", error);
@@ -564,6 +576,13 @@ const EntitiesList = ({ entitie, title }) => {
         NOMBRE: entity.NOMBRE,
         DESCRIPCION: entity.DESCRIPCION,
         ID_PERSONA: entity.ID_PERSONA,
+      });
+    } else if (entitie === "servicios") {
+      setEditServicioFormData({
+        NOMBRE: entity.NOMBRE,
+        DESCRIPCION: entity.DESCRIPCION,
+        DISPONIBLE: entity.DISPONIBLE,
+        PRECIO_UNIDAD_SERVICIO: entity.PRECIO_UNIDAD_SERVICIO,
       });
     }
     setEditModalOpen(true);
@@ -809,6 +828,42 @@ const EntitiesList = ({ entitie, title }) => {
     }
   };
 
+  const handleServiciosFilterChange = async (selectedOption) => {
+    setLoading(true);
+    setCurrentPage(1);
+
+    try {
+      const filterValue = selectedOption.value || selectedOption;
+      const data = await filtrarServicios(filterValue);
+      mapAndSetServicios(data);
+    } catch (error) {
+      console.error("Error al filtrar:", error);
+      setToastMessage("Error al aplicar el filtro.");
+      setToastType("error");
+      setShowToast(true);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleCentrosFilterChange = async (selectedOption) => {
+    setLoading(true);
+    setCurrentPage(1);
+
+    try {
+      const filterValue = selectedOption.value || selectedOption;
+      const data = await filtrarCentros(filterValue);
+      mapAndSetCentros(data);
+    } catch (error) {
+      console.error("Error al filtrar:", error);
+      setToastMessage("Error al aplicar el filtro.");
+      setToastType("error");
+      setShowToast(true);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   // Funcion para procesar el filtrado para tipos de servicios
   const handleTipoServicioFilterChange = async (selectedOption) => {
     setLoading(true);
@@ -894,6 +949,12 @@ const EntitiesList = ({ entitie, title }) => {
         )}
         {entitie == "tiposServicios" && (
           <DropdownFilter options={filterOptions} onSelect={handleTipoServicioFilterChange} />
+        )}
+        {entitie == "servicios" && (
+          <DropdownFilter options={filterOptions} onSelect={handleServiciosFilterChange} />
+        )}
+        {entitie == "centros" && (
+          <DropdownFilter options={filterOptions} onSelect={handleCentrosFilterChange} />
         )}
         {entitie != "tiposServicios" ? (
           <SearchBar onSearch={handleSearch} placeholder={`Buscar ${entitie}...`} />
