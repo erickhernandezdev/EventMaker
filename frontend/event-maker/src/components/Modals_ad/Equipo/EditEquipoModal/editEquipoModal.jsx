@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import "./editEquipoModal.css";
 import Loading from "../../../Loading/Loading";
 
-const editAdminModal = ({
+const EditEquipoModal = ({
   formData,
   onChange,
   onClose,
@@ -14,34 +14,20 @@ const editAdminModal = ({
   const validateForm = () => {
     const newErrors = {};
     const requiredFields = [
-      "CORREO_ELECTRONICO",
-      "PRIMER_NOMBRE",
-      "PRIMER_APELLIDO",
-      "DOCUMENTO_IDENTIDAD",
-      "FECHA_NACIMIENTO",
-      "TELEFONO_CONTACTO",
-      "DIRECCION_RESIDENCIA"
+      "SERIE_DISPOSITIVO",
+      "ID_CENTRO_EVENTOS",
+      "ID_MODELO_EQUIPO",
     ];
 
-    requiredFields.forEach(field => {
-      if (!formData[field] || formData[field].trim() === "") {
+    requiredFields.forEach((field) => {
+      if (
+        formData[field] === null ||
+        formData[field] === undefined ||
+        formData[field].toString().trim() === ""
+      ) {
         newErrors[field] = "Este campo es obligatorio";
       }
     });
-
-    if (
-      formData.CORREO_ELECTRONICO &&
-      !/^\S+@\S+\.\S+$/.test(formData.CORREO_ELECTRONICO)
-    ) {
-      newErrors.CORREO_ELECTRONICO = "Correo electrónico inválido";
-    }
-
-    if (
-      formData.TELEFONO_CONTACTO &&
-      !/^\d+$/.test(formData.TELEFONO_CONTACTO)
-    ) {
-      newErrors.TELEFONO_CONTACTO = "El teléfono debe tener solo números";
-    }
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -54,7 +40,7 @@ const editAdminModal = ({
         type={type}
         id={name}
         name={name}
-        value={formData[name]}
+        value={formData[name] ?? ""}
         onChange={onChange}
       />
       {errors[name] && <div className="edit-error">{errors[name]}</div>}
@@ -65,12 +51,12 @@ const editAdminModal = ({
     <div className="edit-modal-overlay">
       <div className="edit-modal-card">
         {!isLoading && (
-        <div className="edit-modal-header">
-          <h2>Modificar Administrador</h2>
-          <button className="edit-close-button" onClick={onClose}>
-            ×
-          </button>
-        </div>
+          <div className="edit-modal-header">
+            <h2>Modificar Equipo</h2>
+            <button className="edit-close-button" onClick={onClose}>
+              ×
+            </button>
+          </div>
         )}
 
         {isLoading ? (
@@ -80,15 +66,13 @@ const editAdminModal = ({
           </div>
         ) : (
           <div className="edit-modal-form">
-            {renderInput("Correo Electrónico", "CORREO_ELECTRONICO")}
-            {renderInput("Primer Nombre", "PRIMER_NOMBRE")}
-            {renderInput("Segundo Nombre", "SEGUNDO_NOMBRE")}
-            {renderInput("Primer Apellido", "PRIMER_APELLIDO")}
-            {renderInput("Segundo Apellido", "SEGUNDO_APELLIDO")}
-            {renderInput("Documento de Identidad", "DOCUMENTO_IDENTIDAD")}
-            {renderInput("Fecha de Nacimiento", "FECHA_NACIMIENTO")}
-            {renderInput("Teléfono", "TELEFONO_CONTACTO")}
-            {renderInput("Dirección de Residencia", "DIRECCION_RESIDENCIA")}
+            {renderInput("Serie del Dispositivo", "SERIE_DISPOSITIVO")}
+            {renderInput("Disponible", "DISPONIBLE", "number")}
+            {renderInput("Para Servicio", "PARA_SERVICIO", "number")}
+            {renderInput("ID Centro de Eventos", "ID_CENTRO_EVENTOS", "number")}
+            {renderInput("ID Sala", "ID_SALA", "number")}
+            {renderInput("ID Persona Responsable", "ID_PERSONA", "number")}
+            {renderInput("ID Modelo del Equipo", "ID_MODELO_EQUIPO", "number")}
 
             <button
               onClick={() => {
@@ -107,4 +91,4 @@ const editAdminModal = ({
   );
 };
 
-export default editAdminModal;
+export default EditEquipoModal;

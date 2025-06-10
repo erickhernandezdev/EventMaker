@@ -1,49 +1,34 @@
-import Modal from 'react-bootstrap/Modal';
-import { Button } from 'react-bootstrap';
-import "./ViewEquipoModal.css"
+import Modal from "react-bootstrap/Modal";
+import { Button } from "react-bootstrap";
+import "./ViewEquipoModal.css";
 
-function ViewAdminModal({ entity, onClose }) {
-    return (
-        <Modal show onHide={onClose} backdrop="static" keyboard={false}>
-            <Modal.Header closeButton>
-                <Modal.Title>Detalles del Administrador</Modal.Title>
-            </Modal.Header>
-            <Modal.Body>
-                <div className="admin-details">
-                    {/* Sección de información básica */}
-                    <div className="detail-section">
-                    <h5>Información Personal</h5>
-                    <p><strong>Nombre completo:</strong> {entity.PRIMER_NOMBRE} {entity.SEGUNDO_NOMBRE} {entity.PRIMER_APELLIDO} {entity.SEGUNDO_APELLIDO}</p>
-                    <p><strong>Documento de identidad:</strong> {entity.DOCUMENTO_IDENTIDAD}</p>
-                    <p><strong>Fecha de nacimiento:</strong> {new Date(entity.FECHA_NACIMIENTO).toLocaleDateString()}</p>
-                    </div>
+function ViewEquipoModal({ entity, onClose }) {
+  return (
+    <Modal show onHide={onClose} backdrop="static" keyboard={false}>
+      <Modal.Header closeButton>
+        <Modal.Title>Detalles del Equipo</Modal.Title>
+      </Modal.Header>
+      <Modal.Body>
+        <div className="equipo-details">
+          {/* Información básica */}
+          <div className="detail-section">
+            <h5>Información del Dispositivo</h5>
+            <p><strong>Serie del Dispositivo:</strong> {entity.SERIE_DISPOSITIVO}</p>
+            <p><strong>Para Servicio:</strong> {entity.PARA_SERVICIO ? "Sí" : "No"}</p>
+          </div>
 
-                    {/* Sección de contacto */}
-                    <div className="detail-section">
-                    <h5>Contacto</h5>
-                    <p><strong>Correo electrónico:</strong> {entity.CORREO_ELECTRONICO}</p>
-                    <p><strong>Teléfono:</strong> {entity.TELEFONO_CONTACTO}</p>
-                    <p><strong>Dirección:</strong> {entity.DIRECCION_RESIDENCIA}</p>
-                    </div>
-
-                    {/* Sección de cuenta */}
-                    <div className="detail-section">
-                    <h5>Información de Cuenta</h5>
-                    <p><strong>Estado:</strong> {entity.ESTADO === 'A' ? 'Activo' : 'Inactivo'}</p>
-                    <p><strong>Rol:</strong> {entity.ID_ROL_USUARIO === 'A' ? 'Administrador' : 'Otro'}</p>
-                    <p><strong>Fecha de registro:</strong> {new Date(entity.FECHA_REGISTRO).toLocaleString()}</p>
-                    </div>
-
-                    {/* Nota sobre la contraseña (seguridad) */}
-                    <div className="security-note">
-                    <small className="text-muted">
-                        La contraseña no se muestra por seguridad.
-                    </small>
-                    </div>
-                </div>
-            </Modal.Body>
-        </Modal>
-    );
+          {/* Relaciones con otras entidades */}
+          <div className="detail-section">
+            <h5>Ubicación y Asignaciones</h5>
+            <p><strong>Centro de Eventos:</strong> {entity.ID_CENTRO_EVENTOS ?? "No asignado"}</p>
+            <p><strong>Sala:</strong> {entity.ID_SALA ?? "No asignada"}</p>
+            <p><strong>Persona Responsable:</strong> {entity.ID_PERSONA ?? "No asignada"}</p>
+            <p><strong>Modelo de Equipo:</strong> {entity.ID_MODELO_EQUIPO ?? "No asignado"}</p>
+          </div>
+        </div>
+      </Modal.Body>
+    </Modal>
+  );
 }
 
-export default ViewAdminModal;
+export default ViewEquipoModal;

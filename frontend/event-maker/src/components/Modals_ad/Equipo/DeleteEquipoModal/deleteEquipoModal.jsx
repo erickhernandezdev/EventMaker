@@ -16,14 +16,14 @@ const DeleteCentroModal = ({ onClose, onConfirm, isLoading }) => {
         {isLoading ? (
           <div className="delete-loading-wrapper">
             <p className="delete-modal-message">
-              Eliminando el Administrador...
+              Eliminando el Equipo...
             </p>
             <Loading />
           </div>
         ) : (
           <>
             <p className="delete-modal-message">
-              ¿Seguro que desea eliminar el admin?
+              ¿Seguro que desea eliminar el equipo?
             </p>
             <div className="delete-modal-buttons">
               <Button variant="secondary" onClick={onClose}>
