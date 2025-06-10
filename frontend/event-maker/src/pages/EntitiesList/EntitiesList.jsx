@@ -78,6 +78,13 @@ import {
   updateEquiposTipo,
 } from "../../api/tipoEquipo.js";
 
+// Imports modelos de equipo físico
+import {
+  getAllModelosEquipo,
+  //insertModelosEquipo,
+  //deleteModelosEquipo,
+  //updateModelosEquipo,
+} from "../../api/modelosEquipo.js";
 
 // Import centro modals
 import EditCentroModal from "../../components/Modals_su/EditCentroModal/editCentroModal";
@@ -315,6 +322,19 @@ const EntitiesList = ({ entitie, title }) => {
     setEntities(mapped);
   };
 
+  // Tipo de equipo físico
+  const mapAndSetModelosEquipo = (data) => {
+    const mapped = data
+      .map((t) => ({
+        ...t,
+        id: t.ID_MODELO_EQUIPO,
+        name: t.NOMBRE,
+        brand: t.MARCA,
+        modele: t.MODELO,
+      }))
+    setEntities(mapped);
+  };
+
   // Carga inicial y recarga
   const fetchData = async () => {
     setLoading(true);
@@ -368,6 +388,13 @@ const EntitiesList = ({ entitie, title }) => {
           setEntities([]);
         } else {
           mapAndSetTipo(data);
+        }
+      } else if (entitie == "modelosEquipo") {
+        const data = await getAllModelosEquipo();
+        if (data.length === 0) {
+          setEntities([]);
+        } else {
+          mapAndSetModelosEquipo(data);
         }
       }
     } catch (error) {
