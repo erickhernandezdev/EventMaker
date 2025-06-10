@@ -27,3 +27,27 @@ export async function updateClient(idAdmin, newData) {
     const response = await axiosInstance.put(`/clients/${idAdmin}`, newData);
     return response.data;
 }
+
+
+// Funcion para la buscar clientes
+export const buscarClientes = async (q) => {
+    try {
+        console.log("DENTRO DE BUSCAR CLIENTES");
+        const response = await axiosInstance.get(`/clients/search?q=${encodeURIComponent(q)}`);
+        return response.data;
+    } catch (err) {
+        console.error("Error al buscar clientes:", err);
+        throw err;
+    }
+};
+
+// Función para filtrar los clientes.
+export const filtrarClientes = async (filtro) => {
+    try {
+        const response = await axiosInstance.get(`/clients/filter?status=${encodeURIComponent(filtro)}`);
+        return response.data;
+    } catch (err) {
+        console.error("Error al filtrar clientes:", err);
+        throw err;
+    }
+};

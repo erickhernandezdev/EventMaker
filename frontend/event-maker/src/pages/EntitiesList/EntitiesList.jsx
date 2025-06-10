@@ -46,10 +46,14 @@ import {
   filtrarSalas,
 } from "../../api/salas.js";
 
+
+// Imports clientes
 import {
   getAllClients,
   deleteClient,
-  updateClient
+  updateClient,
+  buscarClientes,
+  filtrarClientes
 } from "../../api/clients.js";
 
 // Imports Servicios
@@ -166,6 +170,15 @@ const EntitiesList = ({ entitie, title }) => {
     { value: 'ZA', label: 'Z-A' },
     { value: 'INACTIVOS', label: 'Inactivos' }
   ];
+
+  const filterOptionsClient = [
+    { value: 'AZ', label: 'A-Z Activos' },
+    { value: 'ZA', label: 'Z-A Activos' },
+    { value: 'INACTIVOS', label: 'A-Z Inactivos' },
+    { value: 'INACTIVOS_ZA', label: 'Z-A Inactivos' }
+  ];
+
+
 
   const [EditAdminFormData, setEditAdminFormData] = useState({
     CORREO_ELECTRONICO: "",
@@ -305,7 +318,6 @@ const EntitiesList = ({ entitie, title }) => {
         photo: imagenesTipo[idx % imagenesTipo.length],
         name: t.NOMBRE,
       }))
-      .sort((a, b) => a.ID_TIPO_EQUIPO - b.ID_TIPO_EQUIPO);
     setEntities(mapped);
   };
 
@@ -389,6 +401,9 @@ const EntitiesList = ({ entitie, title }) => {
       } else if (entitie === "tiposServicios") {
         const resultados = await buscarTiposServicios(query);
         mapAndSetTiposServicios(resultados);
+      } else if (entitie == "clientes") {
+        const resultados = await buscarClientes(query);
+        mapAndSetClients(resultados);
       } else if (entitie === "tipoEquipo") {
 
       } else if (entitie === "servicios") {
@@ -809,6 +824,25 @@ const EntitiesList = ({ entitie, title }) => {
     }
   };
 
+  // Funcion para procesar el filtrado para admin
+  const handleClientFilterChange = async (selectedOption) => {
+    setLoading(true);
+    setCurrentPage(1);
+
+    try {
+      const filterValue = selectedOption.value || selectedOption;
+      const data = await filtrarClientes(filterValue);
+      mapAndSetClients(data);
+    } catch (error) {
+      console.error("Error al filtrar:", error);
+      setToastMessage("Error al aplicar el filtro.");
+      setToastType("error");
+      setShowToast(true);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   // Funcion para procesar el filtrado para salas
   const handleSalaFilterChange = async (selectedOption) => {
     setLoading(true);
@@ -943,6 +977,9 @@ const EntitiesList = ({ entitie, title }) => {
         )}
         {entitie == "administradores" && (
           <DropdownFilter options={filterOptions} onSelect={handleAdminFilterChange} />
+        )}
+        {entitie == "clientes" && (
+          <DropdownFilter options={filterOptionsClient} onSelect={handleClientFilterChange} />
         )}
         {entitie == "salas" && (
           <DropdownFilter options={filterOptions} onSelect={handleSalaFilterChange} />

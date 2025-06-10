@@ -90,48 +90,26 @@ export async function updateTipoModel(idTipoEquipo, nuevosDatos) {
   // Se establece conexión con la base de datos
   const connection = await getConnection();
 
-  // Validar si se intenta usar un nombre ya empleado, por ejemplo "Computadora" que ya está en otro registro.
-  const checkQuery = `
-    SELECT COUNT(1) AS TOTAL 
-    FROM CENTRO_EVENTOS.TIPOS_EQUIPOS 
-    WHERE LOWER(NOMBRE) = LOWER(:nombre) AND ID_TIPO_EQUIPO != :id
-  `;
-  const checkResult = await connection.execute(checkQuery, {
-    nombre: nuevosDatos.NOMBRE,
-    id: idTipoEquipo,
-  });
-
-  const total = checkResult.rows[0].TOTAL;
-  if (total > 0) {
-    await connection.close();
-    throw new Error("Ya existe otro tipo de equipo con ese nombre.");
-  }
-
-  // Consulta SQL de actualización usando el ID del tipo de equipo
+  // Consulta SQL de actualización usando el ID del tipo de servicio
   const query = `
-    UPDATE CENTRO_EVENTOS.TIPOS_EQUIPOS
-    SET NOMBRE = :nombre,
-      DESCRIPCION = :descripcion,
-      ID_PERSONA = :idPersona
-    WHERE ID_TIPO_EQUIPO = :idTipoEquipo
+    UPDATE TIPOS_EQUIPOS
+    SET NOMBRE = :1, 
+    DESCRIPCION = :2,
+    ID_PERSONA = :3
+    WHERE ID_TIPO_EQUIPO = :4
   `;
 
   // Aquí pasamos los nuevos datos que se reciben desde el frontend
-  const params = [
-    nuevosDatos.NOMBRE,
-    nuevosDatos.DESCRIPCION,
-    nuevosDatos.ID_PERSONA,
-    idTipoEquipo
-  ];
+  const values = [nuevosDatos.NOMBRE, nuevosDatos.DESCRIPCION, nuevosDatos.ID_PERSONA, idTipoEquipo];
 
-  try {
-    await connection.execute(query, params);
-    return { message: "Tipo de equipo modificado correctamente" };
-  } catch (error) {
-    throw new Error("Error al actualizar tipo de equipo ");
-  } finally {
-    await connection.close();
-  }
+  // 'executeQuery' se encarga de enviar la consulta a la base de datos
+  await executeQuery(query, values);
+
+  // Se cierra la conexión con la base de datos
+  await connection.close();
+
+  // Retornamos un mensaje que indica que la actualización fue ejecutada
+  return { message: "Tipo de Equipo modificado correctamente." };
 }
 
 // Función que elimina un Tipo de equipo de la base de datos
