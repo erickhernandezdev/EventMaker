@@ -142,6 +142,15 @@ const EntitiesList = ({ entitie, title }) => {
     { value: 'INACTIVOS', label: 'Inactivos' }
   ];
 
+  const filterOptionsClient = [
+    { value: 'AZ', label: 'A-Z Activos' },
+    { value: 'ZA', label: 'Z-A Activos' },
+    { value: 'INACTIVOS', label: 'A-Z Inactivos' },
+    { value: 'INACTIVOS_ZA', label: 'Z-A Inactivos' }
+  ];
+
+
+
   const [EditAdminFormData, setEditAdminFormData] = useState({
     CORREO_ELECTRONICO: "",
     HASH_CONTRASENA: "",
@@ -804,7 +813,7 @@ const EntitiesList = ({ entitie, title }) => {
           <DropdownFilter options={filterOptions} onSelect={handleAdminFilterChange} />
         )}
         {entitie == "clientes" && (
-          <DropdownFilter options={filterOptions} onSelect={handleClientFilterChange} />
+          <DropdownFilter options={filterOptionsClient} onSelect={handleClientFilterChange} />
         )}
         {entitie == "salas" && (
           <DropdownFilter options={filterOptions} onSelect={handleSalaFilterChange} />
