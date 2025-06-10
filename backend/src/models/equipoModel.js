@@ -137,57 +137,46 @@ export async function addEquipoModel(datosEquipo) {
   }
 }
 
-// Función que actualiza un Admin en la base de datos
-export async function updateEquipoModel(idAdmin, nuevosDatos) {
+// Función que actualiza un equipo físico en la base de datos
+export async function updateEquipoModel(idEquipo, nuevosDatos) {
   // Se establece conexión con la base de datos
   const connection = await getConnection();
 
-  // Consulta SQL de actualización usando el ID del Admin
+  // Consulta SQL de actualización usando el ID del equipo
   const query = `
-    UPDATE PERSONAS
-    SET CORREO_ELECTRONICO = :1, 
-    PRIMER_NOMBRE = :2,
-    SEGUNDO_NOMBRE = :3,
-    PRIMER_APELLIDO = :4,
-    SEGUNDO_APELLIDO = :5,
-    DOCUMENTO_IDENTIDAD = :6,
-    FECHA_NACIMIENTO = :7,
-    TELEFONO_CONTACTO = :8,
-    DIRECCION_RESIDENCIA = :9,
-    FECHA_REGISTRO = :10,
-    ESTADO = :11,
-    ID_ROL_USUARIO = :12 
-    WHERE ID_PERSONA = :13
+    UPDATE EQUIPOS_FISICOS
+    SET
+      SERIE_DISPOSITIVO = :1,
+      DISPONIBLE = :2,
+      PARA_SERVICIO = :3,
+      ID_CENTRO_EVENTOS = :4,
+      ID_SALA = :5,
+      ID_PERSONA = :6,
+      ID_MODELO_EQUIPO = :7
+    WHERE ID_EQUIPO = :8
   `;
 
-  const fechaNacimiento = new Date(nuevosDatos.FECHA_NACIMIENTO);
-  const fechaRegistro = new Date(nuevosDatos.FECHA_REGISTRO);
-
-  // Aquí pasamos los nuevos datos que se reciben desde el frontend
-  const values= [
-    nuevosDatos.CORREO_ELECTRONICO,
-    nuevosDatos.PRIMER_NOMBRE,
-    nuevosDatos.SEGUNDO_NOMBRE,
-    nuevosDatos.PRIMER_APELLIDO,
-    nuevosDatos.SEGUNDO_APELLIDO,
-    nuevosDatos.DOCUMENTO_IDENTIDAD,
-    fechaNacimiento,
-    nuevosDatos.TELEFONO_CONTACTO,
-    nuevosDatos.DIRECCION_RESIDENCIA,
-    fechaRegistro,
-    nuevosDatos.ESTADO,
-    nuevosDatos.ID_ROL_USUARIO,
-    idAdmin,
+  // Valores que se pasan para actualizar
+  const values = [
+    nuevosDatos.SERIE_DISPOSITIVO,
+    nuevosDatos.DISPONIBLE,
+    nuevosDatos.PARA_SERVICIO,
+    nuevosDatos.ID_CENTRO_EVENTOS,
+    nuevosDatos.ID_SALA,
+    nuevosDatos.ID_PERSONA,
+    nuevosDatos.ID_MODELO_EQUIPO,
+    idEquipo,
   ];
 
-  // 'executeQuery' se encarga de enviar la consulta a la base de datos
-  await executeQuery(query, values);
+  try {
+    // Ejecutar la consulta
+    await executeQuery(query, values);
+  } finally {
+    // Cerrar conexión siempre
+    await connection.close();
+  }
 
-  // Se cierra la conexión con la base de datos
-  await connection.close();
-
-  // Retornamos un mensaje que indica que la actualización fue ejecutada
-  return { message: "Admin modificado correctamente" };
+  return { message: "Equipo físico modificado correctamente" };
 }
 
 // Función que elimina un Admin de la base de datos

@@ -13,8 +13,8 @@ const router = express.Router();
 
 router.get("/equipos", getEquiposController);
 router.post("/equipos", addEquipoController);
-router.put("/equipos/:idAdmin", updateEquipoController);
-router.delete("/equipos/:idAdmin", deleteEquipoController);
+router.put("/equipos/:idEquipo", updateEquipoController);
+router.delete("/equipos/:idEquipo", deleteEquipoController);
 // Busqueda
 // Ejemplo: GET /equipos/search?q=pedro
 router.get("/equipos/search", searchEquipoController);

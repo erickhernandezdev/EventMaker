@@ -596,8 +596,8 @@ const EntitiesList = ({entitie, title}) => {
   };
 
   const handleEditEquipoChange = (e) => {
-    setEditAdminFormData({
-      ...EditAdminFormData,
+    setEditEquipoFormData({
+      ...EditEquipoFormData,
       [e.target.name]: e.target.value,
     });
   };
@@ -697,7 +697,7 @@ const EntitiesList = ({entitie, title}) => {
   const handleEquipoEditSave = async () => {
     setIsModifyingEntity(true);
     try {
-      await updateAdmin(SelectedEntity.ID_EQUIPO_FISICO, EditEquipoFormData);
+      await updateEquipo(SelectedEntity.ID_EQUIPO_FISICO, EditEquipoFormData);
       setToastMessage("Equipo editado con éxito.");
       setToastType("success");
       setShowToast(true);
@@ -983,6 +983,7 @@ const EntitiesList = ({entitie, title}) => {
       {EditModalOpen && entitie === "equipo" && (
         <EditEquipoModal
           formData={EditEquipoFormData}
+          onChange={handleEditEquipoChange}
           onSave={handleEquipoEditSave}
           onClose={() => setEditModalOpen(false)}
           isLoading={isModifyingEntity}
