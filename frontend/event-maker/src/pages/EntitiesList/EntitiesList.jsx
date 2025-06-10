@@ -36,23 +36,29 @@ import {
   insertSala,
   deleteSala,
   updateSala,
+  buscarSalas,
+  filtrarSalas,
 } from "../../api/salas.js";
 
 import {
   getAllClients
 } from "../../api/clients.js";
 
-// Imports Tipos de Servicios
-import { getAllTiposServicios } from "../../api/tiposServicios";
-import { insertTiposServicios } from "../../api/tiposServicios";
-import { deleteTiposServicios } from "../../api/tiposServicios";
-import { updateTiposServicios } from "../../api/tiposServicios";
-
 // Imports Servicios
 import { getAllServicios } from "../../api/servicios.js";
 import { insertServicio } from "../../api/servicios.js";
 import { updateServicio } from "../../api/servicios.js";
 import { deleteServicio } from "../../api/servicios.js";
+
+// Imports Tipos de Servicios
+import {
+  getAllTiposServicios,
+  insertTiposServicios,
+  deleteTiposServicios,
+  updateTiposServicios,
+  buscarTiposServicios,
+  filtrarTiposServicios,
+} from "../../api/tiposServicios";
 
 // Import centro modals
 import EditCentroModal from "../../components/Modals_su/EditCentroModal/editCentroModal";
@@ -121,8 +127,8 @@ const EntitiesList = ({entitie, title}) => {
     DESCRIPCION: "",
   });
 
-  // Opciones del dropdown filter para admin
-  const adminOptions = [
+  // Opciones del dropdown filter
+  const filterOptions = [
     { value: 'AZ', label: 'A-Z' },
     { value: 'ZA', label: 'Z-A' },
     { value: 'INACTIVOS', label: 'Inactivos' }
@@ -232,6 +238,7 @@ const EntitiesList = ({entitie, title}) => {
     setEntities(mapped);
   };
 
+  // Mapeo para tipos de servicio sin sort.
   const mapAndSetTiposServicios = (data) => {
     const mapped = data
       .map((s, idx) => ({
@@ -320,6 +327,12 @@ const EntitiesList = ({entitie, title}) => {
       if (entitie === "administradores") {
         const resultados = await buscarAdministradores(query);
         mapAndSetAdmins(resultados);
+      } else if (entitie === "salas") {
+        const resultados = await buscarSalas(query);
+        mapAndSetSalas(resultados);
+      } else if (entitie === "tiposServicios") {
+        const resultados = await buscarTiposServicios(query);
+        mapAndSetTiposServicios(resultados);
       }
     } catch (error) {
       console.error("Error en búsqueda:", error);
@@ -473,7 +486,6 @@ const EntitiesList = ({entitie, title}) => {
         NOMBRE: entity.NOMBRE,
         DESCRIPCION: entity.DESCRIPCION,
         ID_PERSONA: 16,
-        IMAGEN_CARTA: entity.IMAGEN_CARTA,
       });
     } else if (entitie === "servicios") {
       setEditServicioFormData({
@@ -639,7 +651,7 @@ const EntitiesList = ({entitie, title}) => {
   };
 
   // Funcion para procesar el filtrado para admin
-  const handleFilterChange = async (selectedOption) => {
+  const handleAdminFilterChange = async (selectedOption) => {
     setLoading(true);
     setCurrentPage(1);
 
@@ -647,6 +659,44 @@ const EntitiesList = ({entitie, title}) => {
       const filterValue = selectedOption.value || selectedOption;
       const data = await filtrarAdministradores(filterValue);
       mapAndSetAdmins(data);
+    } catch (error) {
+      console.error("Error al filtrar:", error);
+      setToastMessage("Error al aplicar el filtro.");
+      setToastType("error");
+      setShowToast(true);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Funcion para procesar el filtrado para salas
+  const handleSalaFilterChange = async (selectedOption) => {
+    setLoading(true);
+    setCurrentPage(1);
+
+    try {
+      const filterValue = selectedOption.value || selectedOption;
+      const data = await filtrarSalas(filterValue);
+      mapAndSetSalas(data);
+    } catch (error) {
+      console.error("Error al filtrar:", error);
+      setToastMessage("Error al aplicar el filtro.");
+      setToastType("error");
+      setShowToast(true);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Funcion para procesar el filtrado para tipos de servicios
+  const handleTipoServicioFilterChange = async (selectedOption) => {
+    setLoading(true);
+    setCurrentPage(1);
+
+    try {
+      const filterValue = selectedOption.value || selectedOption;
+      const data = await filtrarTiposServicios(filterValue);
+      mapAndSetTiposServicios(data);
     } catch (error) {
       console.error("Error al filtrar:", error);
       setToastMessage("Error al aplicar el filtro.");
@@ -699,8 +749,19 @@ const EntitiesList = ({entitie, title}) => {
             Agregar
           </button>
         )}
-        <DropdownFilter options={adminOptions} onSelect={handleFilterChange} />
-        <SearchBar onSearch={handleSearch} placeholder={`Buscar ${entitie}...`} />
+        {entitie == "administradores" && (
+          <DropdownFilter options={filterOptions} onSelect={handleAdminFilterChange} />
+        )}
+        {entitie == "salas" && (
+          <DropdownFilter options={filterOptions} onSelect={handleSalaFilterChange} />
+        )}
+        {entitie == "tiposServicios" && (
+          <DropdownFilter options={filterOptions} onSelect={handleTipoServicioFilterChange} />
+        )}
+        {entitie != "tiposServicios" ? (
+          <SearchBar onSearch={handleSearch} placeholder={`Buscar ${entitie}...`} />
+        ) : (<SearchBar onSearch={handleSearch} placeholder={`Buscar tipo de servicio...`} />)}
+
       </div>
 
       {loading ? (
