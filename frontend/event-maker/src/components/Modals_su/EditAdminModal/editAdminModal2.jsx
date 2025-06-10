@@ -3,7 +3,7 @@ import { Modal, Button, Form } from "react-bootstrap";
 import { useForm } from "react-hook-form";
 import "./editAdminModal.css";
 import Loading from "../../Loading/Loading";
-import { formatDateFromStr, formatDateAPI } from '../../Utilities/Utilities.jsx'
+import { formatDateFromStr } from '../../Utilities/Utilities.jsx'
 
 const EditAdminModal = ({ formData, onClose, onSave, isLoading }) => {
   const {
@@ -28,7 +28,7 @@ const EditAdminModal = ({ formData, onClose, onSave, isLoading }) => {
     const updatedData = {
       ...formData, // mantiene los campos no incluidos en el form
       ...data, // campos editados desde el formulario
-      FECHA_NACIMIENTO: formatDateAPI(data.FECHA_NACIMIENTO),
+      FECHA_NACIMIENTO: data.FECHA_NACIMIENTO,
     };
     onSave(updatedData);
   };
