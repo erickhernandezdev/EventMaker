@@ -8,6 +8,7 @@ import ToastMessage from '../ToastMessage/ToastMessage.jsx';
 import FormField from '../FormField/FormField.jsx';
 import Loading from '../Loading/Loading.jsx';
 import './Profile.css';
+import './EditProfile.css'
 
 function EditProfile() {
   const {
@@ -125,7 +126,7 @@ function EditProfile() {
   };
 
   return (
-    <Container className="w-80 p-4 bg-light rounded shadow-sm mt-3 mb-5">
+    <Container className="p-4 bg-light rounded shadow-sm mt-3 mb-5">
       <Form onSubmit={handleSubmit(onSubmit)} noValidate className='transparent-box'>
         <div className="d-flex align-items-center justify-content-between mb-3">
           {/* Titulo */}
@@ -287,15 +288,28 @@ function EditProfile() {
             isEditMode={isEditMode}
           />
 
-          <div className="d-flex flex-column flex-sm-row justify-content-between gap-3 gap-sm-5">
-            <Button variant="primary" type="submit" disabled={loading} hidden={!isEditMode} className="w-100 ">
+          <div className="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3 gap-sm-5">
+            <Button
+              variant="primary btn-ed-primary"
+              type="submit"
+              disabled={loading}
+              hidden={!isEditMode}
+              className="w-75 w-sm-100 mx-auto mx-sm-0"
+            >
               {loading ? "Actualizando..." : "Actualizar perfil"}
             </Button>
-            <Button variant="secondary" type="button" disabled={loading} hidden={!isEditMode} className="w-100"
-              onClick={handleCancelClick}>
+            <Button
+              variant="secondary btn-ed-secondary"
+              type="button"
+              disabled={loading}
+              hidden={!isEditMode}
+              onClick={handleCancelClick}
+              className="w-75 w-sm-100 mx-auto mx-sm-0"
+            >
               Cancelar
             </Button>
           </div>
+
         </div>
         {/* "Spinner Inferior" */}
         <Loading visible={loading && isEditMode} />
