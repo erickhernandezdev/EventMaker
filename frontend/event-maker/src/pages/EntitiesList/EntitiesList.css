@@ -1,5 +1,6 @@
 .entity-list-container {
-  max-width: 800px;
+  max-width: 1200px;
+  width: 100%;
   margin: 0 auto;
   margin-top: 10px;
   border-radius: 8px;
@@ -25,7 +26,7 @@
   border-radius: 4px;
   padding: 3px;
   margin-top: 3px;
-  font-size: 14px;
+  font-size: 16px;
   cursor: pointer;
   transition: background-color 0.2s ease;
 }

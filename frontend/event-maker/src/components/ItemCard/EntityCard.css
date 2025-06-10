@@ -5,10 +5,10 @@
   border-radius: 8px;
   background-color: #fff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  margin-bottom: 10px;
+  margin-bottom: 20px;
   transition: box-shadow 0.3s ease;
   overflow: hidden;
-  height: 110px;
+  height: 125px;
 }
 
 .entity-item:hover {
@@ -16,9 +16,9 @@
 }
 
 .entity-photo {
-  width: 110px;
+  width: 180px;
   height: 100%;
-  margin-right: 0;
+  margin-right: 10px;
   overflow: hidden;
   flex-shrink: 0;
 }
@@ -38,7 +38,7 @@
 }
 
 .entity-name {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 500;
   margin: 0 0 5px 0;
   color: #000000;
@@ -47,15 +47,15 @@
 
 .entity-id,
 .entity-email {
-  font-size: 14px;
+  font-size: 15px;
   margin: 3px 0;
   color: #666;
 }
 
 .entity-actions {
   display: flex;
-  gap: 15px;
-  padding-right: 15px;
+  gap: 20px;
+  padding-right: 40px;
   align-items: center;
 }
 
@@ -64,7 +64,7 @@
 .btn-delete {
   padding: 6px 12px;
   border-radius: 4px;
-  font-size: 14px;
+  font-size: 16px;
   cursor: pointer;
   transition: background-color 0.2s ease;
   background-color: #F8F9FA;

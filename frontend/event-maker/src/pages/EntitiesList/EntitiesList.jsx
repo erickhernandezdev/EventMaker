@@ -105,10 +105,7 @@ const imagenesAdministradores = [adminImage1, adminImage2];
 // Imágenes de las salas
 const imagenesSalas = [SalaImage1, SalaImage2];
 
-const EntitiesList = () => {
-  // Extrae el parámetro entitie de la URL
-  const { entitie } = useParams();
-
+const EntitiesList = ({entitie, title}) => {
   // Estado para almacenar los datos de las entidades
   const [entities, setEntities] = useState([]);
 
@@ -192,14 +189,6 @@ const EntitiesList = () => {
   const [showToast, setShowToast] = useState(false);
   const [toastMessage, setToastMessage] = useState("");
   const [toastType, setToastType] = useState("success");
-
-  // Título dinámico basado en la ruta
-  var title = entitie
-    ? entitie.charAt(0).toUpperCase() + entitie.slice(1)
-    : "Entidad";
-  if (entitie == "tiposServicios") {
-    title = "Tipos de Servicio";
-  }
 
   // -----------------------------
   // Funciones de mapeo de datos
@@ -753,7 +742,7 @@ const EntitiesList = () => {
 
   return (
     <div className="entity-list-container">
-      <div className="entity-list-header mt-4 mb-3">
+      <div className="entity-list-header mt-4 mb-4">
         <h2>{title}</h2>
         {entitie !== "clientes" && (
           <button className="btn-add" onClick={() => setAddModalOpen(true)}>
