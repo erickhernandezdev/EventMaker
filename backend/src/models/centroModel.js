@@ -65,7 +65,7 @@ export async function updateCentroModel(idCentro, nuevosDatos) {
   `;
 
   // Aquí pasamos los nuevos datos que se reciben desde el frontend
-  const values = [nuevosDatos.NOMBRE, nuevosDatos.DESCRIPCION, idCentro];
+  const values = [nuevosDatos.nombre, nuevosDatos.descripcion, idCentro];
 
   // 'executeQuery' se encarga de enviar la consulta a la base de datos
   await executeQuery(query, values);
