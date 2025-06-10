@@ -22,7 +22,7 @@ const EditServicioModal = ({ formData, onClose, onSave, isLoading }) => {
     <Modal show onHide={onClose} backdrop="static" keyboard={false} centered>
       {!isLoading && (
         <Modal.Header closeButton className="ed-ce-modal-header">
-          <Modal.Title>Editar Centro</Modal.Title>
+          <Modal.Title>Editar Servicio</Modal.Title>
         </Modal.Header>
       )}
       <Form

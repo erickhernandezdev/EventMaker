@@ -1028,7 +1028,7 @@ const EntitiesList = ({ entitie, title }) => {
       {DeleteModalOpen && entitie === "servicios" && (
         <DeleteServicioModal
           onClose={() => setDeleteModalOpen(false)}
-          onConfirm={handleTipoDeleteConfirm}
+          onConfirm={handleDeleteConfirm}
           isLoading={isModifyingEntity}
         />
       )}
@@ -1045,6 +1045,14 @@ const EntitiesList = ({ entitie, title }) => {
         <AddSalaModal
           onClose={() => setAddModalOpen(false)}
           onCreate={handleCrearSala}
+          isLoading={isModifyingEntity}
+        />
+      )}
+
+      {AddModalOpen && entitie === "servicios" && (
+        <AddServicioModal
+          onClose={() => setAddModalOpen(false)}
+          onCreate={handleCrearServicio}
           isLoading={isModifyingEntity}
         />
       )}
