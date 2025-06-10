@@ -65,12 +65,16 @@ const editAdminModal = ({
     <div className="edit-modal-overlay">
       <div className="edit-modal-card">
         {!isLoading && (
-        <div className="edit-modal-header">
-          <h2>Modificar Administrador</h2>
-          <button className="edit-close-button" onClick={onClose}>
-            ×
-          </button>
-        </div>
+          <div className="edit-modal-header">
+            <h2>
+              {formData['ID_ROL_USUARIO'] === 'A'
+                ? 'Modificar Administrador' :
+                'Modificar Cliente'}
+            </h2>
+            <button className="edit-close-button" onClick={onClose}>
+              ×
+            </button>
+          </div>
         )}
 
         {isLoading ? (
