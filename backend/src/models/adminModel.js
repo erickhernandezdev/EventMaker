@@ -27,41 +27,29 @@ export async function getAdminsModel() {
 }
 
 // Función que busca administradores por nombre, apellido o correo
+// Se comunica con una función PL/SQL en un paquete Oracle (PKG_ADMINISTRADORES.BUSCAR_ADMINISTRADORES)
 export async function searchAdminsModel(q) {
-  const connection = await getConnection();
+  const connection = await getConnection(); // Obtiene la conexión a la base de datos
 
-  const plsql = `
-    DECLARE
-      c_result SYS_REFCURSOR;
-    BEGIN
-      OPEN c_result FOR
-        SELECT *
-        FROM PERSONAS
-        WHERE ID_ROL_USUARIO = 'A'
-          AND (
-            LOWER(PRIMER_NOMBRE)       LIKE '%' || :q || '%'
-            OR LOWER(PRIMER_APELLIDO)  LIKE '%' || :q || '%'
-            OR LOWER(CORREO_ELECTRONICO) LIKE '%' || :q || '%'
-          )
-        ORDER BY ID_PERSONA;
-
-      :cursor := c_result;
-    END;
-  `;
-
+  // Parámetros que serán enviados al procedimiento PL/SQL
   const binds = {
     q,
-    cursor: { type: oracledb.CURSOR, dir: oracledb.BIND_OUT }
+    cursor: { type: oracledb.CURSOR, dir: oracledb.BIND_OUT } // Cursor de salida. Contendrá los resultados
   };
 
   try {
-    const result = await connection.execute(plsql, binds, { outFormat: oracledb.OUT_FORMAT_OBJECT });
+    const result = await connection.execute(
+      `BEGIN PKG_ADMINISTRADORES.BUSCAR_ADMINISTRADORES(:q, :cursor); END;`,
+      binds,
+      { outFormat: oracledb.OUT_FORMAT_OBJECT }
+    );
 
+    // Procesa el cursor para obtener todas las filas
     const resultSet = result.outBinds.cursor;
     const rows = await resultSet.getRows();
     await resultSet.close();
 
-    return rows;
+    return rows; // Devuelve un array de objetos con los administradores encontrados
   } catch (err) {
     console.error("Error en PL/SQL:", err);
     throw new Error("Error al ejecutar bloque PL/SQL.");
@@ -70,63 +58,31 @@ export async function searchAdminsModel(q) {
   }
 }
 
-// Funcion que filtra segun el estado recibido como parametro. El manejo de parametros y el filtrado como tal sera realizado en PL/SQL.
+// Funcion que filtra segun el estado recibido como parametro. Utiliza un procedimiento PL/SQL.
 export async function searchAdminsByFilterModel(filtro) {
-    // --- 
-  console.log(`[Modelo] Filtro recibido para la consulta: '${filtro}'`);
 
   const connection = await getConnection();
 
+  // Parámetros que se envían al procedimiento PL/SQL
   const binds = {
     filtro,
-    result: { type: oracledb.CURSOR, dir: oracledb.BIND_OUT },
+    result: { type: oracledb.CURSOR, dir: oracledb.BIND_OUT } // Cursor de salida con los resultados
   };
 
-  const plsql = `
-    DECLARE
-      sql_query CLOB;
-    BEGIN
-      IF :filtro = 'AZ' THEN
-        OPEN :result FOR
-          SELECT * FROM PERSONAS
-          WHERE ID_ROL_USUARIO = 'A'
-            AND ESTADO = 'A'
-          ORDER BY PRIMER_NOMBRE ASC;
-
-      ELSIF :filtro = 'ZA' THEN
-        OPEN :result FOR
-          SELECT * FROM PERSONAS
-          WHERE ID_ROL_USUARIO = 'A'
-            AND ESTADO = 'A'
-          ORDER BY PRIMER_NOMBRE DESC;
-
-      ELSIF :filtro = 'INACTIVOS' THEN
-        OPEN :result FOR
-          SELECT * FROM PERSONAS
-          WHERE ID_ROL_USUARIO = 'A'
-            AND ESTADO = 'I'
-          ORDER BY PRIMER_NOMBRE ASC;
-
-      ELSE
-        -- Si el filtro no es válido, retornar vacía
-        OPEN :result FOR SELECT * FROM PERSONAS WHERE 1 = 0;
-      END IF;
-    END;
-  `;
-
   try {
-    const result = await connection.execute(plsql, binds, {
-      outFormat: oracledb.OUT_FORMAT_OBJECT,
-    });
+    // llamada al procedimiento del paquete Oracle
+    const result = await connection.execute(
+      `BEGIN PKG_ADMINISTRADORES.FILTRAR_ADMINISTRADORES(:filtro, :result); END;`,
+      binds,
+      { outFormat: oracledb.OUT_FORMAT_OBJECT }
+    );
 
+    // Procesamos los resultados del cursor
     const resultSet = result.outBinds.result;
     const rows = await resultSet.getRows();
-
-        // --- 
-    console.log(`[Modelo] La consulta PL/SQL para el filtro '${filtro}' devolvió ${rows.length} filas.`);
-
     await resultSet.close();
-    return rows;
+
+    return rows; // Devuelve la lista de administradores
   } catch (error) {
     console.error("Error al ejecutar PL/SQL para filtro:", error);
     throw new Error("Error al filtrar administradores modelo.");
@@ -134,7 +90,6 @@ export async function searchAdminsByFilterModel(filtro) {
     await connection.close();
   }
 }
-
 
 // Función que agrega un nuevo Admin a la base de datos
 export async function addAdminModel(datosAdmin) {
