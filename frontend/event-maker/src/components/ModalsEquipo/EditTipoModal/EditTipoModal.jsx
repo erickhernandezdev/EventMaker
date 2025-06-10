@@ -1,35 +1,31 @@
-import Modal from 'react-bootstrap/Modal';
+import React from "react";
+import { Modal, Button, Form } from "react-bootstrap";
 import { useForm } from "react-hook-form";
-import { Form, FormGroup, Button } from "react-bootstrap";
-import "./EditTipoModal.css";
+import "../../Modals_ad/ServiciosModals/EditServicioModal/EditServicioModal.css";
 import Loading from "../../Loading/Loading";
 
-const editTipoEquipoModal = ({
-  formData,
-  onClose,
-  onSave,
-  isLoading,
-}) => {
+const EditTipoModal = ({ formData, onClose, onSave, isLoading }) => {
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitted },
   } = useForm({
     defaultValues: {
-      nombre: formData.NOMBRE,
-      descripcion: formData.DESCRIPCION,
+      NOMBRE: formData.NOMBRE,
+      DESCRIPCION: formData.DESCRIPCION,
+      ID_PERSONA: formData.ID_PERSONA,
     },
   });
 
   // REGEX PARA VALIDAR FIELDS
-  const name_regex = /^[a-zA-Z0-9 ,._\/]{5,20}$/;
-  const desc_regex = /^[a-zA-Z0-9 ,._\/]{3,50}$/;
+  const name_regex = /^[a-zA-Z0-9 ,._\/]{4,20}$/;
+  const desc_regex = /^[a-zA-Z0-9 ,._\/]{15,50}$/;
 
   return (
     <Modal show onHide={onClose} backdrop="static" keyboard={false} centered>
       {!isLoading && (
-        <Modal.Header closeButton>
-          <Modal.Title>Editar tipo de equipo</Modal.Title>
+        <Modal.Header closeButton className="ed-ce-modal-header">
+          <Modal.Title>Editar Tipo Servicio</Modal.Title>
         </Modal.Header>
       )}
       <Form
@@ -38,69 +34,77 @@ const editTipoEquipoModal = ({
         noValidate
       >
         {isLoading ? (
-          <div className="delete-loading-wrapper">
-            <p className="add-modal-message">
-              Editando tipo de equipo...
-            </p>
-            <Loading />
-          </div>
+          <Modal.Body className="ed-ce-modal-body">
+            <div className="delete-loading-wrapper">
+              <p className="add-modal-message">Editando tipo servicio...</p>
+              <Loading />
+            </div>
+          </Modal.Body>
         ) : (
           <Modal.Body className="ed-ce-modal-body">
-            {/* NOMBRE */}
-            <FormGroup>
-              <Form.Label>Nombre</Form.Label>
+            <Form.Group controlId="nombre" className="ed-ce-form-group">
+              <Form.Label className="fs-6">Nombre</Form.Label>
               <Form.Control
                 type="text"
-                id="nombre"
+                placeholder="Ingrese el nombre del tipo de servicio"
                 {...register("NOMBRE", {
-                  required: "El nombre es obligatorio",
+                  required: "Se requiere un nombre.",
                   pattern: {
                     value: name_regex,
-                    message: "Debe tener entre 5 y 20 caracteres alfanuméricos."
+                    message:
+                      "Debe tener entre 8 y 20 caracteres alfanuméricos.",
                   },
                 })}
-                isInvalid={isSubmitted && !!errors.NOMBRE}
+                isInvalid={isSubmitted && !!errors.nombre}
               />
-              {errors.NOMBRE && (
-                <Form.Text className="text-danger">{errors.NOMBRE.message}</Form.Text>
+              {isSubmitted && errors.nombre && (
+                <Form.Text className="text-danger">
+                  {errors.nombre.message}
+                </Form.Text>
               )}
-            </FormGroup>
+            </Form.Group>
 
-
-            {/* DESCRIPCION */}
-            <FormGroup>
-              <Form.Label>Descripcion</Form.Label>
+            <Form.Group controlId="descripcion" className="ed-ce-form-group">
+              <Form.Label className="fs-6">Descripción</Form.Label>
               <Form.Control
-                type="text"
-                id="descripcion"
+                as="textarea"
+                rows={3}
+                placeholder="Ingrese la descripcion del tipo de servicio"
                 {...register("DESCRIPCION", {
-                  required: "La descripcion es obligatoria",
-                  pattern: {
+                  required: "Se requiere una descripcion.",
+                  minLength: {
                     value: desc_regex,
-                    message: "Debe tener entre 3 y 50 caracteres alfanuméricos."
+                    message: "Debe tener al menos 10 caracteres.",
                   },
                 })}
-                isInvalid={isSubmitted && !!errors.DESCRIPCION}
+                isInvalid={isSubmitted && !!errors.descripcion}
               />
-              {errors.DESCRIPCION && (
-                <Form.Text className="text-danger">{errors.DESCRIPCION.message}</Form.Text>
+              {isSubmitted && errors.descripcion && (
+                <Form.Text className="text-danger">
+                  {errors.descripcion.message}
+                </Form.Text>
               )}
-            </FormGroup>
+            </Form.Group>
+
           </Modal.Body>
         )}
+
         {!isLoading && (
-          <Modal.Footer className="ag-ce-modal-buttons">
-            <Button variant="ag-ce-secondary" onClick={onClose}>
+          <Modal.Footer className="ed-ce-modal-buttons">
+            <Button variant="ed-ce-secondary" onClick={onClose}>
               Cancelar
             </Button>
-            <Button variant="ag-ce-primary" onClick={() => document.querySelector('form')?.requestSubmit()}>
+            <Button
+              variant="ed-ce-primary"
+              onClick={() => document.querySelector("form").requestSubmit()}
+            >
               Editar
             </Button>
           </Modal.Footer>
         )}
       </Form>
-    </Modal >
+    </Modal>
   );
 };
 
-export default editTipoEquipoModal;
+export default EditTipoModal;

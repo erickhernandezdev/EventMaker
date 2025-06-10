@@ -117,12 +117,12 @@ export async function updateTipoModel(idTipoEquipo, nuevosDatos) {
   `;
 
   // Aquí pasamos los nuevos datos que se reciben desde el frontend
-  const params = {
-    nombre: nuevosDatos.NOMBRE,
-    descripcion: nuevosDatos.DESCRIPCION,
-    idPersona: nuevosDatos.ID_PERSONA,
-    idTipoEquipo: idTipoEquipo,
-  };
+  const params = [
+    nuevosDatos.NOMBRE,
+    nuevosDatos.DESCRIPCION,
+    nuevosDatos.ID_PERSONA,
+    idTipoEquipo
+  ];
 
   try {
     await connection.execute(query, params);

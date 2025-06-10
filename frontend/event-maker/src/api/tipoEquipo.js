@@ -23,10 +23,10 @@ export async function insertEquiposTipo(datosEquiposTipo) {
 }
 
 // Función que actualiza los datos de un tipo de equipo físico en la base
-export async function updateEquiposTipo(idTipoEquipo, nuevosDatosTipo) {
+export async function updateEquiposTipo(idTipoEquipo, nuevosDatos) {
   console.log("Solicitud recibida:");
   // Solicitud PUT al endpoint `/tipoEquipo` del backend
-  const response = await axiosInstance.put(`/tipoEquipo/${idTipoEquipo}`, nuevosDatosTipo);
+  const response = await axiosInstance.put(`/tipoEquipo/${idTipoEquipo}`, nuevosDatos);
   // Se retornan los datos devueltos por el backend
   return response.data;
 }

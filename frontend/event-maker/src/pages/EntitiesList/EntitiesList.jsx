@@ -712,10 +712,10 @@ const EntitiesList = ({ entitie, title }) => {
     }
   };
 
-  const handleTipoEditSave = async () => {
+  const handleTipoEditSave = async (nuevosDatos) => {
     setIsModifyingEntity(true);
     try {
-      await updateEquiposTipo(SelectedEntity.ID_TIPO_EQUIPO, EditTipoEquipoFormData);
+      await updateEquiposTipo(SelectedEntity.ID_TIPO_EQUIPO, nuevosDatos);
       setToastMessage("Tipo de equipo editado con éxito.");
       setToastType("success");
       setShowToast(true);
@@ -830,6 +830,22 @@ const EntitiesList = ({ entitie, title }) => {
 
   // Función para manejar la confirmación de eliminación de Salas
   const handleSalaDeleteConfirm = async () => {
+    setIsModifyingEntity(true);
+    try {
+      await deleteSala(SelectedEntity.ID_SALA);
+      setIsModifyingEntity(false);
+      setDeleteModalOpen(false);
+      setToastMessage("Sala eliminado con éxito.");
+      setToastType("success");
+      setShowToast(true);
+      fetchData();
+    } catch (error) {
+      console.error("Error al eliminar sala:", error);
+      setIsModifyingEntity(false);
+    }
+  };
+
+  const handleTipoDeleteConfirm = async () => {
     setIsModifyingEntity(true);
     try {
       await deleteSala(SelectedEntity.ID_SALA);
@@ -980,7 +996,6 @@ const EntitiesList = ({ entitie, title }) => {
       {EditModalOpen && entitie === "tipoEquipo" && (
         <EditTipoModal
           formData={EditTipoEquipoFormData}
-          onChange={handleEditTipoChange}
           onSave={handleTipoEditSave}
           onClose={() => setEditModalOpen(false)}
           isLoading={isModifyingEntity}
@@ -1013,7 +1028,7 @@ const EntitiesList = ({ entitie, title }) => {
       {DeleteModalOpen && entitie === "servicios" && (
         <DeleteServicioModal
           onClose={() => setDeleteModalOpen(false)}
-          onConfirm={handleDeleteConfirm}
+          onConfirm={handleTipoDeleteConfirm}
           isLoading={isModifyingEntity}
         />
       )}
