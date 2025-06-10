@@ -1,12 +1,11 @@
 import Modal from 'react-bootstrap/Modal';
-import { Button } from 'react-bootstrap';
-import "../../Modals_su/view_modal/view_modal.css"
+import "../../../Modals_su/view_modal/view_modal.css"
 
-function ViewModal({ entity, onClose }) {
+function ViewSalaModal({ entity, onClose }) {
     return (
-        <Modal show onHide={onClose} backdrop="static" keyboard={false}>
+        <Modal show onHide={onClose} backdrop="static" keyboard={false} centered>
             <Modal.Header closeButton>
-                <Modal.Title>Detalles de "{entity.name}"</Modal.Title>
+                <Modal.Title>Detalles de la Sala</Modal.Title>
             </Modal.Header>
             <Modal.Body>
                 <p><strong>Nombre:</strong> {entity.NOMBRE}</p>
@@ -21,4 +20,4 @@ function ViewModal({ entity, onClose }) {
     );
 }
 
-export default ViewModal;
+export default ViewSalaModal;

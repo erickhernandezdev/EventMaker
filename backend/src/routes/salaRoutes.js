@@ -4,6 +4,8 @@ import {
     addSalaController,
     updateSalaController,
     deleteSalaController,
+    searchSalaController,
+    searchSalaControllerByFilter,
 } from "../controllers/salaController.js";
 
 const router = express.Router();
@@ -16,5 +18,10 @@ router.post("/salas", addSalaController);
 router.put("/salas/:idSala", updateSalaController);
 // Cuando la ruta /salas/:id sea solicitada con delete, se ejecutará la función 'deleteSala' de controller
 router.delete("/salas/:idSala", deleteSalaController);
+// Ejemplo: GET /salas/search?q=pedro
+router.get("/salas/search", searchSalaController);
+// Filtrado
+// GET /salas/filter?status=A
+router.get("/salas/filter", searchSalaControllerByFilter);
 
 export default router;

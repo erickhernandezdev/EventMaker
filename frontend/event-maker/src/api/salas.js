@@ -40,3 +40,25 @@ export async function deleteSala(idSala) {
     // Se retornan los datos devueltos por el backend
     return response.data;
 }
+
+// Funcion para busqueda de salas.
+export const buscarSalas = async (q) => {
+    try {
+        const response = await axiosInstance.get(`/salas/search?q=${encodeURIComponent(q)}`);
+        return response.data;
+    } catch (err) {
+        console.error("Error al buscar salas:", err);
+        throw err;
+    }
+};
+
+// Funcion para filtrar las salas.
+export const filtrarSalas = async (filtro) => {
+    try {
+        const response = await axiosInstance.get(`/salas/filter?status=${encodeURIComponent(filtro)}`);
+        return response.data;
+    } catch (err) {
+        console.error("Error al filtrar salas:", err);
+        throw err;
+    }
+};
