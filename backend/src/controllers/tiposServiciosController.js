@@ -2,7 +2,8 @@ import { getTiposServiciosModel } from "../models/tiposServiciosModel.js";
 import { addTiposServiciosModel } from "../models/tiposServiciosModel.js";
 import { updateTiposServiciosModel } from "../models/tiposServiciosModel.js";
 import { deleteTiposServiciosModel } from "../models/tiposServiciosModel.js";
-
+import { searchTiposServiciosModel } from "../models/tiposServiciosModel.js";
+import { searchTiposServiciosByFilterModel } from "../models/tiposServiciosModel.js";
 // Se encarga de obtener todas los tipos de servicios de la base de datos
 export const getTiposServiciosController = async (req, res) => {
     try {
@@ -68,19 +69,19 @@ export const deleteTiposServiciosController = async (req, res) => {
 };
 
 // Controlador para búsqueda
-export async function searchSalaController(req, res) {
+export async function searchTiposServiciosController(req, res) {
     const q = (req.query.q || "").toLowerCase();
     try {
-        const resultados = await searchSalasModel(q);
+        const resultados = await searchTiposServiciosModel(q);
         res.json(resultados);
     } catch (error) {
-        console.error("Error en searchSalaController:", error);
+        console.error("Error en searchTiposServiciosController:", error);
         res.status(500).json({ error: "Error en la busqueda." });
     }
 }
 
 // Controlador para el filtrado
-export const searchSalaControllerByFilter = async (req, res) => {
+export const searchTiposServiciosControllerByFilter = async (req, res) => {
     try {
         const estado = req.query.status;
 
@@ -92,7 +93,7 @@ export const searchSalaControllerByFilter = async (req, res) => {
         }
         console.log("From Controller", estado);
 
-        const resultado = await searchSalasByFilterModel(estado);
+        const resultado = await searchTiposServiciosByFilterModel(estado);
 
         ////
         console.log(`[Controlador] Resultado recibido del modelo: ${resultado.length} filas.`);
@@ -100,6 +101,6 @@ export const searchSalaControllerByFilter = async (req, res) => {
         res.json(resultado);
     } catch (error) {
         console.error("Error en el controlador de filtrado:", error);
-        res.status(500).json({ error: "Error al filtrar salas controlador." });
+        res.status(500).json({ error: "Error al filtrar tipo servicio controlador." });
     }
 };
