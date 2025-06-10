@@ -18,14 +18,14 @@ const EditTipoModal = ({ formData, onClose, onSave, isLoading }) => {
   });
 
   // REGEX PARA VALIDAR FIELDS
-  const name_regex = /^[a-zA-Z0-9 ,._\/]{4,20}$/;
-  const desc_regex = /^[a-zA-Z0-9 ,._\/]{15,50}$/;
+  const name_regex = /^[a-zA-Z0-9 ,._\/]{8,20}$/;
+  const desc_regex = /^[a-zA-Z0-9 ,._\/]{8,50}$/;
 
   return (
     <Modal show onHide={onClose} backdrop="static" keyboard={false} centered>
       {!isLoading && (
         <Modal.Header closeButton className="ed-ce-modal-header">
-          <Modal.Title>Editar Tipo Servicio</Modal.Title>
+          <Modal.Title>Modificar tipo de equipo</Modal.Title>
         </Modal.Header>
       )}
       <Form
@@ -36,17 +36,17 @@ const EditTipoModal = ({ formData, onClose, onSave, isLoading }) => {
         {isLoading ? (
           <Modal.Body className="ed-ce-modal-body">
             <div className="delete-loading-wrapper">
-              <p className="add-modal-message">Editando tipo servicio...</p>
+              <p className="add-modal-message">Editando tipo de equipo...</p>
               <Loading />
             </div>
           </Modal.Body>
         ) : (
           <Modal.Body className="ed-ce-modal-body">
             <Form.Group controlId="nombre" className="ed-ce-form-group">
-              <Form.Label className="fs-6">Nombre</Form.Label>
+              <Form.Label className="fs-6">Nombre *</Form.Label>
               <Form.Control
                 type="text"
-                placeholder="Ingrese el nombre del tipo de servicio"
+                placeholder="Ingrese el nombre del tipo de equipo"
                 {...register("NOMBRE", {
                   required: "Se requiere un nombre.",
                   pattern: {
@@ -65,7 +65,7 @@ const EditTipoModal = ({ formData, onClose, onSave, isLoading }) => {
             </Form.Group>
 
             <Form.Group controlId="descripcion" className="ed-ce-form-group">
-              <Form.Label className="fs-6">Descripción</Form.Label>
+              <Form.Label className="fs-6">Descripción *</Form.Label>
               <Form.Control
                 as="textarea"
                 rows={3}
@@ -74,7 +74,7 @@ const EditTipoModal = ({ formData, onClose, onSave, isLoading }) => {
                   required: "Se requiere una descripcion.",
                   minLength: {
                     value: desc_regex,
-                    message: "Debe tener al menos 10 caracteres.",
+                    message: "Debe tener al menos 8 caracteres.",
                   },
                 })}
                 isInvalid={isSubmitted && !!errors.descripcion}
