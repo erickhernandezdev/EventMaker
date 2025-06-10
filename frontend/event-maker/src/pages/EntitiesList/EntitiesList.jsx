@@ -1006,7 +1006,7 @@ const EntitiesList = ({ entitie, title }) => {
       {DeleteModalOpen && entitie === "salas" && (
         <DeleteSalaModal
           onClose={() => setDeleteModalOpen(false)}
-          onConfirm={handleDeleteConfirm}
+          onConfirm={handleSalaDeleteConfirm}
           isLoading={isModifyingEntity}
         />
       )}
