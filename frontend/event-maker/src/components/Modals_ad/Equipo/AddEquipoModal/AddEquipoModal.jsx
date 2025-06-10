@@ -4,7 +4,7 @@ import { Button, Form } from 'react-bootstrap';
 import "./AddEquipoModal.css";
 import Loading from '../../../Loading/Loading';
 
-function AddEquipoModal({ onClose, onCreate, isLoading, centros, modelos, responsables }) {
+function AddEquipoModal({ onClose, onCreate, isLoading }) {
   // Campos del equipo físico
   const [serieDispositivo, setSerieDispositivo] = useState('');
   const [disponible, setDisponible] = useState(0);
@@ -25,11 +25,11 @@ function AddEquipoModal({ onClose, onCreate, isLoading, centros, modelos, respon
     }
 
     if (!idCentroEventos) {
-      nuevosErrores.idCentroEventos = 'Debe seleccionar un centro de eventos.';
+      nuevosErrores.idCentroEventos = 'Debe ingresar un ID de centro de eventos.';
     }
 
     if (!idModeloEquipo) {
-      nuevosErrores.idModeloEquipo = 'Debe seleccionar un modelo de equipo.';
+      nuevosErrores.idModeloEquipo = 'Debe ingresar un ID de modelo de equipo.';
     }
 
     setErrores(nuevosErrores);
@@ -93,31 +93,29 @@ function AddEquipoModal({ onClose, onCreate, isLoading, centros, modelos, respon
               <div className="row mb-3">
                 <Form.Group controlId="paraServicio" className="col-md-12">
                   <Form.Label>Para Servicio</Form.Label>
-                  <Form.Select
+                  <Form.Control
+                    type="number"
+                    min={0}
+                    max={1}
                     value={paraServicio}
-                    onChange={(e) => setParaServicio(parseInt(e.target.value))}
-                  >
-                    <option value={1}>Sí</option>
-                    <option value={0}>No</option>
-                  </Form.Select>
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setParaServicio(val === '' ? 0 : Math.min(1, Math.max(0, Number(val))));
+                    }}
+                  />
                 </Form.Group>
               </div>
 
               {/* Centro de eventos */}
               <Form.Group controlId="idCentroEventos" className="mb-3">
-                <Form.Label>Centro de Eventos</Form.Label>
-                <Form.Select
+                <Form.Label>ID Centro de Eventos</Form.Label>
+                <Form.Control
+                  type="text"
                   value={idCentroEventos}
                   onChange={(e) => setIdCentroEventos(e.target.value)}
+                  placeholder="Ingrese el ID del centro de eventos"
                   isInvalid={!!errores.idCentroEventos}
-                >
-                  <option value="">Seleccione un centro</option>
-                  {centros && centros.map(centro => (
-                    <option key={centro.ID_CENTRO_EVENTOS} value={centro.ID_CENTRO_EVENTOS}>
-                      {centro.NOMBRE}
-                    </option>
-                  ))}
-                </Form.Select>
+                />
                 <Form.Control.Feedback type="invalid">
                   {errores.idCentroEventos}
                 </Form.Control.Feedback>
@@ -136,35 +134,25 @@ function AddEquipoModal({ onClose, onCreate, isLoading, centros, modelos, respon
 
               {/* Responsable (opcional) */}
               <Form.Group controlId="idPersona" className="mb-3">
-                <Form.Label>Responsable (Opcional)</Form.Label>
-                <Form.Select
+                <Form.Label>ID Responsable (Opcional)</Form.Label>
+                <Form.Control
+                  type="text"
                   value={idPersona}
                   onChange={(e) => setIdPersona(e.target.value)}
-                >
-                  <option value="">Seleccione un responsable</option>
-                  {responsables && responsables.map(responsable => (
-                    <option key={responsable.ID_PERSONA} value={responsable.ID_PERSONA}>
-                      {responsable.PRIMER_NOMBRE} {responsable.PRIMER_APELLIDO}
-                    </option>
-                  ))}
-                </Form.Select>
+                  placeholder="Ingrese el ID del responsable"
+                />
               </Form.Group>
 
               {/* Modelo de equipo */}
               <Form.Group controlId="idModeloEquipo" className="mb-3">
-                <Form.Label>Modelo de Equipo</Form.Label>
-                <Form.Select
+                <Form.Label>ID Modelo de Equipo</Form.Label>
+                <Form.Control
+                  type="text"
                   value={idModeloEquipo}
                   onChange={(e) => setIdModeloEquipo(e.target.value)}
+                  placeholder="Ingrese el ID del modelo de equipo"
                   isInvalid={!!errores.idModeloEquipo}
-                >
-                  <option value="">Seleccione un modelo</option>
-                  {modelos && modelos.map(modelo => (
-                    <option key={modelo.ID_MODELO_EQUIPO} value={modelo.ID_MODELO_EQUIPO}>
-                      {modelo.MODELO}
-                    </option>
-                  ))}
-                </Form.Select>
+                />
                 <Form.Control.Feedback type="invalid">
                   {errores.idModeloEquipo}
                 </Form.Control.Feedback>

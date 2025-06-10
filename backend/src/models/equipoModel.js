@@ -93,59 +93,48 @@ export async function searchEquipoByFilterModel(filtro) {
 
 // Función que agrega un nuevo Admin a la base de datos
 export async function addEquipoModel(datosEquipo) {
-  // Se establece conexión con la base de datos
-  const connection = await getConnection();
+  let connection;
 
-  // Verificamos si ya existe un usuario con el mismo correo
-  const checkQuery = `SELECT COUNT(*) AS TOTAL FROM PERSONAS WHERE CORREO_ELECTRONICO = :1`;
-  const checkResult = await connection.execute(checkQuery, [datosEquipo.CORREO_ELECTRONICO]);
+  try {
+    // Conexión con la base de datos
+    connection = await getConnection();
 
-  const total = checkResult.rows[0][0];
-  if (total > 0) {
-    await connection.close();
-    throw new Error("Ya existe una persona registrada con ese correo electrónico.");
+    // Consulta SQL para insertar un equipo físico
+    const query = `
+      INSERT INTO EQUIPOS_FISICOS (
+        SERIE_DISPOSITIVO,
+        DISPONIBLE,
+        PARA_SERVICIO,
+        ID_CENTRO_EVENTOS,
+        ID_SALA,
+        ID_PERSONA,
+        ID_MODELO_EQUIPO
+      ) VALUES (:1, :2, :3, :4, :5, :6, :7)
+    `;
+
+    // Preparar parámetros para la consulta
+    const params = [
+      datosEquipo.SERIE_DISPOSITIVO,
+      datosEquipo.DISPONIBLE,
+      datosEquipo.PARA_SERVICIO,
+      datosEquipo.ID_CENTRO_EVENTOS,
+      datosEquipo.ID_SALA,
+      datosEquipo.ID_PERSONA,
+      datosEquipo.ID_MODELO_EQUIPO,
+    ];
+
+    // Ejecutar consulta
+    await executeQuery(query, params);
+
+    return { message: "Equipo físico agregado correctamente" };
+  } catch (error) {
+    console.error("Error agregando equipo físico:", error);
+    return { error: "No se pudo agregar el equipo físico. Intente de nuevo." };
+  } finally {
+    if (connection) {
+      await connection.close();
+    }
   }
-
-  // Consulta SQL que queremos ejecutar
-  const query = `
-    INSERT INTO PERSONAS (CORREO_ELECTRONICO, HASH_CONTRASENA, PRIMER_NOMBRE, 
-    SEGUNDO_NOMBRE, PRIMER_APELLIDO, SEGUNDO_APELLIDO, DOCUMENTO_IDENTIDAD, 
-    FECHA_NACIMIENTO, TELEFONO_CONTACTO, DIRECCION_RESIDENCIA, FECHA_REGISTRO, 
-    ESTADO, ID_ROL_USUARIO)
-    VALUES (:1, :2, :3, :4, :5, :6, :7, :8, :9, :10, :11, :12, :13)
-  `;
-
-  // Asegúrate de convertir las fechas de string ISO a objetos Date
-  const fechaNacimiento = new Date(datosEquipo.FECHA_NACIMIENTO);
-  const fechaRegistro = new Date(datosEquipo.FECHA_REGISTRO);
-  const hashedPassword = await bcrypt.hash(datosEquipo.HASH_CONTRASENA, 10);
-
-  // Aquí pasamos los valores que se reciben desde el frontend
-  const params = [
-    datosEquipo.CORREO_ELECTRONICO,
-    hashedPassword,
-    datosEquipo.PRIMER_NOMBRE,
-    datosEquipo.SEGUNDO_NOMBRE,
-    datosEquipo.PRIMER_APELLIDO,
-    datosEquipo.SEGUNDO_APELLIDO,
-    datosEquipo.DOCUMENTO_IDENTIDAD,
-    fechaNacimiento,
-    datosEquipo.TELEFONO_CONTACTO,
-    datosEquipo.DIRECCION_RESIDENCIA,
-    fechaRegistro,
-    datosEquipo.ESTADO,
-    datosEquipo.ID_ROL_USUARIO,
-  ];
-
-  console.log("LLEGO LA SOLICITUD query");
-  // 'executeQuery' se encarga de enviar la consulta a la base de datos
-  await executeQuery(query, params);
-
-  // Se cierra la conexión con la base de datos
-  await connection.close();
-
-  // Retornamos un mensaje que indica que la inserción fue ejecutada
-  return { message: "Admin agregado correctamente" };
 }
 
 // Función que actualiza un Admin en la base de datos

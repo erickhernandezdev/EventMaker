@@ -97,7 +97,7 @@ import ViewServicioModal from "../../components/Modals_ad/ServiciosModals/ViewSe
 import EditEquipoModal from "../../components/Modals_ad/Equipo/EditEquipoModal/editEquipoModal.jsx";
 import DeleteEquipoModal from "../../components/Modals_ad/Equipo/DeleteEquipoModal/deleteEquipoModal.jsx";
 import ViewEquipoModal from "../../components/Modals_ad/Equipo/ViewEquipoModal/ViewEquipoModal.jsx";
-import AddEquipoModal from "../../components/Modals_ad/Equipo/AddEquipoModal/AddEquipoModal.jsx";
+import AddEquipoModal from "../../components/Modals_ad/Equipo/AddEquipoModal/test.jsx";
 
 // Importar la SearchBar
 import SearchBar from "../../components/SearchBar/SearchBar.jsx";
