@@ -153,7 +153,7 @@ export async function updateEquipoModel(idEquipo, nuevosDatos) {
       ID_SALA = :5,
       ID_PERSONA = :6,
       ID_MODELO_EQUIPO = :7
-    WHERE ID_EQUIPO = :8
+    WHERE ID_EQUIPO_FISICO = :8
   `;
 
   // Valores que se pasan para actualizar

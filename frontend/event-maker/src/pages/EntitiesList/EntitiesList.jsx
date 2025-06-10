@@ -322,6 +322,7 @@ const EntitiesList = ({ entitie, title }) => {
       photo: imagenesSalas[idx % imagenesSalas.length],
       name: e.SERIE_DISPOSITIVO,
     }));
+    setEntities(mapped);
   };
   
   // Tipo de equipo físico
