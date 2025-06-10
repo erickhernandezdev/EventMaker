@@ -8,6 +8,7 @@ import centroImage1 from "../../assets/imgs/background.jpg";
 import centroImage2 from "../../assets/imgs/background0.jpg";
 import SalaImage1 from "../../assets/imgs/sala1.jpg";
 import SalaImage2 from "../../assets/imgs/sala2.jpg";
+import SImage from "../../assets/imgs/Catering Card.jpg";
 import Loading from "../../components/Loading/Loading.jsx";
 import ToastMessage from "../../components/ToastMessage/ToastMessage.jsx";
 
@@ -231,10 +232,10 @@ const EntitiesList = () => {
 
   const mapAndSetServicios = (data) => {
     const mapped = data
-      .map((c, idx) => ({
+      .map((c) => ({
         ...c,
         id: c.ID_SERVICIO,
-        photo: imagenesCentros[idx % imagenesCentros.length],
+        photo: SImage,
         name: c.NOMBRE,
       }));
     setEntities(mapped);
