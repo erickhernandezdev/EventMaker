@@ -3,6 +3,7 @@ import "./Admin.css";
 import adminsImage from "../../assets/imgs/admins.jpg";
 import centrosImage from "../../assets/imgs/centros.jpg";
 import logoImage from "../../assets/imgs/em01.png";
+import tipoImage from "../../assets/imgs/proyector.jpg";
 
 export default function Admin() {
   const cards = [
@@ -17,6 +18,12 @@ export default function Admin() {
       name: "clientes",
       image: adminsImage,
       path: "/admin/clientes",
+    },
+    {
+      id: 3,
+      name: "Tipos de equipo",
+      image: tipoImage,
+      path: "/admin/tipoEquipo",
     },
   ];
 

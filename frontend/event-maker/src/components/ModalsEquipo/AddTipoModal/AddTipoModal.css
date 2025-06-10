@@ -1,0 +1,69 @@
+/* add_modal.css */
+.modal-90w {
+  /* Aumentamos un poco el ancho */
+  max-width: 800px !important;
+  /* Máximo en pixeles para mejor control */
+}
+
+.modal-content {
+  width: 100% !important;
+}
+
+.modal-body {
+  padding: 1.5rem !important;
+  width: 100% !important;
+}
+
+.full-form {
+  width: 100% !important;
+  max-width: 100% !important;
+  align-items: center !important;
+}
+
+.full-form .form-group {
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 1rem 0;
+}
+
+.modal-buttons button {
+  flex: 1;
+  max-width: 150px;
+}
+
+/* Asegurar que los inputs ocupen todo el ancho */
+.form-control {
+  width: 100% !important;
+}
+
+/* Mejorar estilo de los botones */
+.btn-primary {
+  margin-left: 1px !important;
+  background-color: #0a7d7d !important;
+  border: none !important;
+}
+
+.btn-secondary {
+  margin-right: 100px !important;
+  background-color: #6c757d !important;
+  border: none !important;
+}
+
+.btn-left-edit {
+  margin-left: 25px !important;
+}
+
+.btn-right-edit {
+  margin-right: 25px !important;
+}
+
+.modal-title {
+  font-weight: bolder !important;
+  font-size: 30px !important;
+}

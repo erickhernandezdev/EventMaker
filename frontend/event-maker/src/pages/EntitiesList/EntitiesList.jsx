@@ -10,6 +10,8 @@ import SalaImage1 from "../../assets/imgs/sala1.jpg";
 import SalaImage2 from "../../assets/imgs/sala2.jpg";
 import Loading from "../../components/Loading/Loading.jsx";
 import ToastMessage from "../../components/ToastMessage/ToastMessage.jsx";
+import tipoEquipoImage1 from "../../assets/imgs/computadora.jpg";
+import tipoEquipoImage2 from "../../assets/imgs/lucesEscenario.jpg";
 
 // Imports Centros
 import {
@@ -36,6 +38,14 @@ import {
   updateSala,
 } from "../../api/salas.js";
 
+// Imports Tipo de equipo físico
+import {
+  getAllEquiposTipo,
+  insertEquiposTipo,
+  deleteEquiposTipo,
+  updateEquiposTipo,
+} from "../../api/tipoEquipo.js";
+
 // Import centro modals
 import EditCentroModal from "../../components/Modals_su/EditCentroModal/editCentroModal";
 import DeleteCentroModal from "../../components/Modals_su/DeleteCentroModal/deleteCentroModal";
@@ -54,6 +64,12 @@ import DeleteSalaModal from "../../components/Modals_ad/DeleteSalaModal/DeleteSa
 import ViewSalaModal from "../../components/Modals_ad/ViewSalaModal/ViewSalaModal.jsx";
 import EditSalaModal from "../../components/Modals_ad/EditSalaModal/EditSalaModal.tsx";
 
+// Import tipo de equipo modals PENDIENTE VOY POR ACÁ HACIENDO LOS MODALES                     ****************************
+// import EditTipoModal from "../../components/ModalsEquipo/EditTipoModal/EditTipoModal.jsx";
+// import DeleteTipoModal from "../../components/ModalsEquipo/DeleteTipoModal/DeleteTipoModal.jsx";
+//import ViewTipoModal from "../../components/ModalsEquipo/ViewTipoModal/ViewTipoModal.jsx";
+//import AddTipoModal from "../../components/ModalsEquipo/AddTipoModal/AddTipoModal.jsx";
+
 // Importar la SearchBar
 import SearchBar from "../../components/SearchBar/SearchBar.jsx";
 
@@ -65,6 +81,9 @@ const imagenesAdministradores = [adminImage1, adminImage2];
 
 // Imágenes de las salas
 const imagenesSalas = [SalaImage1, SalaImage2];
+
+// Imagenes del tipo de equipo físico
+const imagenesTipo = [tipoEquipoImage1, tipoEquipoImage2];
 
 const EntitiesList = () => {
   // Extrae el parámetro entitie de la URL
@@ -82,7 +101,7 @@ const EntitiesList = () => {
   const [EditModalOpen, setEditModalOpen] = useState(false);
   const [DeleteModalOpen, setDeleteModalOpen] = useState(false);
 
-  
+
   // Estado para controlar si hay una operación en curso
   const [isModifyingEntity, setIsModifyingEntity] = useState(false);
 
@@ -117,6 +136,12 @@ const EntitiesList = () => {
     DISPONIBLE: "",
     PRECIO_BASE_HORA: "",
     ID_CENTRO_EVENTOS: 88,
+    ID_PERSONA: 16,
+  });
+
+  const [EditTipoFormData, setEditTipoFormData] = useState({
+    NOMBRE: "",
+    DESCRIPCION: "",
     ID_PERSONA: 16,
   });
 
@@ -176,6 +201,19 @@ const EntitiesList = () => {
     setEntities(mapped);
   };
 
+  // Tipo de equipo físico
+  const mapAndSetTipo = (data) => {
+    const mapped = data
+      .map((t, idx) => ({
+        ...t,
+        id: t.ID_TIPO_EQUIPO,
+        photo: imagenesTipo[idx % imagenesTipo.length],
+        name: t.NOMBRE,
+      }))
+      .sort((a, b) => a.ID_TIPO_EQUIPO - b.ID_TIPO_EQUIPO);
+    setEntities(mapped);
+  };
+
   // Carga inicial y recarga
   const fetchData = async () => {
     setLoading(true);
@@ -200,6 +238,13 @@ const EntitiesList = () => {
           setEntities([]);
         } else {
           mapAndSetSalas(data);
+        }
+      } else if (entitie === "tipoEquipo") {
+        const data = await getAllEquiposTipo();
+        if (data.length === 0) {
+          setEntities([]);
+        } else {
+          mapAndSetTipo(data);
         }
       }
     } catch (error) {
@@ -291,6 +336,25 @@ const EntitiesList = () => {
     }
   };
 
+  // Crear un tipo de equipo físico
+  const handleCrearTipo = async (nuevoTipo) => {
+    setIsModifyingEntity(true);
+    try {
+      await insertEquiposTipo(nuevoTipo);
+      setToastMessage("Tipo de equipo agregado con éxito!");
+      setToastType("success");
+      setAddModalOpen(false);
+      await fetchData();
+    } catch (error) {
+      console.error("Error al agregar tipo de equipo:", error);
+      setToastMessage("Error al agregar tipo de equipo.");
+      setToastType("error");
+    } finally {
+      setIsModifyingEntity(false);
+      setShowToast(true);
+    }
+  };
+
   // modales view
   const openViewModal = (entity) => {
     setSelectedEntity(entity);
@@ -332,6 +396,13 @@ const EntitiesList = () => {
         ID_CENTRO_EVENTOS: entity.ID_CENTRO_EVENTOS,
         ID_PERSONA: entity.ID_PERSONA,
       });
+    } else if (entitie === "tipoEquipo") {
+      setEditTipoFormData({
+        ID_TIPO_EQUIPO: entity.ID_TIPO_EQUIPO,
+        NOMBRE: entity.NOMBRE,
+        DESCRIPCION: entity.DESCRIPCION,
+        ID_PERSONA: entity.ID_PERSONA,
+      });
     }
     setEditModalOpen(true);
   };
@@ -356,6 +427,13 @@ const EntitiesList = () => {
   const handleEditSalaChange = (e) => {
     setEditSalaFormData({
       ...EditSalaFormData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleEditTipoChange = (e) => {
+    setEditTipoFormData({
+      ...EditTipoFormData,
       [e.target.name]: e.target.value,
     });
   };
@@ -418,6 +496,25 @@ const EntitiesList = () => {
     }
   };
 
+  const handleTipoEditSave = async () => {
+    setIsModifyingEntity(true);
+    try {
+      await updateEquiposTipo(SelectedEntity.ID_TIPO_EQUIPO, EditTipoFormData);
+      setToastMessage("Tipo de equipo editado con éxito.");
+      setToastType("success");
+      setShowToast(true);
+      setEditModalOpen(false);
+      await fetchData();
+    } catch (error) {
+      console.error("Error al actualizar el equipo:", error);
+      setToastMessage("Error al editar equipo.");
+      setToastType("error");
+      setShowToast(true);
+    } finally {
+      setIsModifyingEntity(false);
+    }
+  };
+
   // Confirmar eliminación
   const handleDeleteConfirm = async () => {
     setIsModifyingEntity(true);
@@ -431,6 +528,9 @@ const EntitiesList = () => {
       } else if (entitie === "salas") {
         await deleteSala(SelectedEntity.ID_SALA);
         setToastMessage("Sala eliminada con éxito.");
+      } else if (entitie === "tipoEquipo") {
+        await deleteEquiposTipo(SelectedEntity.ID_TIPO_EQUIPO);
+        setToastMessage("Tipo de equipo eliminado con éxito.");
       }
       setToastType("success");
       setShowToast(true);
@@ -533,7 +633,15 @@ const EntitiesList = () => {
           isLoading={isModifyingEntity}
         />
       )}
-
+      {/*EditModalOpen && entitie === "tipoEquipo" && (
+        <EditTipoModal
+          formData={EditTipoFormData}
+          onChange={handleEditTipoChange}
+          onSave={handleTipoEditSave}
+          onClose={() => setEditModalOpen(false)}
+          isLoading={isModifyingEntity}
+        />
+      ) */}
       {/* Modales de eliminación */}
       {DeleteModalOpen && entitie === "centros" && (
         <DeleteCentroModal
@@ -556,7 +664,13 @@ const EntitiesList = () => {
           isLoading={isModifyingEntity}
         />
       )}
-
+      {/* DeleteModalOpen && entitie === "tipoEquipo" && (
+        <DeleteTipoModal
+          onClose={() => setDeleteModalOpen(false)}
+          onConfirm={handleDeleteConfirm}
+          isLoading={isModifyingEntity}
+        />
+      ) */}
       {/* Modales de creación */}
       {AddModalOpen && entitie === "centros" && (
         <AddCentroModal
@@ -579,6 +693,13 @@ const EntitiesList = () => {
           isLoading={isModifyingEntity}
         />
       )}
+      {/*AddModalOpen && entitie === "tipoEquipo" && (
+        <AddTipoModal
+          onClose={() => setAddModalOpen(false)}
+          onCreate={handleCrearTipo}
+          isLoading={isModifyingEntity}
+        />
+      )/*}
 
       {/* Modales de visualización */}
       {ViewModalOpen && SelectedEntity && entitie === "centros" && (
@@ -599,6 +720,12 @@ const EntitiesList = () => {
           onClose={() => setViewModalOpen(false)}
         />
       )}
+      {/*ViewModalOpen && SelectedEntity && entitie === "tipoEquipo" && (
+        <ViewTipoModal
+          entity={SelectedEntity}
+          onClose={() => setViewModalOpen(false)}
+        />
+      )*/}
 
       {/* Toast de notificaciones */}
       <ToastMessage

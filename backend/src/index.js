@@ -5,7 +5,8 @@ import centroRoutes from './routes/centroRoutes.js';
 import routerProfile from "./routes/profileRoutes.js"
 import adminRoutes from "./routes/adminRoutes.js"
 import salasRoutes from "./routes/salaRoutes.js";
-import routerClient from "./routes/clientsRoutes.js"
+import routerClient from "./routes/clientsRoutes.js";
+import routerTipo from "./routes/tipoEquipoRoutes.js";
 import express from "express";
 import cors from 'cors';
 
@@ -33,7 +34,9 @@ async function runApp() {
     app.use("/api", adminRoutes);
     app.use("/api", salasRoutes);
 
-    app.use("api/clients", routerClient)
+    app.use("api/clients", routerClient);
+    app.use("/api/tipoEquipo", routerTipo);
+
     // Evitar que Express comparta en HTTP el framework que se está utilizando
     app.disable('x-powered-by');
 
