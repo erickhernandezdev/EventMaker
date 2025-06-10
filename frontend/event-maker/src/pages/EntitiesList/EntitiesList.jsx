@@ -11,6 +11,9 @@ import SalaImage2 from "../../assets/imgs/sala2.jpg";
 import Loading from "../../components/Loading/Loading.jsx";
 import ToastMessage from "../../components/ToastMessage/ToastMessage.jsx";
 
+// TODO:
+/* eslint-disable complexity */
+
 // Imports Centros
 import {
   getAllCentros,
@@ -784,7 +787,7 @@ const EntitiesList = () => {
           onClose={() => setViewModalOpen(false)}
         />
       )}
-      {ViewModalOpen && SelectedEntity && entitie === "administradores" && (
+      {ViewModalOpen && (entitie === "administradores" || entitie === "clientes") && (
         <ViewAdminModal
           entity={SelectedEntity}
           onClose={() => setViewModalOpen(false)}
