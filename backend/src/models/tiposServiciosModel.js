@@ -1,3 +1,4 @@
+import oracledb from "oracledb";
 import { getConnection, executeQuery } from "../config/databaseConfig.js";
 
 // Función que obtiene todas las salas de la base de datos
@@ -107,12 +108,11 @@ export async function searchTiposServiciosModel(q) {
   const query = `
     SELECT *
     FROM TIPOS_SERVICIOS
-    WHERE
-    LOWER(NOMBRE)       LIKE '%' || :q || '%'
-    ORDER BY ID_TIPO_SERVICIO;
+    WHERE LOWER(NOMBRE) LIKE :q
+    ORDER BY ID_TIPO_SERVICIO
   `;
 
-  const binds = { q };
+  const binds = { q: `%${q.toLowerCase()}%` };
   const options = { outFormat: oracledb.OUT_FORMAT_OBJECT };
 
   try {
@@ -153,7 +153,7 @@ export async function searchTiposServiciosByFilterModel(filtro) {
 
       ELSIF :filtro = 'INACTIVOS' THEN
         OPEN :result FOR
-          SELECT * TIPOS_SERVICIOS
+          SELECT * FROM TIPOS_SERVICIOS
           ORDER BY NOMBRE ASC;
 
       ELSE
