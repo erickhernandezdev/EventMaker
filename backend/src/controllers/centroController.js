@@ -2,6 +2,8 @@ import { getCentrosModel } from "../models/centroModel.js";
 import { addCentroModel } from "../models/centroModel.js";
 import { updateCentroModel } from "../models/centroModel.js";
 import { deleteCentroModel } from "../models/centroModel.js";
+import { searchCentroModel } from "../models/centroModel.js";
+import { searchCentroByFilterModel } from "../models/centroModel.js";
 
 // Se encarga de obtener todos los centros de la base de datos
 export const getCentrosController = async (req, res) => {
@@ -63,5 +65,48 @@ export const deleteCentroController = async (req, res) => {
   } catch (error) {
     console.error("Error en el controlador:", error);
     res.status(500).json({ error: "Error al eliminar el centro" });
+  }
+};
+
+// Controlador para búsqueda
+export async function searchCentroController(req, res) {
+  const q = (req.query.q || "").toLowerCase();
+  try {
+    const resultados = await searchCentroModel(q);
+    res.json(resultados);
+  } catch (error) {
+    console.error("Error en searchCentroController:", error);
+    res.status(500).json({ error: "Error en la busqueda." });
+  }
+}
+
+// Controlador para el filtrado
+export const searchCentroControllerByFilter = async (req, res) => {
+  try {
+    const estado = req.query.status;
+
+    ////
+    console.log(
+      `[Controlador] Filtro recibido: '${estado}' (Tipo: ${typeof estado})`
+    );
+
+    if (!estado) {
+      return res
+        .status(400)
+        .json({ error: "Debe proporcionar un estado de filtrado." });
+    }
+    console.log("From Controller", estado);
+
+    const resultado = await searchCentroByFilterModel(estado);
+
+    ////
+    console.log(
+      `[Controlador] Resultado recibido del modelo: ${resultado.length} filas.`
+    );
+
+    res.json(resultado);
+  } catch (error) {
+    console.error("Error en el controlador de filtrado:", error);
+    res.status(500).json({ error: "Error al filtrar centros controlador." });
   }
 };

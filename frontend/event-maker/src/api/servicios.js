@@ -37,3 +37,25 @@ export async function deleteServicio(idServicio) {
   // Se retornan los datos devueltos por el backend
   return response.data;
 }
+
+// Funcion para busqueda de servicios.
+export const buscarServicios = async (q) => {
+  try {
+    const response = await axiosInstance.get(`/servicios/search?q=${encodeURIComponent(q)}`);
+    return response.data;
+  } catch (err) {
+    console.error("Error al buscar servicios:", err);
+    throw err;
+  }
+};
+
+// Funcion para filtrar los servicios.
+export const filtrarServicios = async (filtro) => {
+  try {
+    const response = await axiosInstance.get(`/servicios/filter?status=${encodeURIComponent(filtro)}`);
+    return response.data;
+  } catch (err) {
+    console.error("Error al filtrar servicios:", err);
+    throw err;
+  }
+};
