@@ -3,7 +3,7 @@ import ".//deleteAdminModal.css";
 import { Modal, Button } from "react-bootstrap";
 import Loading from "../../Loading/Loading";
 
-const DeleteCentroModal = ({ onClose, onConfirm, isLoading }) => {
+const DeleteCentroModal = ({ onClose, onConfirm, isLoading, entity }) => {
   return (
     <Modal
       show
@@ -16,14 +16,14 @@ const DeleteCentroModal = ({ onClose, onConfirm, isLoading }) => {
         {isLoading ? (
           <div className="delete-loading-wrapper">
             <p className="delete-modal-message">
-              Eliminando el Administrador...
+              {entity === "clientes" ? "Eliminando el cliente..." : "Eliminando el administrador..."}
             </p>
             <Loading />
           </div>
         ) : (
           <>
             <p className="delete-modal-message">
-              ¿Seguro que desea eliminar el admin?
+              {entity === "clientes" ? "¿Seguro que desea eliminar el cliente?" : "¿Seguro que desea eliminar el administrador?"}
             </p>
             <div className="delete-modal-buttons">
               <Button variant="secondary" onClick={onClose}>

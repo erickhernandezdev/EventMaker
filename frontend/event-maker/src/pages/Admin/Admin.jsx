@@ -1,63 +1,82 @@
-import AdminCard from "../../components/AdminCards/AdminCards.jsx";
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import "./Admin.css";
-import adminsImage from "../../assets/imgs/admins.jpg";
-import centrosImage from "../../assets/imgs/centros.jpg";
-import logoImage from "../../assets/imgs/em01.png";
-import TSImage from "../../assets/imgs/Catering Card.jpg";
-import tipoImage from "../../assets/imgs/proyector.jpg";
+import logoImage from "../../assets/imgs/EMWhiteLogo.png";
+import EntitiesList from "../EntitiesList/EntitiesList";
+import { useEffect } from "react";
+import { useAuth } from "../../context/AuthContext";
 
 export default function Admin() {
-  const cards = [
-    {
-      id: 1,
-      name: "Salas",
-      image: centrosImage,
-      path: "/admin/salas",
-    },
-    {
-      id: 2,
-      name: "clientes",
-      image: adminsImage,
-      path: "/admin/clientes",
-    },
-    {
-      id: 3,
-      name: "Tipos Servicio",
-      image: TSImage,
-      path: "/admin/tiposServicios",
-    },
-    {
-      id: 4,
-      name: "Servicios Adicionales",
-      image: TSImage,
-      path: "/admin/servicios",
-    },
-    {
-      id: 5,
-      name: "Tipos de equipo",
-      image: tipoImage,
-      path: "/admin/tipoEquipo",
-    },
+  const { auth } = useAuth();
+  const role = auth?.role;
+
+  useEffect(() => {
+    document.body.classList.add("admin-layout");
+    return () => {
+      document.body.classList.remove("admin-layout");
+    };
+  }, []);
+
+  const superuserOptions = [
+    { name: "Centros", key: "centros" },
+    { name: "Administradores", key: "administradores" },
   ];
 
-  return (
-    <div className="su-container">
-      {/* Logo de Event Maker */}
-      <div className="em-logo">
-        <img src={logoImage} alt="Event Maker logo" className="em-logo-img" />
-      </div>
+  const options = [
+    { name: "Salas", key: "salas" },
+    { name: "Clientes", key: "clientes" },
+    { name: "Tipos Servicio", key: "tiposServicios" },
+    { name: "Servicios Adicionales", key: "servicios" },
+    { name: "Tipo de equipo", key: "tipoEquipo" }
+  ];
 
-      {/* Tarjetas de opción */}
-      <div className="cards-container">
-        {cards.map((card) => (
-          <AdminCard
-            key={card.id}
-            name={card.name}
-            image={card.image}
-            path={card.path}
-          />
-        ))}
-      </div>
+  const initialOption = role === "S" ? superuserOptions[0].key : options[0].key;
+  const [selectedOption, setSelectedOption] = useState(initialOption);
+  const allOptions = [...superuserOptions, ...options];
+
+  return (
+    <div className="admin-dashboard-container">
+      <aside className="admin-sidebar">
+        <div className="admin-sidebar-logo">
+          <img src={logoImage} alt="Event Maker logo" />
+        </div>
+        <ul className="admin-sidebar-list">
+          {role == "S" && (
+            <>
+              {superuserOptions.map((option) => (
+                <li
+                  key={option.key}
+                  className={selectedOption === option.key ? "active" : ""}
+                  onClick={() => setSelectedOption(option.key)}
+                >
+                  {option.name}
+                </li>
+              ))}
+            </>
+          )}
+          {options.map((option) => (
+            <li
+              key={option.key}
+              className={selectedOption === option.key ? "active" : ""}
+              onClick={() => setSelectedOption(option.key)}
+            >
+              {option.name}
+            </li>
+          ))}
+          <li>
+            <Link to="/profile" className="nav-link">
+              Cuenta
+            </Link>
+          </li>
+        </ul>
+      </aside>
+
+      <main className="admin-content-area">
+        <EntitiesList
+          entitie={selectedOption}
+          title={allOptions.find((c) => c.key === selectedOption).name}
+        />
+      </main>
     </div>
   );
 }
