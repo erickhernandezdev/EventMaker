@@ -19,7 +19,7 @@ const Header = () => {
   return (
     <Navbar expand="lg" fixed="top" bg="white" className="py-2 shadow-sm">
       <Container>
-        <Navbar.Brand href="#">
+        <Navbar.Brand as={Link}>
           <Link to={getLogoLink()}>
             <img
               src={logo}
