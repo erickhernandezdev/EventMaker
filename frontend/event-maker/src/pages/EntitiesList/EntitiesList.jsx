@@ -299,7 +299,6 @@ const EntitiesList = ({ entitie, title }) => {
         photo: imagenesTipo[idx % imagenesTipo.length],
         name: t.NOMBRE,
       }))
-      .sort((a, b) => a.ID_TIPO_EQUIPO - b.ID_TIPO_EQUIPO);
     setEntities(mapped);
   };
 
