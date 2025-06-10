@@ -4,6 +4,8 @@ import {
     addTiposServiciosController,
     updateTiposServiciosController,
     deleteTiposServiciosController,
+    searchTiposServiciosController,
+    searchTiposServiciosControllerByFilter,
 } from "../controllers/tiposServiciosController.js";
 
 const router = express.Router();
@@ -16,5 +18,10 @@ router.post("/tiposServicios", addTiposServiciosController);
 router.put("/tiposServicios/:idTipoServicio", updateTiposServiciosController);
 // Cuando la ruta /salas/:id sea solicitada con delete, se ejecutará la función 'deleteSala' de controller
 router.delete("/tiposServicios/:idTipoServicio", deleteTiposServiciosController);
+// Ejemplo: GET /tiposServicios/search?q=pedro
+router.get("/tiposServicios/search", searchTiposServiciosController);
+// Filtrado
+// GET /tiposServicios/filter?status=A
+router.get("/tiposServicios/filter", searchTiposServiciosControllerByFilter);
 
 export default router;

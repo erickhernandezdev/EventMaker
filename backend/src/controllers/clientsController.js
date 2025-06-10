@@ -4,8 +4,8 @@ import { getUserById } from "../models/profileModel.js";
 // Función utilizada para devolver la lista de clientes 
 export async function getClientsList(req, res) {
     try {
-        const clientsList = await getClientListFromDB()
-        res.status(200).json({ clients: clientsList })
+        const clientsList = await getClientListFromDB();
+        res.status(200).json(clientsList);
     } catch (error) {
         res.status(500).json({ error: "Error del servidor", message: error.message });
     }

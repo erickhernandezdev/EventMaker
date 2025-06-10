@@ -23,8 +23,7 @@ function Add_modal({ onClose, onCreate, isLoading }) {
         const nuevoTipoServicio = {
             NOMBRE: data.nombre,
             DESCRIPCION: data.descripcion,
-            ID_PERSONA: 16,
-            IMAGEN_CARTA: data.imagen_carta,
+            ID_PERSONA: 16
         };
         await onCreate(nuevoTipoServicio);
         onClose();
@@ -88,27 +87,6 @@ function Add_modal({ onClose, onCreate, isLoading }) {
                                 <Form.Text className="text-danger"> {errors.descripcion.message} </Form.Text>
                             )}
                         </Form.Group>
-
-                        {/* IMAGEN CARTA */}
-                        <Form.Group controlId="imagen_carta">
-                            <Form.Label>Imagen Carta</Form.Label>
-                            <Form.Control
-                                type="text"
-                                placeholder="Ingrese el nombre de la imagen (se asume que es 'jpeg')."
-                                {...register("imagen_carta", {
-                                    required: "Se requiere un nombre de imagen.",
-                                    pattern: {
-                                        value: path_regex,
-                                        message: "Debe tener entre 4 y 25 caracteres alfanuméricos."
-                                    }
-                                })}
-                                isInvalid={isSubmitted && !!errors.nombre}
-                            />
-                            {isSubmitted && errors.imagen_carta && (
-                                <Form.Text className="text-danger"> {errors.imagen_carta.message} </Form.Text>
-                            )}
-                        </Form.Group>
-
                     </Form>
                 )}
             </Modal.Body>

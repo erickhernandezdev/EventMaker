@@ -2,7 +2,8 @@ import { getTiposServiciosModel } from "../models/tiposServiciosModel.js";
 import { addTiposServiciosModel } from "../models/tiposServiciosModel.js";
 import { updateTiposServiciosModel } from "../models/tiposServiciosModel.js";
 import { deleteTiposServiciosModel } from "../models/tiposServiciosModel.js";
-
+import { searchTiposServiciosModel } from "../models/tiposServiciosModel.js";
+import { searchTiposServiciosByFilterModel } from "../models/tiposServiciosModel.js";
 // Se encarga de obtener todas los tipos de servicios de la base de datos
 export const getTiposServiciosController = async (req, res) => {
     try {
@@ -64,5 +65,42 @@ export const deleteTiposServiciosController = async (req, res) => {
     } catch (error) {
         console.error("Error en el controlador:", error);
         res.status(500).json({ error: "Error al eliminar el tipo de servicio." });
+    }
+};
+
+// Controlador para búsqueda
+export async function searchTiposServiciosController(req, res) {
+    const q = (req.query.q || "").toLowerCase();
+    try {
+        const resultados = await searchTiposServiciosModel(q);
+        res.json(resultados);
+    } catch (error) {
+        console.error("Error en searchTiposServiciosController:", error);
+        res.status(500).json({ error: "Error en la busqueda." });
+    }
+}
+
+// Controlador para el filtrado
+export const searchTiposServiciosControllerByFilter = async (req, res) => {
+    try {
+        const estado = req.query.status;
+
+        ////
+        console.log(`[Controlador] Filtro recibido: '${estado}' (Tipo: ${typeof estado})`);
+
+        if (!estado) {
+            return res.status(400).json({ error: "Debe proporcionar un estado de filtrado." });
+        }
+        console.log("From Controller", estado);
+
+        const resultado = await searchTiposServiciosByFilterModel(estado);
+
+        ////
+        console.log(`[Controlador] Resultado recibido del modelo: ${resultado.length} filas.`);
+
+        res.json(resultado);
+    } catch (error) {
+        console.error("Error en el controlador de filtrado:", error);
+        res.status(500).json({ error: "Error al filtrar tipo servicio controlador." });
     }
 };
