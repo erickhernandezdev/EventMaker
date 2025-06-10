@@ -41,7 +41,8 @@ import {
 } from "../../api/salas.js";
 
 import {
-  getAllClients
+  getAllClients,
+  deleteClient
 } from "../../api/clients.js";
 
 // Imports Tipos de Servicios
@@ -263,7 +264,6 @@ const EntitiesList = () => {
         }
       } else if (entitie == "clientes") {
         const data = await getAllClients();
-        console.log(data);
         if (data.length === 0) {
           setEntities([]);
         } else {
@@ -391,7 +391,7 @@ const EntitiesList = () => {
         NOMBRE: entity.NOMBRE,
         DESCRIPCION: entity.DESCRIPCION,
       });
-    } else if (entitie === "administradores") {
+    } else if (entitie === "administradores" || entitie === "clientes") {
       setEditAdminFormData({
         CORREO_ELECTRONICO: entity.CORREO_ELECTRONICO,
         HASH_CONTRASENA: entity.HASH_CONTRASENA,
@@ -495,6 +495,26 @@ const EntitiesList = () => {
     }
   };
 
+  const handleClientEditSave = async () => {
+    setIsModifyingEntity(true);
+    try {
+      alert("XD");
+      //await updateAdmin(SelectedEntity.ID_PERSONA, EditAdminFormData);
+      setToastMessage("Cliente editado con éxito.");
+      setToastType("success");
+      setShowToast(true);
+      setEditModalOpen(false);
+      await fetchData();
+    } catch (error) {
+      console.error("Error al actualizar cliente:", error);
+      setToastMessage("Error al editar cliente.");
+      setToastType("error");
+      setShowToast(true);
+    } finally {
+      setIsModifyingEntity(false);
+    }
+  };
+
   const handleSalaEditSave = async () => {
     setIsModifyingEntity(true);
     try {
@@ -541,6 +561,9 @@ const EntitiesList = () => {
       } else if (entitie === "salas") {
         await deleteSala(SelectedEntity.ID_SALA);
         setToastMessage("Sala eliminada con éxito.");
+      } if (entitie == "clientes") {
+        await deleteClient(SelectedEntity.ID_PERSONA);
+        setToastMessage("Cliente eliminado con éxito.");
       }
       setToastType("success");
       setShowToast(true);
@@ -679,15 +702,16 @@ const EntitiesList = () => {
           isLoading={isModifyingEntity}
         />
       )}
-      {EditModalOpen && entitie === "administradores" && (
-        <EditAdminModal
-          formData={EditAdminFormData}
-          onChange={handleEditAdminChange}
-          onSave={handleAdminEditSave}
-          onClose={() => setEditModalOpen(false)}
-          isLoading={isModifyingEntity}
-        />
-      )}
+      {EditModalOpen && (entitie === "administradores" || entitie === "clientes") &&
+        (
+          <EditAdminModal
+            formData={EditAdminFormData}
+            onChange={handleEditAdminChange}
+            onSave={entitie === "administradores" ? handleAdminEditSave : handleClientEditSave}
+            onClose={() => setEditModalOpen(false)}
+            isLoading={isModifyingEntity}
+          />
+        )}
       {EditModalOpen && entitie === "salas" && (
         <EditSalaModal
           formData={EditSalaFormData}
@@ -716,11 +740,12 @@ const EntitiesList = () => {
           isLoading={isModifyingEntity}
         />
       )}
-      {DeleteModalOpen && entitie === "administradores" && (
+      {DeleteModalOpen && (entitie === "administradores" || entitie == "clientes") && (
         <DeleteAdminModal
           onClose={() => setDeleteModalOpen(false)}
           onConfirm={handleDeleteConfirm}
           isLoading={isModifyingEntity}
+          entity={entitie}
         />
       )}
       {DeleteModalOpen && entitie === "salas" && (

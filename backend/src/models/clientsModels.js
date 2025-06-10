@@ -2,7 +2,8 @@ import { executeQuery } from '../config/databaseConfig.js';
 
 export async function getClientListFromDB() {
   const query = `
-    SELECT CORREO_ELECTRONICO, PRIMER_NOMBRE, SEGUNDO_NOMBRE,
+    SELECT ID_PERSONA, CORREO_ELECTRONICO, 
+      PRIMER_NOMBRE, SEGUNDO_NOMBRE,
       PRIMER_APELLIDO, SEGUNDO_APELLIDO, DOCUMENTO_IDENTIDAD, 
       FECHA_REGISTRO, ESTADO,
       ID_ROL_USUARIO, FECHA_NACIMIENTO, 
