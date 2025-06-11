@@ -9,6 +9,7 @@ import tiposServiciosRoutes from "./routes/tiposServiciosRoutes.js";
 import serviciosRoutes from "./routes/serviciosRoutes.js";
 import routerClient from "./routes/clientsRoutes.js";
 import routerTipo from "./routes/tipoEquipoRoutes.js";
+import routerModelo from "./routes/modeloEquipoRoutes.js";
 
 import express from "express";
 import cors from 'cors';
@@ -41,6 +42,7 @@ async function runApp() {
 
     app.use("/api/clients", routerClient);
     app.use("/api", routerTipo);
+    app.use("/api/modelosEquipo", routerModelo);
 
     // Evitar que Express comparta en HTTP el framework que se está utilizando
     app.disable('x-powered-by');

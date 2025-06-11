@@ -86,6 +86,13 @@ import {
   buscarEquiposTipo,
 } from "../../api/tipoEquipo.js";
 
+// Imports modelos de equipo físico
+import {
+  getAllModelosEquipo,
+  //insertModelosEquipo,
+  //deleteModelosEquipo,
+  //updateModelosEquipo,
+} from "../../api/modelosEquipo.js";
 
 // Import centro modals
 import EditCentroModal from "../../components/Modals_su/EditCentroModal/editCentroModal";
@@ -128,6 +135,10 @@ import AddTipoServicioModal from "../../components/Modals_ad/TiposServiciosModal
 import DeleteTipoServicioModal from "../../components/Modals_ad/TiposServiciosModals/DeleteTSModal/DeleteTSModal.jsx";
 import ViewTipoServicioModal from "../../components/Modals_ad/TiposServiciosModals/ViewTSModal/ViewTSModal.jsx";
 import EditTipoServicioModal from "../../components/Modals_ad/TiposServiciosModals/EditTSModal/EditTSModal.jsx";
+
+// Importar modales de modelos de equipo físico 
+import ViewModelModal from "../../components/Modals_ad/ModelModals/ViewModelModal/ViewModelModal.jsx";
+//import AddModelModal from "../../components/Modals_ad/ModelModals/ViewModelModal/AddModelModal.jsx";
 
 // Imágenes de los centros de eventos
 const imagenesCentros = [centroImage1, centroImage2];
@@ -233,6 +244,11 @@ const EntitiesList = ({ entitie, title }) => {
   // Estado para almacenar la entidad seleccionada para editar o eliminar
   const [SelectedEntity, setSelectedEntity] = useState(null);
 
+  // Para manejar los casos en que se necesita almacenar una lista de tipos, como en tipos de 
+  // equipo físico
+  const [tiposMap, setTiposMap] = useState(new Map());
+
+
   // Estados para paginación
   const itemsPerPage = 4;
   const [currentPage, setCurrentPage] = useState(1);
@@ -323,6 +339,19 @@ const EntitiesList = ({ entitie, title }) => {
     setEntities(mapped);
   };
 
+  // Tipo de equipo físico
+  const mapAndSetModelosEquipo = (data) => {
+    const mapped = data
+      .map((t) => ({
+        ...t,
+        id: t.ID_MODELO_EQUIPO,
+        name: t.NOMBRE,
+        brand: t.MARCA,
+        modele: t.MODELO,
+      }))
+    setEntities(mapped);
+  };
+
   // Carga inicial y recarga
   const fetchData = async () => {
     setLoading(true);
@@ -376,6 +405,24 @@ const EntitiesList = ({ entitie, title }) => {
           setEntities([]);
         } else {
           mapAndSetTipo(data);
+        }
+      } else if (entitie == "modelosEquipo") {
+        const data = await getAllModelosEquipo();
+        // TODO:
+        console.log(data)
+        if (!data.modelos || data.modelos.length === 0) {
+          setEntities([]);
+        } else {
+          mapAndSetModelosEquipo(data.modelos);
+        }
+        if (data.tipos && data.tipos.length > 0) {
+          // mapeamos el array
+          const tiposMap = new Map(
+            data.tipos.map(tipo => [tipo.ID_TIPO_EQUIPO, tipo.NOMBRE])
+          );
+          setTiposMap(tiposMap);
+        } else {
+          setTiposMap(new Map()); // Mapa vacío si no hay datos
         }
       }
     } catch (error) {
@@ -527,6 +574,26 @@ const EntitiesList = ({ entitie, title }) => {
     setIsModifyingEntity(true);
     try {
       await insertEquiposTipo(nuevoTipo);
+      setToastMessage("Tipo de equipo agregado con éxito!");
+      setToastType("success");
+      setAddModalOpen(false);
+      await fetchData();
+    } catch (error) {
+      console.error("Error al agregar tipo de equipo:", error);
+      setToastMessage("Error al agregar tipo de equipo.");
+      setToastType("error");
+    } finally {
+      setIsModifyingEntity(false);
+      setShowToast(true);
+    }
+  };
+
+  // Crear un tipo de equipo físico
+  const handleCrearModelo = async (nuevoTipo) => {
+    setIsModifyingEntity(true);
+    try {
+      //await insertModeloEquipo(nuevoTipo);
+      alert("Por implementar");
       setToastMessage("Tipo de equipo agregado con éxito!");
       setToastType("success");
       setAddModalOpen(false);
@@ -992,7 +1059,7 @@ const EntitiesList = ({ entitie, title }) => {
     <div className="entity-list-container">
       <div className="entity-list-header mt-4 mb-4">
         <h2>{title}</h2>
-        {entitie !== "clientes" && (
+        {(entitie !== "clientes" && entitie != "modelosEquipo") && (
           <button className="btn-add" onClick={() => setAddModalOpen(true)}>
             Agregar
           </button>
@@ -1247,6 +1314,13 @@ const EntitiesList = ({ entitie, title }) => {
 
       {ViewModalOpen && SelectedEntity && entitie === "tipoEquipo" && (
         <ViewTipoModal
+          entity={SelectedEntity}
+          onClose={() => setViewModalOpen(false)}
+        />
+      )}
+
+      {ViewModalOpen && SelectedEntity && entitie === "modelosEquipo" && (
+        <ViewModelModal
           entity={SelectedEntity}
           onClose={() => setViewModalOpen(false)}
         />
