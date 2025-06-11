@@ -87,4 +87,29 @@
     font-size: 0.85rem;
     margin-top: 4px;
   }
-  
+
+/* Contenedor para alinear los checkboxes y sus etiquetas */
+.checkbox-container {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+/* Clase específica para hacer el checkbox y su etiqueta más pequenos */
+.form-check-sm {
+  display: flex;
+  align-items: center;
+}
+
+/* Reduce el tamaño de la casilla del checkbox */
+.form-check-sm .form-check-input {
+  width: 1em; 
+  height: 1em; 
+  margin-top: 0; 
+}
+
+/* Reduce el tamaño del texto de la etiqueta */
+.form-check-sm .form-check-label {
+  font-size: 0.9rem; 
+  padding-left: 0.5rem; 
+}

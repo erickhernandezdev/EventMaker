@@ -8,7 +8,7 @@ export async function getEquiposModel() {
   const connection = await getConnection();
   
   // Consulta SQL. Seleccionar todos los admins activos.
-  const query = "SELECT * FROM EQUIPOS_FISICOS WHERE DISPONIBLE = 0";
+  const query = "SELECT * FROM EQUIPOS_FISICOS WHERE DISPONIBLE = 1";
   console.log("LLEGO LA SOLICITUD");
   // 'executeQuery' se encarga de enviar la consulta a la base de datos
   const result = await executeQuery(query);
@@ -180,16 +180,16 @@ export async function updateEquipoModel(idEquipo, nuevosDatos) {
 }
 
 // Función que elimina un Admin de la base de datos
-export async function deleteEquipoModel(idAdmin) {
+export async function deleteEquipoModel(idEquipo) {
   // Se establece conexión con la base de datos
   const connection = await getConnection();
 
-  console.log("Valor de ID Admin:", idAdmin);
+  console.log("Valor de ID EQUIPO:", idEquipo);
 
   // Actualizar el estado usando el ID del Admin
-  const query = "UPDATE PERSONAS SET ESTADO = 'I' WHERE ID_PERSONA = :1";
+  const query = "UPDATE EQUIPOS_FISICOS SET DISPONIBLE = 0 WHERE ID_EQUIPO_FISICO = :1";
   // Aquí pasamos el ID del Admin que se recibe desde el frontend
-  const values = [idAdmin];
+  const values = [idEquipo];
 
   // Se ejecuta la consulta con el parámetro que se pasa desde el frontend
   await executeQuery(query, values);
@@ -198,5 +198,5 @@ export async function deleteEquipoModel(idAdmin) {
   await connection.close();
 
   // Retornamos un mensaje que indica que la eliminación fue ejecutada
-  return { mensaje: `Admin con ID ${idAdmin} eliminado correctamente.` };
+  return { mensaje: `EQuipo con ID ${idEquipo} eliminado correctamente.` };
 }

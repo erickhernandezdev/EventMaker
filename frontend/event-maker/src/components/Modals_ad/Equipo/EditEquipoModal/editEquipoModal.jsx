@@ -1,129 +1,191 @@
-import React, { useState } from "react";
-import "./editEquipoModal.css"; // You'll need to create or adapt this CSS file
+import React, { useState, useEffect } from "react";
+import { Modal, Button, Form } from 'react-bootstrap';
 import Loading from "../../../Loading/Loading";
+import "./editEquipoModal.css"; // Asegúrate de que este CSS exista o adáptalo
 
-const EditEquipoModal = ({ // Changed component name
-  formData,
-  onChange,
-  onClose,
-  onSave,
-  isLoading,
-}) => {
+// 1. Importa las funciones de la API y el hook de autenticación
+import { useAuth } from '../../../../context/AuthContext';
+import { getAllCentros } from '../../../../api/centroEventos';
+import { getAllSalas } from '../../../../api/salas';
+import { getAllModelosEquipo } from '../../../../api/modelosEquipo';
+
+// La prop 'entity' contiene los datos iniciales del equipo a editar
+function EditEquipoModal({ entity, onClose, onSave, isLoading }) {
+  // --- GUARD CLAUSE ---
+  // Si no se pasa una entidad, no se renderiza nada para evitar errores
+  if (!entity) {
+    return null;
+  }
+  
+  // 2. Obtiene el ID del usuario logueado
+  const { auth } = useAuth();
+  const idUsuarioLogueado = auth?.idUser;
+
+  // 3. Estado local del formulario, inicializado con los datos del equipo que se está editando
+  const [formData, setFormData] = useState(entity);
+  
+  // --- Estados para las listas de los dropdowns ---
+  const [centros, setCentros] = useState([]);
+  const [salas, setSalas] = useState([]);
+  const [modelos, setModelos] = useState([]);
+  const [dropdownsLoading, setDropdownsLoading] = useState(true);
   const [errors, setErrors] = useState({});
 
-  const validateForm = () => {
-    const newErrors = {};
-    const requiredFields = [
-      "SERIE_DISPOSITIVO",
-      "ID_CENTRO_EVENTOS",
-      "ID_MODELO_EQUIPO"
-    ];
-
-    requiredFields.forEach(field => {
-      // Check for null, undefined, or empty string (after trimming for strings)
-      if (
-        formData[field] === null ||
-        formData[field] === undefined ||
-        (typeof formData[field] === 'string' && formData[field].trim() === "")
-      ) {
-        newErrors[field] = "Este campo es obligatorio";
+  // 4. useEffect para cargar los datos de los dropdowns cuando el modal aparece
+  useEffect(() => {
+    const fetchDropdownData = async () => {
+      try {
+        const [centrosData, salasData, modelosData] = await Promise.all([
+          getAllCentros(),
+          getAllSalas(), // Cargamos todas las salas al inicio
+          getAllModelosEquipo()
+        ]);
+        setCentros(centrosData || []);
+        setSalas(salasData || []);
+        setModelos(modelosData.modelos || modelosData || []);
+      } catch (error) {
+        console.error("Error cargando datos para los dropdowns:", error);
+      } finally {
+        setDropdownsLoading(false);
       }
-    });
+    };
+    fetchDropdownData();
+  }, []); // Se ejecuta solo una vez
 
-    // Validate DISPONIBLE and PARA_SERVICIO as boolean-like numbers (0 or 1)
-    if (formData.DISPONIBLE !== 0 && formData.DISPONIBLE !== 1) {
-      newErrors.DISPONIBLE = "Debe ser 0 (No) o 1 (Sí)";
-    }
-    if (formData.PARA_SERVICIO !== 0 && formData.PARA_SERVICIO !== 1) {
-      newErrors.PARA_SERVICIO = "Debe ser 0 (No) o 1 (Sí)";
-    }
-
-    // You might want to add more specific validation for IDs if they need to be numbers
-    const idFields = ["ID_CENTRO_EVENTOS", "ID_SALA", "ID_PERSONA", "ID_MODELO_EQUIPO"];
-    idFields.forEach(field => {
-        // Only validate if a value is present, as ID_SALA can be null
-        if (formData[field] !== null && formData[field] !== undefined && !/^\d+$/.test(formData[field])) {
-            newErrors[field] = "Debe ser un número válido.";
-        }
-    });
-
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+  // Función para manejar los cambios en cualquier campo del formulario
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-  // Helper to render input fields
-  const renderInput = (label, name, type = "text") => (
-    <div className="edit-form-group">
-      <label htmlFor={name}>{label}</label>
-      <input
-        type={type}
-        id={name}
-        name={name}
-        value={formData[name] ?? ""} // Use nullish coalescing to handle null/undefined values
-        onChange={onChange}
-      />
-      {errors[name] && <div className="edit-error">{errors[name]}</div>}
-    </div>
-  );
+  // Función para manejar los checkboxes
+  const handleCheckboxChange = (e) => {
+    const { name, checked } = e.target;
+    setFormData(prev => ({ ...prev, [name]: checked ? 1 : 0 }));
+  };
+  
+  // 5. Al guardar, se envía el estado local del formulario actualizado
+  const handleSaveClick = () => {
+    // Aquí puedes añadir tu lógica de validación si es necesario
+    const dataToSave = {
+      ...formData,
+      ID_PERSONA: idUsuarioLogueado, // Se actualiza con el ID del usuario que edita
+    };
+    onSave(dataToSave);
+  };
 
-  // Helper to render checkbox fields for boolean-like numbers (0/1)
-  const renderCheckbox = (label, name) => (
-    <div className="edit-form-group checkbox-group">
-      <input
-        type="checkbox"
-        id={name}
-        name={name}
-        checked={formData[name] === 1} // Checkbox is checked if value is 1
-        onChange={(e) => onChange({ target: { name: name, value: e.target.checked ? 1 : 0 } })} // Convert boolean to 1 or 0
-      />
-      <label htmlFor={name}>{label}</label>
-      {errors[name] && <div className="edit-error">{errors[name]}</div>}
-    </div>
-  );
+  const filteredSalas = formData.ID_CENTRO_EVENTOS
+    ? salas.filter(sala => sala.ID_CENTRO_EVENTOS == formData.ID_CENTRO_EVENTOS)
+    : [];
 
   return (
-    <div className="edit-modal-overlay">
-      <div className="edit-modal-card">
-        {!isLoading && (
-        <div className="edit-modal-header">
-          <h2>Modificar Equipo Físico</h2> {/* Changed title */}
-          <button className="edit-close-button" onClick={onClose}>
-            ×
-          </button>
-        </div>
-        )}
+    // Se usa el componente Modal de react-bootstrap
+    <Modal show onHide={onClose} backdrop="static" keyboard={false}>
+      <Modal.Header closeButton>
+        <Modal.Title>Modificar Equipo Físico</Modal.Title>
+      </Modal.Header>
 
-        {isLoading ? (
-          <div className="edit-loading-wrapper">
-            <p className="edit-modal-message">Guardando cambios...</p>
+      <Modal.Body>
+        {isLoading || dropdownsLoading ? (
+          <div className="d-flex justify-content-center align-items-center" style={{ minHeight: '200px' }}>
             <Loading />
           </div>
         ) : (
-          <div className="edit-modal-form">
-            {renderInput("Serie del Dispositivo", "SERIE_DISPOSITIVO")}
-            {renderCheckbox("Disponible", "DISPONIBLE")} {/* Using checkbox */}
-            {renderCheckbox("Para Servicio", "PARA_SERVICIO")} {/* Using checkbox */}
-            {renderInput("ID Centro de Eventos", "ID_CENTRO_EVENTOS", "number")}
-            {renderInput("ID Sala (Opcional)", "ID_SALA", "number")} {/* ID_SSALA can be null */}
-            {renderInput("ID Persona Responsable", "ID_PERSONA", "number")}
-            {renderInput("ID Modelo de Equipo", "ID_MODELO_EQUIPO", "number")}
+          <Form>
+            {/* Serie del Dispositivo */}
+            <Form.Group controlId="serieDispositivo" className="mb-3">
+              <Form.Label>Número de Serie</Form.Label>
+              <Form.Control
+                type="text"
+                name="SERIE_DISPOSITIVO"
+                value={formData.SERIE_DISPOSITIVO ?? ''}
+                onChange={handleChange}
+              />
+            </Form.Group>
 
-            <button
-              onClick={() => {
-                if (validateForm()) {
-                  onSave();
-                }
-              }}
-              className="edit-save-button"
-            >
-              Guardar
-            </button>
-          </div>
+            {/* Checkboxes */}
+            <div className="checkbox-container">
+              <Form.Check 
+                type="checkbox"
+                id="disponible"
+                label="Disponible"
+                name="DISPONIBLE"
+                checked={formData.DISPONIBLE === 1}
+                onChange={handleCheckboxChange}
+                className="form-check-sm" // Clase para el tamaño
+              />
+              <Form.Check 
+                type="checkbox"
+                id="paraServicio"
+                label="Para Servicio"
+                name="PARA_SERVICIO"
+                checked={formData.PARA_SERVICIO === 1}
+                onChange={handleCheckboxChange}
+                className="form-check-sm" // Clase para el tamaño
+              />
+            </div>
+            
+            {/* Dropdowns */}
+            <Form.Group controlId="idCentroEventos" className="mb-3">
+              <Form.Label>Centro de Eventos</Form.Label>
+              <Form.Select
+                name="ID_CENTRO_EVENTOS"
+                value={formData.ID_CENTRO_EVENTOS}
+                onChange={handleChange}
+              >
+                <option value="">Seleccione un centro...</option>
+                {centros.map(centro => (
+                  <option key={centro.ID_CENTRO_EVENTOS} value={centro.ID_CENTRO_EVENTOS}>
+                    {centro.NOMBRE}
+                  </option>
+                ))}
+              </Form.Select>
+            </Form.Group>
+
+            <Form.Group controlId="idSala" className="mb-3">
+              <Form.Label>Sala (opcional)</Form.Label>
+              <Form.Select
+                name="ID_SALA"
+                value={formData.ID_SALA ?? ''}
+                onChange={handleChange}
+                disabled={!formData.ID_CENTRO_EVENTOS}
+              >
+                <option value="">{formData.ID_CENTRO_EVENTOS ? 'Seleccione una sala...' : 'Primero elija un centro'}</option>
+                {filteredSalas.map(sala => (
+                  <option key={sala.ID_SALA} value={sala.ID_SALA}>
+                    {sala.NOMBRE}
+                  </option>
+                ))}
+              </Form.Select>
+            </Form.Group>
+
+            <Form.Group controlId="idModeloEquipo" className="mb-3">
+              <Form.Label>Modelo de Equipo</Form.Label>
+              <Form.Select
+                name="ID_MODELO_EQUIPO"
+                value={formData.ID_MODELO_EQUIPO}
+                onChange={handleChange}
+              >
+                <option value="">Seleccione un modelo...</option>
+                {modelos.map(modelo => (
+                  <option key={modelo.ID_MODELO_EQUIPO} value={modelo.ID_MODELO_EQUIPO}>
+                    {modelo.NOMBRE}
+                  </option>
+                ))}
+              </Form.Select>
+            </Form.Group>
+          </Form>
         )}
-      </div>
-    </div>
+      </Modal.Body>
+
+      {(!isLoading && !dropdownsLoading) && (
+        <Modal.Footer className="modal-buttons">
+          <Button variant="secondary" onClick={onClose}>Cancelar</Button>
+          <Button variant="primary" onClick={handleSaveClick}>Guardar Cambios</Button>
+        </Modal.Footer>
+      )}
+    </Modal>
   );
 };
 
-export default EditEquipoModal; // Changed export name
+export default EditEquipoModal;

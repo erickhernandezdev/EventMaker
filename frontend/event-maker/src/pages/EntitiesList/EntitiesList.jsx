@@ -130,7 +130,7 @@ import ViewServicioModal from "../../components/Modals_ad/ServiciosModals/ViewSe
 import EditEquipoModal from "../../components/Modals_ad/Equipo/EditEquipoModal/editEquipoModal.jsx";
 import DeleteEquipoModal from "../../components/Modals_ad/Equipo/DeleteEquipoModal/deleteEquipoModal.jsx";
 import ViewEquipoModal from "../../components/Modals_ad/Equipo/ViewEquipoModal/ViewEquipoModal.jsx";
-import AddEquipoModal from "../../components/Modals_ad/Equipo/AddEquipoModal/test.jsx";
+import AddEquipoModal from "../../components/Modals_ad/Equipo/AddEquipoModal/AddEquipoModal.jsx";
 // Import tipo de equipo modals
 import EditTipoModal from "../../components/ModalsEquipo/EditTipoModal/EditTipoModal.jsx";
 import DeleteTipoModal from "../../components/ModalsEquipo/DeleteTipoModal/DeleteTipoModal.jsx";
@@ -152,6 +152,8 @@ import EditTipoServicioModal from "../../components/Modals_ad/TiposServiciosModa
 // Importar modales de modelos de equipo físico 
 import ViewModelModal from "../../components/Modals_ad/ModelModals/ViewModelModal/ViewModelModal.jsx";
 //import AddModelModal from "../../components/Modals_ad/ModelModals/ViewModelModal/AddModelModal.jsx";
+
+import { getModeloById } from "../../api/getModelo.js";
 
 // Imágenes de los centros de eventos
 const imagenesCentros = [centroImage1, centroImage2];
@@ -351,14 +353,28 @@ const EntitiesList = ({ entitie, title }) => {
     setEntities(mapped);
   };
 
-  const mapAndSetEquipo = (data) => {
-    const mapped = data.map((e, idx) => ({
-      ...e,
-      id: e.ID_EQUIPO_FISICO,
-      photo: imagenesSalas[idx % imagenesSalas.length],
-      name: e.SERIE_DISPOSITIVO,
-    }));
-    setEntities(mapped);
+  const mapAndSetEquipo = async (data) => {
+    try {
+      const mappingPromises = data.map(async (e) => {
+        const modelo = await getModeloById(e.ID_MODELO_EQUIPO);
+
+        const modeloName = modelo ? modelo.NOMBRE : "Modelo Desconocido";
+
+        return {
+          ...e,
+          id: e.ID_EQUIPO_FISICO,
+          name: modeloName,
+        };
+      });
+
+      // Promise.all para esperar a que todas las promesas del mapeo se completen
+      const mapped = await Promise.all(mappingPromises);
+
+      setEntities(mapped);
+
+    } catch (error) {
+      console.error("Error al mapear los equipos con sus modelos:", error);
+    }
   };
 
   // Tipo de equipo físico
@@ -433,13 +449,19 @@ const EntitiesList = ({ entitie, title }) => {
         } else {
           mapAndSetServicios(data);
         }
-      } else if (entitie === "equipo") { // --------------------------- Equipo ---------------------------
-        const data = await getAllEquipos();
-        if (data.length === 0) {
-          setEntities([]);
-        } else {
-          mapAndSetEquipo(data);
-        }
+      } else if (entitie === "equipo") {
+        const delayPromise = new Promise(resolve => setTimeout(resolve, 8000));
+
+        const dataPromise = getAllEquipos().then(data => {
+          if (data && data.length > 0) {
+            // mapAndSetEquipo es async, por lo que devuelve una promesa
+            return mapAndSetEquipo(data);
+          }
+          return Promise.resolve(); // Si no hay datos, resolver
+        });
+
+        await Promise.all([dataPromise, delayPromise]);
+        
       } else if (entitie === "tipoEquipo") {
         const data = await getAllEquiposTipo();
         if (data.length === 0) {
@@ -729,15 +751,8 @@ const EntitiesList = ({ entitie, title }) => {
         PRECIO_UNIDAD_SERVICIO: entity.PRECIO_UNIDAD_SERVICIO,
       });
     } else if (entitie === "equipo") {
-      setEditEquipoFormData({
-        SERIE_DISPOSITIVO: entity.SERIE_DISPOSITIVO,
-        DISPONIBLE: entity.DISPONIBLE,
-        PARA_SERVICIO: entity.PARA_SERVICIO,
-        ID_CENTRO_EVENTOS: entity.ID_CENTRO_EVENTOS, // Assuming this will be selected from a list
-        ID_SALA: entity.ID_SALA, // Can be null, assuming it's optional
-        ID_PERSONA: entity.ID_PERSONA, // ID of the person responsible
-        ID_MODELO_EQUIPO: entity.ID_MODELO_EQUIPO, // ID of the equipment model
-      });
+      setSelectedEntity(entity);
+      setEditModalOpen(true);
     }
     setEditModalOpen(true);
   };
@@ -892,10 +907,11 @@ const EntitiesList = ({ entitie, title }) => {
     }
   };
 
-  const handleEquipoEditSave = async () => {
+  const handleEquipoEditSave = async (datosActualizados) => { 
     setIsModifyingEntity(true);
     try {
-      await updateEquipo(SelectedEntity.ID_EQUIPO_FISICO, EditEquipoFormData);
+      // Usa el argumento en lugar de 'EditEquipoFormData'
+      await updateEquipo(SelectedEntity.ID_EQUIPO_FISICO, datosActualizados);
       setToastMessage("Equipo editado con éxito.");
       setToastType("success");
       setShowToast(true);
@@ -1313,9 +1329,8 @@ const EntitiesList = ({ entitie, title }) => {
 
       {EditModalOpen && entitie === "equipo" && (
         <EditEquipoModal
-          formData={EditEquipoFormData}
-          onChange={handleEditEquipoChange}
-          onSave={handleEquipoEditSave}
+          entity={SelectedEntity}  
+          onSave={handleEquipoEditSave} 
           onClose={() => setEditModalOpen(false)}
           isLoading={isModifyingEntity}
         />
