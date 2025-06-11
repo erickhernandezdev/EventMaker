@@ -32,6 +32,8 @@ async function runApp() {
     // Cuando se hagan solicitudes a "/", serán manejadas por routerRegister
     app.use("/api", routerRegister);
     app.use("/api", routerProfile);
+
+    app.use("/api/modelosEquipo", routerModelo);
     // Cuando se hagan solicitudes a "/api/personas", serán manejadas por personaRoutes
     app.use("/api", personaRoutes);
     app.use("/api", centroRoutes);
@@ -42,7 +44,6 @@ async function runApp() {
 
     app.use("/api/clients", routerClient);
     app.use("/api/tipoEquipo", routerTipo);
-    app.use("/api/modelosEquipo", routerModelo);
 
     // Evitar que Express comparta en HTTP el framework que se está utilizando
     app.disable('x-powered-by');
