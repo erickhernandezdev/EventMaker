@@ -55,11 +55,11 @@ const EditTipoServicioModal = ({ formData, onClose, onSave, isLoading }) => {
                                             "Debe tener entre 8 y 20 caracteres alfanuméricos.",
                                     },
                                 })}
-                                isInvalid={isSubmitted && !!errors.nombre}
+                                isInvalid={isSubmitted && !!errors.NOMBRE}
                             />
-                            {isSubmitted && errors.nombre && (
+                            {isSubmitted && errors.NOMBRE && (
                                 <Form.Text className="text-danger">
-                                    {errors.nombre.message}
+                                    {errors.NOMBRE.message}
                                 </Form.Text>
                             )}
                         </Form.Group>
@@ -72,16 +72,16 @@ const EditTipoServicioModal = ({ formData, onClose, onSave, isLoading }) => {
                                 placeholder="Ingrese la descripcion del tipo de servicio"
                                 {...register("DESCRIPCION", {
                                     required: "Se requiere una descripcion.",
-                                    minLength: {
+                                    pattern: {
                                         value: desc_regex,
-                                        message: "Debe tener al menos 10 caracteres.",
+                                        message: "Debe tener al menos 10 caracteres alfanuméricos.",
                                     },
                                 })}
-                                isInvalid={isSubmitted && !!errors.descripcion}
+                                isInvalid={isSubmitted && !!errors.DESCRIPCION}
                             />
-                            {isSubmitted && errors.descripcion && (
+                            {isSubmitted && errors.DESCRIPCION && (
                                 <Form.Text className="text-danger">
-                                    {errors.descripcion.message}
+                                    {errors.DESCRIPCION.message}
                                 </Form.Text>
                             )}
                         </Form.Group>
