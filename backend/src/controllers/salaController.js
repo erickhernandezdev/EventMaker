@@ -68,7 +68,6 @@ export const deleteSalaController = async (req, res) => {
     }
 };
 
-
 // Controlador para búsqueda
 export async function searchSalaController(req, res) {
     const q = (req.query.q || "").toLowerCase();
