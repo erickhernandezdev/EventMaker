@@ -40,3 +40,24 @@ export async function deleteEquiposTipo(idTipoEquipo) {
   // Se retornan los datos devueltos por el backend
   return response.data;
 }
+// Funcion para busqueda de centros.
+export const buscarEquiposTipo = async (q) => {
+  try {
+    const response = await axiosInstance.get(`/search?q=${encodeURIComponent(q)}`);
+    return response.data;
+  } catch (err) {
+    console.error("Error al buscar tipo de equipo:", err);
+    throw err;
+  }
+};
+
+// Funcion para filtrar los centros.
+export const filtrarEquiposTipo = async (filtro) => {
+  try {
+    const response = await axiosInstance.get(`/filter?status=${encodeURIComponent(filtro)}`);
+    return response.data;
+  } catch (err) {
+    console.error("Error al filtrar tipo de equipo:", err);
+    throw err;
+  }
+};
