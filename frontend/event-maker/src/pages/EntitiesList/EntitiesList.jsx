@@ -363,7 +363,7 @@ const EntitiesList = ({ entitie, title }) => {
         return {
           ...e,
           id: e.ID_EQUIPO_FISICO,
-          name: modeloName,
+          name: modeloName + "        " + e.SERIE_DISPOSITIVO,
         };
       });
 
@@ -525,6 +525,9 @@ const EntitiesList = ({ entitie, title }) => {
       } else if (entitie === "centros") {
         const resultados = await buscarCentros(query);
         mapAndSetCentros(resultados);
+      } else if (entitie === "equipo") {
+        const resultados = await buscarEquipos(query);
+        mapAndSetEquipo(resultados);
       }
     } catch (error) {
       console.error("Error en búsqueda:", error);
@@ -1053,8 +1056,8 @@ const EntitiesList = ({ entitie, title }) => {
 
     try {
       const filterValue = selectedOption.value || selectedOption;
-      const data = await filtrarTiposServicios(filterValue);
-      mapAndSetTiposServicios(data);
+      const data = await filtrarEquipos(filterValue);
+      mapAndSetEquipo(data);
     } catch (error) {
       console.error("Error al filtrar:", error);
       setToastMessage("Error al aplicar el filtro.");

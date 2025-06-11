@@ -29,65 +29,68 @@ export async function getEquiposModel() {
 // Función que busca administradores por nombre, apellido o correo
 // Se comunica con una función PL/SQL en un paquete Oracle (PKG_ADMINISTRADORES.BUSCAR_ADMINISTRADORES)
 export async function searchEquipoModel(q) {
-  const connection = await getConnection(); // Obtiene la conexión a la base de datos
-
-  // Parámetros que serán enviados al procedimiento PL/SQL
-  const binds = {
-    q,
-    cursor: { type: oracledb.CURSOR, dir: oracledb.BIND_OUT } // Cursor de salida. Contendrá los resultados
-  };
+  const connection = await getConnection();
+  
+  // Prepara el término de búsqueda para usar con LIKE, añadiendo wildcards
+  // y convirtiéndolo a minúsculas para una búsqueda case-insensitive.
+  const searchTerm = `%${q.toLowerCase()}%`;
+  
+  // Consulta SQL para buscar en la tabla de equipos físicos.
+  // Se usa LOWER() en la columna para que la comparación no sea sensible a mayúsculas/minúsculas.
+  const query = `
+    SELECT * FROM EQUIPOS_FISICOS 
+    WHERE LOWER(SERIE_DISPOSITIVO) LIKE :searchTerm
+  `;
 
   try {
-    const result = await connection.execute(
-      `BEGIN PKG_ADMINISTRADORES.BUSCAR_ADMINISTRADORES(:q, :cursor); END;`,
-      binds,
-      { outFormat: oracledb.OUT_FORMAT_OBJECT }
-    );
-
-    // Procesa el cursor para obtener todas las filas
-    const resultSet = result.outBinds.cursor;
-    const rows = await resultSet.getRows();
-    await resultSet.close();
-
-    return rows; // Devuelve un array de objetos con los administradores encontrados
+    const result = await executeQuery(query, { searchTerm: searchTerm });
+    return result; // Devuelve el array de resultados directamente.
   } catch (err) {
-    console.error("Error en PL/SQL:", err);
-    throw new Error("Error al ejecutar bloque PL/SQL.");
+    console.error("Error en searchEquipoModel:", err);
+    throw new Error("Error al buscar equipos.");
   } finally {
-    await connection.close();
+    if (connection) {
+      await connection.close();
+    }
   }
 }
 
 // Funcion que filtra segun el estado recibido como parametro. Utiliza un procedimiento PL/SQL.
 export async function searchEquipoByFilterModel(filtro) {
-
   const connection = await getConnection();
+  // La consulta base ahora incluye el filtro de disponibles que es común para AZ y ZA
+  let query = 'SELECT * FROM EQUIPOS_FISICOS';
+  let hasWhereClause = false;
 
-  // Parámetros que se envían al procedimiento PL/SQL
-  const binds = {
-    filtro,
-    result: { type: oracledb.CURSOR, dir: oracledb.BIND_OUT } // Cursor de salida con los resultados
-  };
+  // Se construye la consulta dinámicamente según el filtro seleccionado.
+  switch (filtro.toUpperCase()) {
+    case 'AZ':
+      // Correcto: Primero se filtra con WHERE, luego se ordena con ORDER BY
+      query += ' WHERE DISPONIBLE = 1 ORDER BY SERIE_DISPOSITIVO ASC';
+      break;
+    case 'ZA':
+      // Correcto: Primero se filtra con WHERE, luego se ordena con ORDER BY
+      query += ' WHERE DISPONIBLE = 1 ORDER BY SERIE_DISPOSITIVO DESC';
+      break;
+    case 'INACTIVOS':
+      // Filtra por los no disponibles (o inactivos, según tu lógica)
+      query += ' WHERE DISPONIBLE = 0';
+      break;
+    default:
+      // Si no se especifica un filtro válido, se devuelve la lista sin un orden específico.
+      break;
+  }
 
   try {
-    // llamada al procedimiento del paquete Oracle
-    const result = await connection.execute(
-      `BEGIN PKG_ADMINISTRADORES.FILTRAR_ADMINISTRADORES(:filtro, :result); END;`,
-      binds,
-      { outFormat: oracledb.OUT_FORMAT_OBJECT }
-    );
-
-    // Procesamos los resultados del cursor
-    const resultSet = result.outBinds.result;
-    const rows = await resultSet.getRows();
-    await resultSet.close();
-
-    return rows; // Devuelve la lista de administradores
+    const result = await executeQuery(query);
+    return result;
   } catch (error) {
-    console.error("Error al ejecutar PL/SQL para filtro:", error);
-    throw new Error("Error al filtrar administradores modelo.");
+    console.error("Error en searchEquipoByFilterModel:", error);
+    throw new Error("Error al filtrar equipos.");
   } finally {
-    await connection.close();
+    if (connection) {
+      await connection.close();
+    }
   }
 }
 
