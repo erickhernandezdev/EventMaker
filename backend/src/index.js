@@ -1,6 +1,6 @@
 import routerLogin from "./routes/loginRoutes.js";
 import routerRegister from "./routes/registerRoutes.js";
-import personaRoutes from './routes/personaRoutes.js';
+import personasRoutes from './routes/personaRoutes.js';
 import centroRoutes from './routes/centroRoutes.js';
 import routerProfile from "./routes/profileRoutes.js"
 import adminRoutes from "./routes/adminRoutes.js"
@@ -33,7 +33,7 @@ async function runApp() {
     app.use("/api", routerRegister);
     app.use("/api", routerProfile);
     // Cuando se hagan solicitudes a "/api/personas", serán manejadas por personaRoutes
-    app.use("/api", personaRoutes);
+    app.use("/api/personas", personasRoutes);
     app.use("/api", centroRoutes);
     app.use("/api", adminRoutes);
     app.use("/api", salasRoutes);
