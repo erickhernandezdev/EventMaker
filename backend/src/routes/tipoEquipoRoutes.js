@@ -6,20 +6,22 @@ import {
   updateTipoController,
   deleteTipoController,
   searchTipoController,
+  searchTipoControllerByFilter,
 } from "../controllers/tipoEquipoController.js";
 
 const routerTipo = express.Router();
 
 // Cuando la ruta sea solicitada con get, se ejecutará la función de controller
-routerTipo.get("/", getTipoController);
+routerTipo.get("/tipoEquipo", getTipoController);
 // Cuando la ruta sea solicitada con post, se ejecutará la función de controller
-routerTipo.post("/", addTipoController);
+routerTipo.post("/tipoEquipo", addTipoController);
 // Cuando la ruta sea solicitada con put, se ejecutará la función de controller
-routerTipo.put("/:idTipoEquipo", updateTipoController);
+routerTipo.put("/tipoEquipo/:idTipoEquipo", updateTipoController);
 // Cuando la ruta sea solicitada con delete, se ejecutará la función de controller
-routerTipo.delete("/:idTipoEquipo", deleteTipoController);
+routerTipo.delete("/tipoEquipo/:idTipoEquipo", deleteTipoController);
 // Busqueda
-// Ejemplo: GET /tipoEquipo/search?q=pedro
-routerTipo.get("/search", searchTipoController);
+routerTipo.get("/tipoEquipo/search", searchTipoController);
+// Filtrado
+routerTipo.get("/tipoEquipo/filter", searchTipoControllerByFilter);
 
 export default routerTipo;

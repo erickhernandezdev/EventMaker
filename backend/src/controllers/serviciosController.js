@@ -2,6 +2,8 @@ import { getServiciosModel } from "../models/servicioModel.js";
 import { addServicioModel } from "../models/servicioModel.js";
 import { updateServicioModel } from "../models/servicioModel.js";
 import { deleteServicioModel } from "../models/servicioModel.js";
+import { searchServicioModel } from "../models/servicioModel.js";
+import { searchServicioByFilterModel } from "../models/servicioModel.js";
 
 // Se encarga de obtener todos los servicios de la base de datos
 export const getServiciosController = async (req, res) => {
@@ -61,5 +63,48 @@ export const deleteServicioController = async (req, res) => {
   } catch (error) {
     console.error("Error en el controlador:", error);
     res.status(500).json({ error: "Error al eliminar el servicio" });
+  }
+};
+
+// Controlador para búsqueda
+export async function searchServicioController(req, res) {
+  const q = (req.query.q || "").toLowerCase();
+  try {
+    const resultados = await searchServicioModel(q);
+    res.json(resultados);
+  } catch (error) {
+    console.error("Error en searchServicioController:", error);
+    res.status(500).json({ error: "Error en la busqueda." });
+  }
+}
+
+// Controlador para el filtrado
+export const searchServicioControllerByFilter = async (req, res) => {
+  try {
+    const estado = req.query.status;
+
+    ////
+    console.log(
+      `[Controlador] Filtro recibido: '${estado}' (Tipo: ${typeof estado})`
+    );
+
+    if (!estado) {
+      return res
+        .status(400)
+        .json({ error: "Debe proporcionar un estado de filtrado." });
+    }
+    console.log("From Controller", estado);
+
+    const resultado = await searchServicioByFilterModel(estado);
+
+    ////
+    console.log(
+      `[Controlador] Resultado recibido del modelo: ${resultado.length} filas.`
+    );
+
+    res.json(resultado);
+  } catch (error) {
+    console.error("Error en el controlador de filtrado:", error);
+    res.status(500).json({ error: "Error al filtrar servicios controlador." });
   }
 };

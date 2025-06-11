@@ -12,6 +12,7 @@ import equipoRoutes from "./routes/equipoRoutes.js"
 import routerTipo from "./routes/tipoEquipoRoutes.js";
 import getCentroRoutes from "./routes/getCentroRoutes.js"
 import getModeloRoutes from "./routes/getModeloRoutes.js"
+import routerModelo from "./routes/modeloEquipoRoutes.js";
 
 import express from "express";
 import cors from 'cors';
@@ -34,6 +35,8 @@ async function runApp() {
     // Cuando se hagan solicitudes a "/", serán manejadas por routerRegister
     app.use("/api", routerRegister);
     app.use("/api", routerProfile);
+
+    app.use("/api/modelosEquipo", routerModelo);
     // Cuando se hagan solicitudes a "/api/personas", serán manejadas por personaRoutes
     app.use("/api/personas", personasRoutes);
     app.use("/api/centros", getCentroRoutes);
@@ -44,9 +47,10 @@ async function runApp() {
     app.use("/api", tiposServiciosRoutes);
     app.use("/api", serviciosRoutes);
     app.use("/api", equipoRoutes);
+    app.use("/api", routerTipo);
 
     app.use("/api/clients", routerClient);
-    app.use("/api/tipoEquipo", routerTipo);
+    app.use("/api/modelosEquipo", routerModelo);
 
     // Evitar que Express comparta en HTTP el framework que se está utilizando
     app.disable('x-powered-by');

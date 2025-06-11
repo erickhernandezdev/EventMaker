@@ -4,6 +4,8 @@ import {
   addCentroController,
   updateCentroController,
   deleteCentroController,
+  searchCentroController,
+  searchCentroControllerByFilter,
 } from "../controllers/centroController.js";
 
 const router = express.Router();
@@ -16,5 +18,9 @@ router.post("/centros", addCentroController);
 router.put("/centros/:idCentro", updateCentroController);
 // Cuando la ruta /centros/:id sea solicitada con delete, se ejecutará la función 'deleteCentro' de controller
 router.delete("/centros/:idCentro", deleteCentroController);
+// Busqueda
+router.get("/centros/search", searchCentroController);
+// Filtrado
+router.get("/centros/filter", searchCentroControllerByFilter);
 
 export default router;

@@ -39,3 +39,25 @@ export async function deleteCentro(idCentro) {
   // Se retornan los datos devueltos por el backend
   return response.data;
 }
+
+// Funcion para busqueda de centros.
+export const buscarCentros = async (q) => {
+  try {
+    const response = await axiosInstance.get(`/centros/search?q=${encodeURIComponent(q)}`);
+    return response.data;
+  } catch (err) {
+    console.error("Error al buscar centros:", err);
+    throw err;
+  }
+};
+
+// Funcion para filtrar los centros.
+export const filtrarCentros = async (filtro) => {
+  try {
+    const response = await axiosInstance.get(`/centros/filter?status=${encodeURIComponent(filtro)}`);
+    return response.data;
+  } catch (err) {
+    console.error("Error al filtrar centros:", err);
+    throw err;
+  }
+};
