@@ -5,5 +5,5 @@ node_modules/
 package.json
 package-lock.json
 .env
-
+coverage/
 node_modules/
