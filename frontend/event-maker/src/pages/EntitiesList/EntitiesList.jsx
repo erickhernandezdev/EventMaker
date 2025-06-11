@@ -82,6 +82,8 @@ import {
   insertEquiposTipo,
   deleteEquiposTipo,
   updateEquiposTipo,
+  buscarEquiposTipo,
+  filtrarEquiposTipo,
 } from "../../api/tipoEquipo.js";
 
 
@@ -405,7 +407,8 @@ const EntitiesList = ({ entitie, title }) => {
         const resultados = await buscarClientes(query);
         mapAndSetClients(resultados);
       } else if (entitie === "tipoEquipo") {
-
+        const resultados = await buscarEquiposTipo(query);
+        mapAndSetTipo(resultados);
       } else if (entitie === "servicios") {
         const resultados = await buscarServicios(query);
         mapAndSetServicios(resultados);
@@ -917,6 +920,25 @@ const EntitiesList = ({ entitie, title }) => {
     }
   };
 
+  const handleTipoFilterChange = async (selectedOption) => {
+    setLoading(true);
+    setCurrentPage(1);
+
+    try {
+      const filterValue = selectedOption.value || selectedOption;
+      const data = await filtrarEquiposTipo(filterValue);
+      mapAndSetTipo(data);
+    } catch (error) {
+      console.error("Error al filtrar:", error);
+      setToastMessage("Error al aplicar el filtro.");
+      setToastType("error");
+      setShowToast(true);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+
   // Función para manejar la confirmación de eliminación de Salas
   const handleSalaDeleteConfirm = async () => {
     setIsModifyingEntity(true);
@@ -997,7 +1019,7 @@ const EntitiesList = ({ entitie, title }) => {
           <SearchBar onSearch={handleSearch} placeholder={`Buscar ${entitie}...`} />
         ) : (<SearchBar onSearch={handleSearch} placeholder={`Buscar tipo de servicio...`} />)}
         {entitie == "tipoEquipo" && (
-          <DropdownFilter options={filterOptionsClient} onSelect={handleClientFilterChange} />
+          <DropdownFilter options={filterOptionsClient} onSelect={handleTipoFilterChange} />
         )}
       </div>
 
