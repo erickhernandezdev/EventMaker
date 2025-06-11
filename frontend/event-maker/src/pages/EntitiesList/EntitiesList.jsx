@@ -855,8 +855,8 @@ const EntitiesList = ({ entitie, title }) => {
         await deleteServicio(SelectedEntity.ID_SERVICIO);
         setToastMessage("Servicio eliminado con éxito.");
       } else if (entitie === "tiposServicios") {
-        await deleteSala(SelectedEntity.ID_TIPO_SERVICIO);
-        setToastMessage("Tipo de Servicio eliminada con éxito.");
+        await deleteTiposServicios(SelectedEntity.ID_TIPO_SERVICIO);
+        setToastMessage("Tipo de Servicio eliminado con éxito.");
       } else if (entitie === "tipoEquipo") {
         await deleteEquiposTipo(SelectedEntity.ID_TIPO_EQUIPO);
         setToastMessage("Tipo de equipo eliminado con éxito.");
@@ -1223,6 +1223,13 @@ const EntitiesList = ({ entitie, title }) => {
       )}
       {DeleteModalOpen && entitie === "tipoEquipo" && (
         <DeleteTipoModal
+          onClose={() => setDeleteModalOpen(false)}
+          onConfirm={handleDeleteConfirm}
+          isLoading={isModifyingEntity}
+        />
+      )}
+      {DeleteModalOpen && entitie === "tiposServicios" && (
+        <DeleteTipoServicioModal
           onClose={() => setDeleteModalOpen(false)}
           onConfirm={handleDeleteConfirm}
           isLoading={isModifyingEntity}

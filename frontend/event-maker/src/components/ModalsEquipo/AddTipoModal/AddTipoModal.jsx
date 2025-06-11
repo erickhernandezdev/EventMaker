@@ -83,6 +83,11 @@ function AddTipoModal({ onClose, onCreate, isLoading }) {
                 placeholder="Ingrese una descripción"
                 {...register("descripcion", {
                   required: "Se requiere una descripción.",
+                  pattern: {
+                    value: /^(\b\w+\b[\s]*){3,}$/,
+                    message:
+                      "Debe tener minimo 3 palabras.",
+                  },
                 })}
                 isInvalid={isSubmitted && !!errors.descripcion}
               />
