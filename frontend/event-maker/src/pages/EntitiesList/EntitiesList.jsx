@@ -76,6 +76,14 @@ import {
   filtrarTiposServicios,
 } from "../../api/tiposServicios";
 
+import {
+  getAllEquipos,
+  insertEquipo,
+  updateEquipo,
+  deleteEquipo,
+  buscarEquipos,
+  filtrarEquipos,
+} from "../../api/equipo.js";
 // Imports Tipo de equipo físico
 import {
   getAllEquiposTipo,
@@ -118,6 +126,11 @@ import EditServicioModal from "../../components/Modals_ad/ServiciosModals/EditSe
 import DeleteServicioModal from "../../components/Modals_ad/ServiciosModals/DeleteServicioModal/DeleteServicioModal.jsx";
 import ViewServicioModal from "../../components/Modals_ad/ServiciosModals/ViewServicioModal/ViewServicioModal.jsx";
 
+// Import equipo modals
+import EditEquipoModal from "../../components/Modals_ad/Equipo/EditEquipoModal/editEquipoModal.jsx";
+import DeleteEquipoModal from "../../components/Modals_ad/Equipo/DeleteEquipoModal/deleteEquipoModal.jsx";
+import ViewEquipoModal from "../../components/Modals_ad/Equipo/ViewEquipoModal/ViewEquipoModal.jsx";
+import AddEquipoModal from "../../components/Modals_ad/Equipo/AddEquipoModal/test.jsx";
 // Import tipo de equipo modals
 import EditTipoModal from "../../components/ModalsEquipo/EditTipoModal/EditTipoModal.jsx";
 import DeleteTipoModal from "../../components/ModalsEquipo/DeleteTipoModal/DeleteTipoModal.jsx";
@@ -236,6 +249,17 @@ const EntitiesList = ({ entitie, title }) => {
     PRECIO_UNIDAD_SERVICIO: "",
   });
 
+  // Estado para almacenar los datos del formulario de edición de un equipo.
+  const [EditEquipoFormData, setEditEquipoFormData] = useState({
+    SERIE_DISPOSITIVO: "",
+    DISPONIBLE: 0,
+    PARA_SERVICIO: 0,
+    ID_CENTRO_EVENTOS: 0, // selected from a list
+    ID_SALA: null, // Can be null it's optional
+    ID_PERSONA: 0, // ID of the person responsible
+    ID_MODELO_EQUIPO: 0, // ID of the equipment model
+  });
+
   const [EditTipoEquipoFormData, setEditTipoFormData] = useState({
     NOMBRE: "",
     DESCRIPCION: "",
@@ -327,6 +351,16 @@ const EntitiesList = ({ entitie, title }) => {
     setEntities(mapped);
   };
 
+  const mapAndSetEquipo = (data) => {
+    const mapped = data.map((e, idx) => ({
+      ...e,
+      id: e.ID_EQUIPO_FISICO,
+      photo: imagenesSalas[idx % imagenesSalas.length],
+      name: e.SERIE_DISPOSITIVO,
+    }));
+    setEntities(mapped);
+  };
+
   // Tipo de equipo físico
   const mapAndSetTipo = (data) => {
     const mapped = data
@@ -398,6 +432,13 @@ const EntitiesList = ({ entitie, title }) => {
           setEntities([]);
         } else {
           mapAndSetServicios(data);
+        }
+      } else if (entitie === "equipo") { // --------------------------- Equipo ---------------------------
+        const data = await getAllEquipos();
+        if (data.length === 0) {
+          setEntities([]);
+        } else {
+          mapAndSetEquipo(data);
         }
       } else if (entitie === "tipoEquipo") {
         const data = await getAllEquiposTipo();
@@ -569,6 +610,24 @@ const EntitiesList = ({ entitie, title }) => {
     }
   };
 
+  const handleCrearEquipo = async (nuevoEquipo) => {
+    setIsModifyingEntity(true);
+    try {
+      await insertEquipo(nuevoEquipo);
+      setToastMessage("Equipo creado con éxito.");
+      setToastType("success");
+      setShowToast(true);
+      await fetchData();
+    } catch (error) {
+      console.error("Error al agregar Equipo:", error);
+      setToastMessage("Error al agregar Equipo.");
+      setToastType("error");
+      setShowToast(true);
+    } finally {
+      setIsModifyingEntity(false);
+    }
+  }
+
   // Crear un tipo de equipo físico
   const handleCrearTipo = async (nuevoTipo) => {
     setIsModifyingEntity(true);
@@ -669,6 +728,16 @@ const EntitiesList = ({ entitie, title }) => {
         DISPONIBLE: entity.DISPONIBLE,
         PRECIO_UNIDAD_SERVICIO: entity.PRECIO_UNIDAD_SERVICIO,
       });
+    } else if (entitie === "equipo") {
+      setEditEquipoFormData({
+        SERIE_DISPOSITIVO: entity.SERIE_DISPOSITIVO,
+        DISPONIBLE: entity.DISPONIBLE,
+        PARA_SERVICIO: entity.PARA_SERVICIO,
+        ID_CENTRO_EVENTOS: entity.ID_CENTRO_EVENTOS, // Assuming this will be selected from a list
+        ID_SALA: entity.ID_SALA, // Can be null, assuming it's optional
+        ID_PERSONA: entity.ID_PERSONA, // ID of the person responsible
+        ID_MODELO_EQUIPO: entity.ID_MODELO_EQUIPO, // ID of the equipment model
+      });
     }
     setEditModalOpen(true);
   };
@@ -695,6 +764,13 @@ const EntitiesList = ({ entitie, title }) => {
   const handleEditTipoServicioChange = (e) => {
     setEditTipoServicioFormData({
       ...EditTipoServicioFormData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleEditEquipoChange = (e) => {
+    setEditEquipoFormData({
+      ...EditEquipoFormData,
       [e.target.name]: e.target.value,
     });
   };
@@ -816,6 +892,25 @@ const EntitiesList = ({ entitie, title }) => {
     }
   };
 
+  const handleEquipoEditSave = async () => {
+    setIsModifyingEntity(true);
+    try {
+      await updateEquipo(SelectedEntity.ID_EQUIPO_FISICO, EditEquipoFormData);
+      setToastMessage("Equipo editado con éxito.");
+      setToastType("success");
+      setShowToast(true);
+      setEditModalOpen(false);
+      await fetchData();
+    } catch (error) {
+      console.error("Error al actualizar el equipo:", error);
+      setToastMessage("Error al editar equipo.");
+      setToastType("error");
+      setShowToast(true);
+    } finally {
+      setIsModifyingEntity(false);
+    }
+  };
+
   const handleTipoEditSave = async (nuevosDatos) => {
     setIsModifyingEntity(true);
     try {
@@ -857,6 +952,9 @@ const EntitiesList = ({ entitie, title }) => {
       } else if (entitie === "tiposServicios") {
         await deleteTiposServicios(SelectedEntity.ID_TIPO_SERVICIO);
         setToastMessage("Tipo de Servicio eliminado con éxito.");
+      } else if (entitie === "equipo") {
+        await deleteEquipo(SelectedEntity.ID_EQUIPO_FISICO);
+        setToastMessage("Equipo fisico eliminado con éxito.");
       } else if (entitie === "tipoEquipo") {
         await deleteEquiposTipo(SelectedEntity.ID_TIPO_EQUIPO);
         setToastMessage("Tipo de equipo eliminado con éxito.");
@@ -922,6 +1020,25 @@ const EntitiesList = ({ entitie, title }) => {
       const filterValue = selectedOption.value || selectedOption;
       const data = await filtrarSalas(filterValue);
       mapAndSetSalas(data);
+    } catch (error) {
+      console.error("Error al filtrar:", error);
+      setToastMessage("Error al aplicar el filtro.");
+      setToastType("error");
+      setShowToast(true);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Funcion para procesar el filtrado para tipos de servicios
+  const handleEquipoFilterChange = async (selectedOption) => {
+    setLoading(true);
+    setCurrentPage(1);
+
+    try {
+      const filterValue = selectedOption.value || selectedOption;
+      const data = await filtrarTiposServicios(filterValue);
+      mapAndSetTiposServicios(data);
     } catch (error) {
       console.error("Error al filtrar:", error);
       setToastMessage("Error al aplicar el filtro.");
@@ -1085,6 +1202,9 @@ const EntitiesList = ({ entitie, title }) => {
         {entitie == "tipoEquipo" && (
           <DropdownFilter options={filterOptionsClient} onSelect={handleTipoFilterChange} />
         )}
+        {entitie == "equipo" && ( // Equipo.
+          <DropdownFilter options={filterOptions} onSelect={handleEquipoFilterChange} />
+        )}
         {entitie != "tiposServicios" ? (
           <SearchBar onSearch={handleSearch} placeholder={`Buscar ${entitie}...`} />
         ) : (<SearchBar onSearch={handleSearch} placeholder={`Buscar tipo de servicio...`} />)}
@@ -1191,6 +1311,16 @@ const EntitiesList = ({ entitie, title }) => {
         />
       )}
 
+      {EditModalOpen && entitie === "equipo" && (
+        <EditEquipoModal
+          formData={EditEquipoFormData}
+          onChange={handleEditEquipoChange}
+          onSave={handleEquipoEditSave}
+          onClose={() => setEditModalOpen(false)}
+          isLoading={isModifyingEntity}
+        />
+      )}
+
       {/* Modales de eliminación */}
       {DeleteModalOpen && entitie === "centros" && (
         <DeleteCentroModal
@@ -1216,6 +1346,13 @@ const EntitiesList = ({ entitie, title }) => {
       )}
       {DeleteModalOpen && entitie === "servicios" && (
         <DeleteServicioModal
+          onClose={() => setDeleteModalOpen(false)}
+          onConfirm={handleDeleteConfirm}
+          isLoading={isModifyingEntity}
+        />
+      )}
+      {DeleteModalOpen && entitie === "equipo" && (
+        <DeleteEquipoModal
           onClose={() => setDeleteModalOpen(false)}
           onConfirm={handleDeleteConfirm}
           isLoading={isModifyingEntity}
@@ -1269,6 +1406,14 @@ const EntitiesList = ({ entitie, title }) => {
         />
       )}
 
+      {AddModalOpen && entitie === "equipo" && (
+        <AddEquipoModal
+          onClose={() => setAddModalOpen(false)}
+          onCreate={handleCrearEquipo}
+          isLoading={isModifyingEntity}
+        />
+      )}
+
       {AddModalOpen && entitie === "administradores" && (
         <AddAdminModal
           onClose={() => setAddModalOpen(false)}
@@ -1316,6 +1461,13 @@ const EntitiesList = ({ entitie, title }) => {
         <ViewSalaModal
           entity={SelectedEntity}
           onClose={() => setViewModalOpen(false)}
+        />
+      )}
+
+      {ViewModalOpen && SelectedEntity && entitie === "equipo" && (
+        <ViewEquipoModal
+        entity={SelectedEntity}
+        onClose={() => setViewModalOpen(false)}
         />
       )}
 

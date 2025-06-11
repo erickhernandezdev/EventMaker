@@ -1,14 +1,17 @@
 import routerLogin from "./routes/loginRoutes.js";
 import routerRegister from "./routes/registerRoutes.js";
-import personaRoutes from './routes/personaRoutes.js';
+import personasRoutes from './routes/personaRoutes.js';
 import centroRoutes from './routes/centroRoutes.js';
 import routerProfile from "./routes/profileRoutes.js"
 import adminRoutes from "./routes/adminRoutes.js"
 import salasRoutes from "./routes/salaRoutes.js";
 import tiposServiciosRoutes from "./routes/tiposServiciosRoutes.js";
 import serviciosRoutes from "./routes/serviciosRoutes.js";
-import routerClient from "./routes/clientsRoutes.js";
+import routerClient from "./routes/clientsRoutes.js"
+import equipoRoutes from "./routes/equipoRoutes.js"
 import routerTipo from "./routes/tipoEquipoRoutes.js";
+import getCentroRoutes from "./routes/getCentroRoutes.js"
+import getModeloRoutes from "./routes/getModeloRoutes.js"
 import routerModelo from "./routes/modeloEquipoRoutes.js";
 
 import express from "express";
@@ -35,12 +38,15 @@ async function runApp() {
 
     app.use("/api/modelosEquipo", routerModelo);
     // Cuando se hagan solicitudes a "/api/personas", serán manejadas por personaRoutes
-    app.use("/api", personaRoutes);
+    app.use("/api/personas", personasRoutes);
+    app.use("/api/centros", getCentroRoutes);
+    app.use("/api/modelo", getModeloRoutes);
     app.use("/api", centroRoutes);
     app.use("/api", adminRoutes);
     app.use("/api", salasRoutes);
     app.use("/api", tiposServiciosRoutes);
     app.use("/api", serviciosRoutes);
+    app.use("/api", equipoRoutes);
     app.use("/api", routerTipo);
 
     app.use("/api/clients", routerClient);

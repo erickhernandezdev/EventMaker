@@ -27,6 +27,7 @@ export default function Admin() {
     { name: "Clientes", key: "clientes" },
     { name: "Tipos Servicio", key: "tiposServicios" },
     { name: "Servicios Adicionales", key: "servicios" },
+    { name: "Equipo", key: "equipo" },
     { name: "Tipos Equipos", key: "tipoEquipo" },
     { name: "Modelos Equipos", key: "modelosEquipo" }
   ];

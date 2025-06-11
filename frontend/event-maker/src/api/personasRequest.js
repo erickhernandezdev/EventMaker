@@ -11,5 +11,14 @@ export async function getAllPersonas() {
   return response.data;
 }
 
-// Aqui se agregan el resto de métodos para las peticiones a la API
-// relacionadas, en este caso con personas
+// Get by id.
+export async function getPersonaById(id) {
+  try {
+    const response = await axios.get(`/personas/${id}`);
+    return response.data;
+  } catch (error) {
+    console.error(`Error al obtener la persona con ID ${id}:`, error);
+    return null;
+  }
+}
+
