@@ -3,6 +3,7 @@ import { addTipoModel } from "../models/tipoEquipoModel.js";
 import { updateTipoModel } from "../models/tipoEquipoModel.js";
 import { deleteTipoModel } from "../models/tipoEquipoModel.js";
 import { searchTiposModel } from "../models/tipoEquipoModel.js";
+import { searchTipoByFilterModel } from "../models/tipoEquipoModel.js";
 
 // Se encarga de obtener todos los tipos de equipo de la base de datos
 export const getTipoController = async (req, res) => {
@@ -16,19 +17,6 @@ export const getTipoController = async (req, res) => {
     res.status(500).json({ error: "Error al obtener los tipos de equipo" }); // error 500(server).
   }
 };
-
-// Controlador para búsqueda
-export async function searchTipoController(req, res) {
-  const q = (req.query.q || "").toLowerCase();
-  try {
-    const resultados = await searchTiposModel(q);
-    res.json(resultados);
-  } catch (error) {
-    console.error("Error en searchTipoController:", error);
-    res.status(500).json({ error: "Error en la busqueda." });
-  }
-}
-
 
 // Se encarga de agregar un nuevo Tipo a la base de datos
 export const addTipoController = async (req, res) => {
@@ -77,5 +65,48 @@ export const deleteTipoController = async (req, res) => {
   } catch (error) {
     console.error("Error en el controlador:", error);
     res.status(500).json({ error: "Error al eliminar el Tipo de equipo" });
+  }
+};
+
+// Controlador para búsqueda
+export async function searchTipoController(req, res) {
+  const q = (req.query.q || "").toLowerCase();
+  try {
+    const resultados = await searchTiposModel(q);
+    res.json(resultados);
+  } catch (error) {
+    console.error("Error en searchTipoController:", error);
+    res.status(500).json({ error: "Error en la busqueda." });
+  }
+}
+
+// Controlador para el filtrado
+export const searchTipoControllerByFilter = async (req, res) => {
+  try {
+    const estado = req.query.status;
+
+    ////
+    console.log(
+      `[Controlador] Filtro recibido: '${estado}' (Tipo: ${typeof estado})`
+    );
+
+    if (!estado) {
+      return res
+        .status(400)
+        .json({ error: "Debe proporcionar un estado de filtrado." });
+    }
+    console.log("From Controller", estado);
+
+    const resultado = await searchTipoByFilterModel(estado);
+
+    ////
+    console.log(
+      `[Controlador] Resultado recibido del modelo: ${resultado.length} filas.`
+    );
+
+    res.json(resultado);
+  } catch (error) {
+    console.error("Error en el controlador de filtrado:", error);
+    res.status(500).json({ error: "Error al filtrar tipo equipo controlador." });
   }
 };

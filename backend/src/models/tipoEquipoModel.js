@@ -24,35 +24,6 @@ export async function getTipoModel() {
   }
 }
 
-// Función que busca tipos de equipos por nombre, descripción o nombre del creador
-export async function searchTiposModel(searchTerm) {
-  const connection = await getConnection();
-
-  const query = `
-    SELECT TE.*, P.PRIMER_NOMBRE, P.PRIMER_APELLIDO
-    FROM CENTRO_EVENTOS.TIPOS_EQUIPOS TE
-    JOIN CENTRO_EVENTOS.PERSONAS P ON TE.ID_PERSONA = P.ID_PERSONA
-    WHERE 
-      LOWER(TE.NOMBRE) LIKE '%' || :searchTerm || '%' OR
-      LOWER(TE.DESCRIPCION) LIKE '%' || :searchTerm || '%' OR
-      LOWER(P.PRIMER_NOMBRE) LIKE '%' || :searchTerm || '%' OR
-      LOWER(P.PRIMER_APELLIDO) LIKE '%' || :searchTerm || '%'
-    ORDER BY TE.ID_TIPO_EQUIPO
-  `;
-
-  const binds = { searchTerm: searchTerm.toLowerCase() };
-  const options = { outFormat: oracledb.OUT_FORMAT_OBJECT };
-
-  try {
-    const result = await connection.execute(query, binds, options);
-    return result.rows;
-  } catch (error) {
-    throw new Error("Error query de tipos de equipos.");
-  } finally {
-    await connection.close();
-  }
-}
-
 // Función que agrega un nuevo Tipo a la base de datos
 export async function addTipoModel(datosTipoEquipo) {
   // Se establece conexión con la base de datos
@@ -132,4 +103,68 @@ export async function deleteTipoModel(idTipoEquipo) {
 
   // Retornamos un mensaje que indica que la eliminación fue ejecutada
   return { mensaje: `Tipo de equipo con ID ${idTipoEquipo} eliminado correctamente.` };
+}
+
+// Función que busca tipo de equipo por nombre
+// Se comunica con una función PL/SQL en un paquete Oracle
+export async function searchTiposModel(q) {
+  const connection = await getConnection(); // Obtiene la conexión a la base de datos
+
+  // Parámetros que serán enviados al procedimiento PL/SQL
+  const binds = {
+    q,
+    cursor: { type: oracledb.CURSOR, dir: oracledb.BIND_OUT }, // Cursor de salida. Contendrá los resultados
+  };
+
+  try {
+    const result = await connection.execute(
+      `BEGIN PKG_TIPOS_EQUIPOS.BUSCAR_TIPOS_EQUIPOS(:q, :cursor); END;`,
+      binds,
+      { outFormat: oracledb.OUT_FORMAT_OBJECT }
+    );
+
+    // Procesa el cursor para obtener todas las filas
+    const resultSet = result.outBinds.cursor;
+    const rows = await resultSet.getRows();
+    await resultSet.close();
+
+    return rows; // Devuelve un array de objetos con los tipos de equipo encontrados
+  } catch (err) {
+    console.error("Error en PL/SQL en tipo equipo model", err);
+    throw new Error("Error al ejecutar bloque PL/SQL.");
+  } finally {
+    await connection.close();
+  }
+}
+
+// Funcion que filtra segun el estado recibido como parametro. Utiliza un procedimiento PL/SQL.
+export async function searchTipoByFilterModel(filtro) {
+  const connection = await getConnection();
+
+  // Parámetros que se envían al procedimiento PL/SQL
+  const binds = {
+    filtro,
+    result: { type: oracledb.CURSOR, dir: oracledb.BIND_OUT }, // Cursor de salida con los resultados
+  };
+
+  try {
+    // llamada al procedimiento del paquete Oracle
+    const result = await connection.execute(
+      `BEGIN PKG_TIPOS_EQUIPOS.FILTRAR_TIPOS_EQUIPOS(:filtro, :result); END;`,
+      binds,
+      { outFormat: oracledb.OUT_FORMAT_OBJECT }
+    );
+
+    // Procesamos los resultados del cursor
+    const resultSet = result.outBinds.result;
+    const rows = await resultSet.getRows();
+    await resultSet.close();
+
+    return rows; // Devuelve la lista de servicios filtrados
+  } catch (error) {
+    console.error("Error al ejecutar PL/SQL para filtro de tipo de equipo:", error);
+    throw new Error("Error al filtrar tipo de equipo modelo.");
+  } finally {
+    await connection.close();
+  }
 }

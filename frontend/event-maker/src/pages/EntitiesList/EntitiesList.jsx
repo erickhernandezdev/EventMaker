@@ -82,8 +82,8 @@ import {
   insertEquiposTipo,
   deleteEquiposTipo,
   updateEquiposTipo,
-  buscarEquiposTipo,
   filtrarEquiposTipo,
+  buscarEquiposTipo,
 } from "../../api/tipoEquipo.js";
 
 
