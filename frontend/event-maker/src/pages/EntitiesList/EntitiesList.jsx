@@ -1015,12 +1015,12 @@ const EntitiesList = ({ entitie, title }) => {
         {entitie == "centros" && (
           <DropdownFilter options={filterOptions} onSelect={handleCentrosFilterChange} />
         )}
-        {entitie != "tiposServicios" ? (
-          <SearchBar onSearch={handleSearch} placeholder={`Buscar ${entitie}...`} />
-        ) : (<SearchBar onSearch={handleSearch} placeholder={`Buscar tipo de servicio...`} />)}
         {entitie == "tipoEquipo" && (
           <DropdownFilter options={filterOptionsClient} onSelect={handleTipoFilterChange} />
         )}
+        {entitie != "tiposServicios" ? (
+          <SearchBar onSearch={handleSearch} placeholder={`Buscar ${entitie}...`} />
+        ) : (<SearchBar onSearch={handleSearch} placeholder={`Buscar tipo de servicio...`} />)}
       </div>
 
       {loading ? (
