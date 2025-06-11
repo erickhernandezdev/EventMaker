@@ -10,6 +10,8 @@ import serviciosRoutes from "./routes/serviciosRoutes.js";
 import routerClient from "./routes/clientsRoutes.js"
 import equipoRoutes from "./routes/equipoRoutes.js"
 import routerTipo from "./routes/tipoEquipoRoutes.js";
+import getCentroRoutes from "./routes/getCentroRoutes.js"
+import getModeloRoutes from "./routes/getModeloRoutes.js"
 
 import express from "express";
 import cors from 'cors';
@@ -34,6 +36,8 @@ async function runApp() {
     app.use("/api", routerProfile);
     // Cuando se hagan solicitudes a "/api/personas", serán manejadas por personaRoutes
     app.use("/api/personas", personasRoutes);
+    app.use("/api/centros", getCentroRoutes);
+    app.use("/api/modelo", getModeloRoutes);
     app.use("/api", centroRoutes);
     app.use("/api", adminRoutes);
     app.use("/api", salasRoutes);

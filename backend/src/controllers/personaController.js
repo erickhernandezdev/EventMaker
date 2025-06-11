@@ -20,6 +20,7 @@ export const getPersonaByIdController = async (req, res) => {
     const persona = await getPersonaByIdModel(id);
     if (persona) {
       console.log("Hay persona");
+      console.log(persona);
       res.json(persona);
     } else {
       res.status(404).json({ message: "Persona no encontrada" });

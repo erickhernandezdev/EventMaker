@@ -6,7 +6,7 @@ export async function getAllPersonas() {
   const connection = await getConnection();
   // Consulta SQL que queremos ejecutar
   const query = "SELECT * FROM PERSONAS";
-  console.log("LLEGO LA SOLICITUD PERSONA");
+  console.log("LLEGO LA SOLICITUD");
   // 'executeQuery' se encarga de enviar la consulta a la base de datos
   const result = await executeQuery(query);
 
@@ -24,7 +24,9 @@ export async function getAllPersonas() {
 export async function getPersonaByIdModel(id) {
   const connection = await getConnection();
   const query = "SELECT PRIMER_NOMBRE, PRIMER_APELLIDO FROM PERSONAS WHERE ID_PERSONA = :id";
-  console.log("LLEGO LA SOLICITUD PERSONA");
+
+  console.log("LLEGO LA SOLICITUD personas");
+
   // --- CORRECCIÓN ---
   // Pasa un objeto donde la clave 'id' coincide con la variable ':id' en el query.
   const result = await executeQuery(query, { id: id });
