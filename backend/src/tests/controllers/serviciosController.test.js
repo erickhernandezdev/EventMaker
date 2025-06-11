@@ -6,6 +6,8 @@ import {
   addServicioController,
   updateServicioController,
   deleteServicioController,
+  searchServicioController,
+  searchServicioControllerByFilter,
 } from "../../controllers/serviciosController.js";
 import * as servicioModel from "../../models/servicioModel.js";
 
@@ -15,6 +17,8 @@ app.get("/servicios", getServiciosController);
 app.post("/servicios", addServicioController);
 app.put("/servicios/:idServicio", updateServicioController);
 app.delete("/servicios/:idServicio", deleteServicioController);
+app.get("/servicios/search", searchServicioController);
+app.get("/servicios/filter", searchServicioControllerByFilter);
 
 vi.mock("../../models/servicioModel.js");
 
@@ -140,5 +144,58 @@ describe("DELETE /servicios/:idServicio", () => {
 
     expect(response.status).toBe(500);
     expect(response.body).toEqual({ error: "Error al eliminar el servicio" });
+  });
+});
+
+describe("GET /servicios/search", () => {
+  it("Debe devolver resultados de búsqueda correctamente", async () => {
+    const mockData = [{ id: 1, nombre: "Servicio Test", precio: 100 }];
+    const query = "servicio";
+
+    servicioModel.searchServicioModel.mockResolvedValue(mockData);
+
+    const response = await request(app).get(`/servicios/search?q=${query}`);
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual(mockData);
+  });
+
+  it("Debe manejar errores correctamente en la búsqueda", async () => {
+    servicioModel.searchServicioModel.mockRejectedValue(new Error("DB Error"));
+
+    const response = await request(app).get("/servicios/search?q=servicio");
+
+    expect(response.status).toBe(500);
+    expect(response.body).toEqual({ error: "Error en la busqueda." });
+  });
+});
+
+describe("GET /servicios/filter", () => {
+  it("Debe devolver servicios filtrados correctamente", async () => {
+    const mockData = [{ id: 2, nombre: "Servicio Disponible", estado: "A" }];
+    const filtro = "A";
+
+    servicioModel.searchServicioByFilterModel.mockResolvedValue(mockData);
+
+    const response = await request(app).get(`/servicios/filter?status=${filtro}`);
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual(mockData);
+  });
+
+  it("Debe manejar errores correctamente al filtrar", async () => {
+    servicioModel.searchServicioByFilterModel.mockRejectedValue(new Error("DB Error"));
+
+    const response = await request(app).get("/servicios/filter?status=A");
+
+    expect(response.status).toBe(500);
+    expect(response.body).toEqual({ error: "Error al filtrar servicios controlador." });
+  });
+
+  it("Debe devolver error si no se envía un filtro", async () => {
+    const response = await request(app).get("/servicios/filter");
+
+    expect(response.status).toBe(400);
+    expect(response.body).toEqual({ error: "Debe proporcionar un estado de filtrado." });
   });
 });
