@@ -18,8 +18,7 @@ const EditTipoModal = ({ formData, onClose, onSave, isLoading }) => {
   });
 
   // REGEX PARA VALIDAR FIELDS
-  const name_regex = /^[a-zA-Z0-9 ,._\/]{8,20}$/;
-  const desc_regex = /^[a-zA-Z0-9 ,._\/]{8,50}$/;
+  const name_regex = /^[a-zA-Z0-9 ,._\/]{5,30}$/;
 
   return (
     <Modal show onHide={onClose} backdrop="static" keyboard={false} centered>
@@ -52,7 +51,7 @@ const EditTipoModal = ({ formData, onClose, onSave, isLoading }) => {
                   pattern: {
                     value: name_regex,
                     message:
-                      "Debe tener entre 8 y 20 caracteres alfanuméricos.",
+                      "Debe tener entre 5 y 30 caracteres alfanuméricos.",
                   },
                 })}
                 isInvalid={isSubmitted && !!errors.nombre}
@@ -72,16 +71,17 @@ const EditTipoModal = ({ formData, onClose, onSave, isLoading }) => {
                 placeholder="Ingrese la descripcion del tipo de servicio"
                 {...register("DESCRIPCION", {
                   required: "Se requiere una descripcion.",
-                  minLength: {
-                    value: desc_regex,
-                    message: "Debe tener al menos 8 caracteres.",
+                  pattern: {
+                    value: /^(\b\w+\b[\s]*){3,}$/,
+                    message:
+                      "Debe tener minimo 3 palabras.",
                   },
                 })}
-                isInvalid={isSubmitted && !!errors.descripcion}
+                isInvalid={isSubmitted && !!errors.DESCRIPCION}
               />
-              {isSubmitted && errors.descripcion && (
+              {isSubmitted && errors.DESCRIPCION && (
                 <Form.Text className="text-danger">
-                  {errors.descripcion.message}
+                  {errors.DESCRIPCION.message}
                 </Form.Text>
               )}
             </Form.Group>
