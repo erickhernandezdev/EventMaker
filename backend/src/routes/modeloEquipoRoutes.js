@@ -1,4 +1,6 @@
 import express from "express";
+import { authenticateAdmin } from "../middleware/authenticationRole.js";
+import { authenticateJWT } from "../middleware/authenticationJWT.js";
 
 import {
     getModeloController,
@@ -7,11 +9,10 @@ import {
     //deleteTipoController,
     //searchTipoController,
 } from "../controllers/modeloEquipoController.js";
-
 const routerModelo = express.Router();
 
 // Cuando la ruta sea solicitada con get, se ejecutará la función de controller
-routerModelo.get("/", getModeloController);
+routerModelo.get("/", authenticateJWT, authenticateAdmin, getModeloController);
 // Cuando la ruta sea solicitada con post, se ejecutará la función de controller
 //routerTipo.post("/", addTipoController);
 // Cuando la ruta sea solicitada con put, se ejecutará la función de controller
