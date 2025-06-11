@@ -20,6 +20,13 @@ const EntityCard = ({ entity, type = "default", onView, onEdit, onDelete }) => {
             <p className="entity-email">{entity.email}</p>
           </>
         )}
+        {/* Mostrar marca y modelo si es de tipo `modeloEquipo` */}
+        {(type === "modelosEquipo") && (
+          <>
+            <p className="entity-email">{"Marca: " + entity.brand}</p>
+            <p className="entity-email">{"Modelo: " + entity.modele}</p>
+          </>
+        )}
       </div>
 
       <div className="entity-actions">

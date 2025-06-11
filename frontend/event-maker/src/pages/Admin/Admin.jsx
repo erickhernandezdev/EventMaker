@@ -27,7 +27,8 @@ export default function Admin() {
     { name: "Clientes", key: "clientes" },
     { name: "Tipos Servicio", key: "tiposServicios" },
     { name: "Servicios Adicionales", key: "servicios" },
-    { name: "Tipo de equipo", key: "tipoEquipo" }
+    { name: "Tipos Equipos", key: "tipoEquipo" },
+    { name: "Modelos Equipos", key: "modelosEquipo" }
   ];
 
   const initialOption = role === "S" ? superuserOptions[0].key : options[0].key;
