@@ -151,7 +151,8 @@ import EditTipoServicioModal from "../../components/Modals_ad/TiposServiciosModa
 
 // Importar modales de modelos de equipo físico 
 import ViewModelModal from "../../components/Modals_ad/ModelModals/ViewModelModal/ViewModelModal.jsx";
-//import AddModelModal from "../../components/Modals_ad/ModelModals/ViewModelModal/AddModelModal.jsx";
+import AddModelModal from "../../components/Modals_ad/ModelModals/AddModelModal/AddModelModal.jsx";
+import DeleteModelModal from "../../components/Modals_ad/ModelModals/DeleteModelModal/DeleteModelModal.jsx";
 
 import { getModeloById } from "../../api/getModelo.js";
 
@@ -461,7 +462,7 @@ const EntitiesList = ({ entitie, title }) => {
         });
 
         await Promise.all([dataPromise, delayPromise]);
-        
+
       } else if (entitie === "tipoEquipo") {
         const data = await getAllEquiposTipo();
         if (data.length === 0) {
@@ -469,7 +470,7 @@ const EntitiesList = ({ entitie, title }) => {
         } else {
           mapAndSetTipo(data);
         }
-      } else if (entitie == "modelosEquipo") {
+      } else if (entitie === "modelosEquipo") {
         const data = await getAllModelosEquipo();
         // TODO:
         console.log(data)
@@ -910,7 +911,7 @@ const EntitiesList = ({ entitie, title }) => {
     }
   };
 
-  const handleEquipoEditSave = async (datosActualizados) => { 
+  const handleEquipoEditSave = async (datosActualizados) => {
     setIsModifyingEntity(true);
     try {
       // Usa el argumento en lugar de 'EditEquipoFormData'
@@ -974,6 +975,9 @@ const EntitiesList = ({ entitie, title }) => {
       } else if (entitie === "equipo") {
         await deleteEquipo(SelectedEntity.ID_EQUIPO_FISICO);
         setToastMessage("Equipo fisico eliminado con éxito.");
+      } else if (entitie === "modelosEquipo") {
+        //Todo
+        setToastMessage("Modelo de equipo eliminado con éxito.");
       } else if (entitie === "tipoEquipo") {
         await deleteEquiposTipo(SelectedEntity.ID_TIPO_EQUIPO);
         setToastMessage("Tipo de equipo eliminado con éxito.");
@@ -1195,7 +1199,7 @@ const EntitiesList = ({ entitie, title }) => {
     <div className="entity-list-container">
       <div className="entity-list-header mt-4 mb-4">
         <h2>{title}</h2>
-        {(entitie !== "clientes" && entitie != "modelosEquipo") && (
+        {(entitie !== "clientes") && (
           <button className="btn-add" onClick={() => setAddModalOpen(true)}>
             Agregar
           </button>
@@ -1332,8 +1336,8 @@ const EntitiesList = ({ entitie, title }) => {
 
       {EditModalOpen && entitie === "equipo" && (
         <EditEquipoModal
-          entity={SelectedEntity}  
-          onSave={handleEquipoEditSave} 
+          entity={SelectedEntity}
+          onSave={handleEquipoEditSave}
           onClose={() => setEditModalOpen(false)}
           isLoading={isModifyingEntity}
         />
@@ -1376,6 +1380,13 @@ const EntitiesList = ({ entitie, title }) => {
           isLoading={isModifyingEntity}
         />
       )}
+      {DeleteModalOpen && entitie === "modelosEquipo" && (
+        <DeleteModelModal
+          onClose={() => setDeleteModalOpen(false)}
+          onConfirm={handleDeleteConfirm}
+          isLoading={isModifyingEntity}
+        />
+      )}
       {DeleteModalOpen && entitie === "tipoEquipo" && (
         <DeleteTipoModal
           onClose={() => setDeleteModalOpen(false)}
@@ -1405,6 +1416,16 @@ const EntitiesList = ({ entitie, title }) => {
           onClose={() => setAddModalOpen(false)}
           onCreate={handleCrearServicio}
           isLoading={isModifyingEntity}
+        />
+      )}
+
+      {AddModalOpen && entitie === "modelosEquipo" && (
+        <AddModelModal
+          onClose={() => setAddModalOpen(false)}
+          onCreate={handleCrearTipoServicio}
+          isLoading={isModifyingEntity}
+          typesEquipMap={tiposMap}
+
         />
       )}
 
@@ -1484,8 +1505,8 @@ const EntitiesList = ({ entitie, title }) => {
 
       {ViewModalOpen && SelectedEntity && entitie === "equipo" && (
         <ViewEquipoModal
-        entity={SelectedEntity}
-        onClose={() => setViewModalOpen(false)}
+          entity={SelectedEntity}
+          onClose={() => setViewModalOpen(false)}
         />
       )}
 

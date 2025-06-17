@@ -2,10 +2,14 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import Modal from "react-bootstrap/Modal";
 import { Button, Form } from "react-bootstrap";
-import Loading from "../../Loading/Loading";
-import { useAuth } from "../../../context/AuthContext";
+import Loading from "../../../Loading/Loading";
+import { useAuth } from "../../../../context/AuthContext";
+import "../../../ModalsEquipo/AddTipoModal/AddTipoModal.css"
 
-function AddModelModal({ onClose, onCreate, isLoading, tiposEquipoMap }) {
+// TODO:
+/* eslint-disable complexity */
+
+function AddModelModal({ onClose, onCreate, isLoading, typesEquipMap }) {
   const { auth } = useAuth(); // contexto
   const {
     register,
@@ -29,19 +33,19 @@ function AddModelModal({ onClose, onCreate, isLoading, tiposEquipoMap }) {
   return (
     <Modal show onHide={onClose} backdrop="static" keyboard={false} centered>
       {!isLoading && (
-        <Modal.Header closeButton>
-          <Modal.Title>Añadir nuevo modelo de equipo</Modal.Title>
+        <Modal.Header closeButton className="ag-ce-modal-header">
+          <Modal.Title>Añadir modelo de equipo</Modal.Title>
         </Modal.Header>
       )}
 
-      <Modal.Body>
+      <Modal.Body className="ag-ce-modal-body">
         {isLoading ? (
           <div className="delete-loading-wrapper">
             <p className="add-modal-message">Agregando modelo de equipo...</p>
             <Loading />
           </div>
         ) : (
-          <Form onSubmit={handleSubmit(onSubmit)} noValidate>
+          <Form className="ag-ce-full-form" onSubmit={handleSubmit(onSubmit)} noValidate>
             <Form.Group className="mb-3">
               <Form.Label>Nombre</Form.Label>
               <Form.Control
@@ -112,7 +116,7 @@ function AddModelModal({ onClose, onCreate, isLoading, tiposEquipoMap }) {
                 isInvalid={isSubmitted && !!errors.tipoEquipo}
               >
                 <option value="">Seleccione una opción</option>
-                {[...tiposEquipoMap.entries()].map(([id, nombre]) => (
+                {[...typesEquipMap.entries()].map(([id, nombre]) => (
                   <option key={id} value={id}>
                     {nombre}
                   </option>
@@ -127,12 +131,12 @@ function AddModelModal({ onClose, onCreate, isLoading, tiposEquipoMap }) {
       </Modal.Body>
 
       {!isLoading && (
-        <Modal.Footer>
-          <Button variant="secondary" onClick={onClose}>
+        <Modal.Footer className="ag-ce-modal-buttons">
+          <Button variant="ag-ce-secondary" onClick={onClose}>
             Cancelar
           </Button>
           <Button
-            variant="primary"
+            variant="ag-ce-primary"
             onClick={() => document.querySelector("form").requestSubmit()}
           >
             Crear
