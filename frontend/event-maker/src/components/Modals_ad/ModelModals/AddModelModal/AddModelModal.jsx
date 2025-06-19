@@ -53,6 +53,11 @@ function AddModelModal({ onClose, onCreate, isLoading, typesEquipMap }) {
                 placeholder="Ej: ThinkPad T14"
                 {...register("nombre", {
                   required: "Se requiere un nombre.",
+                  pattern: {
+                    value: /^[a-zA-Z0-9\s]{5,50}$/,
+                    message:
+                      "Debe tener entre 5 y 50 caracteres alfanuméricos.",
+                  },
                 })}
                 isInvalid={isSubmitted && !!errors.nombre}
               />
@@ -68,6 +73,11 @@ function AddModelModal({ onClose, onCreate, isLoading, typesEquipMap }) {
                 placeholder="Ej: Lenovo"
                 {...register("marca", {
                   required: "Se requiere la marca.",
+                  pattern: {
+                    value: /^[a-zA-Z0-9\s]{2,30}$/,
+                    message:
+                      "Debe tener entre 2 y 30 caracteres alfanuméricos.",
+                  },
                 })}
                 isInvalid={isSubmitted && !!errors.marca}
               />
@@ -82,7 +92,12 @@ function AddModelModal({ onClose, onCreate, isLoading, typesEquipMap }) {
                 type="text"
                 placeholder="Ej: T14 Gen 2"
                 {...register("modelo", {
-                  required: "Se requiere el modelo.",
+                  required: "Se requiere el modelo del equipo.",
+                  pattern: {
+                    value: /^[a-zA-Z0-9\s]{2,30}$/,
+                    message:
+                      "Debe tener entre 2 y 30 caracteres alfanuméricos.",
+                  },
                 })}
                 isInvalid={isSubmitted && !!errors.modelo}
               />
@@ -99,6 +114,11 @@ function AddModelModal({ onClose, onCreate, isLoading, typesEquipMap }) {
                 placeholder="Describa el modelo brevemente"
                 {...register("descripcion", {
                   required: "Se requiere una descripción.",
+                  pattern: {
+                    value: /^(\b\w+\b[\s]*){3,}$/,
+                    message:
+                      "Debe tener mínimo 3 palabras.",
+                  },
                 })}
                 isInvalid={isSubmitted && !!errors.descripcion}
               />
@@ -110,7 +130,7 @@ function AddModelModal({ onClose, onCreate, isLoading, typesEquipMap }) {
             <Form.Group className="mb-3">
               <Form.Label>Tipo de equipo</Form.Label>
               <Form.Select
-                {...register("tipoEquipo", {
+                {...register("id_tipo_equipo", {
                   required: "Debe seleccionar un tipo de equipo.",
                 })}
                 isInvalid={isSubmitted && !!errors.tipoEquipo}
