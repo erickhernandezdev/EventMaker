@@ -6,8 +6,6 @@ import Loading from "../../../Loading/Loading";
 import { useAuth } from "../../../../context/AuthContext";
 import "../../../ModalsEquipo/AddTipoModal/AddTipoModal.css"
 
-// TODO:
-/* eslint-disable complexity */
 
 function AddModelModal({ onClose, onCreate, isLoading, typesEquipMap }) {
   const { auth } = useAuth(); // contexto
@@ -54,7 +52,7 @@ function AddModelModal({ onClose, onCreate, isLoading, typesEquipMap }) {
                 {...register("nombre", {
                   required: "Se requiere un nombre.",
                   pattern: {
-                    value: /^[a-zA-Z0-9\s]{5,50}$/,
+                    value: /^[a-zA-ZáéíóúÁÉÍÓÚñÑ0-9\s]{5,50}$/,
                     message:
                       "Debe tener entre 5 y 50 caracteres alfanuméricos.",
                   },
@@ -74,7 +72,7 @@ function AddModelModal({ onClose, onCreate, isLoading, typesEquipMap }) {
                 {...register("marca", {
                   required: "Se requiere la marca.",
                   pattern: {
-                    value: /^[a-zA-Z0-9\s]{2,30}$/,
+                    value: /^[a-zA-ZáéíóúÁÉÍÓÚñÑ0-9\s]{2,30}$/,
                     message:
                       "Debe tener entre 2 y 30 caracteres alfanuméricos.",
                   },
@@ -94,7 +92,7 @@ function AddModelModal({ onClose, onCreate, isLoading, typesEquipMap }) {
                 {...register("modelo", {
                   required: "Se requiere el modelo del equipo.",
                   pattern: {
-                    value: /^[a-zA-Z0-9\s]{2,30}$/,
+                    value: /^[a-zA-ZáéíóúÁÉÍÓÚñÑ0-9\s]{2,30}$/,
                     message:
                       "Debe tener entre 2 y 30 caracteres alfanuméricos.",
                   },
@@ -133,7 +131,7 @@ function AddModelModal({ onClose, onCreate, isLoading, typesEquipMap }) {
                 {...register("id_tipo_equipo", {
                   required: "Debe seleccionar un tipo de equipo.",
                 })}
-                isInvalid={isSubmitted && !!errors.tipoEquipo}
+                isInvalid={isSubmitted && !!errors.id_tipo_equipo}
               >
                 <option value="">Seleccione una opción</option>
                 {[...typesEquipMap.entries()].map(([id, nombre]) => (
@@ -143,7 +141,7 @@ function AddModelModal({ onClose, onCreate, isLoading, typesEquipMap }) {
                 ))}
               </Form.Select>
               <Form.Control.Feedback type="invalid">
-                {errors.tipoEquipo?.message}
+                {errors.id_tipo_equipo?.message}
               </Form.Control.Feedback>
             </Form.Group>
           </Form>

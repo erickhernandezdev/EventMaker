@@ -153,6 +153,7 @@ import EditTipoServicioModal from "../../components/Modals_ad/TiposServiciosModa
 import ViewModelModal from "../../components/Modals_ad/ModelModals/ViewModelModal/ViewModelModal.jsx";
 import AddModelModal from "../../components/Modals_ad/ModelModals/AddModelModal/AddModelModal.jsx";
 import DeleteModelModal from "../../components/Modals_ad/ModelModals/DeleteModelModal/DeleteModelModal.jsx";
+import EditModelModal from "../../components/Modals_ad/ModelModals/EditModelModal/EditModelModal.jsx";
 
 import { getModeloById } from "../../api/getModelo.js";
 
@@ -267,6 +268,15 @@ const EntitiesList = ({ entitie, title }) => {
     NOMBRE: "",
     DESCRIPCION: "",
   });
+
+  const [EditModelFormData, setEditModelFormData] = useState({
+    NOMBRE: "",
+    MARCA: "",
+    DESCRIPCION: "",
+    MODELO: "",
+    ID_TIPO_EQUIPO: 0
+  });
+
 
   // Estado para almacenar la entidad seleccionada para editar o eliminar
   const [SelectedEntity, setSelectedEntity] = useState(null);
@@ -757,6 +767,14 @@ const EntitiesList = ({ entitie, title }) => {
     } else if (entitie === "equipo") {
       setSelectedEntity(entity);
       setEditModalOpen(true);
+    } else if (entitie === "modelosEquipo") {
+      setEditModelFormData({
+        NOMBRE: entity.NOMBRE,
+        DESCRIPCION: entity.DESCRIPCION,
+        MARCA: entity.MARCA,
+        MODELO: entity.MODELO,
+        ID_TIPO_EQUIPO: entity.ID_TIPO_EQUIPO
+      });
     }
     setEditModalOpen(true);
   };
@@ -943,6 +961,25 @@ const EntitiesList = ({ entitie, title }) => {
     } catch (error) {
       console.error("Error al actualizar el equipo:", error);
       setToastMessage("Error al editar equipo.");
+      setToastType("error");
+      setShowToast(true);
+    } finally {
+      setIsModifyingEntity(false);
+    }
+  };
+
+  const handleModelEditSave = async (nuevosDatos) => {
+    setIsModifyingEntity(true);
+    try {
+      //await updateModel(SelectedEntity.ID_TIPO_EQUIPO, nuevosDatos);
+      setToastMessage("Modelo editado con éxito.");
+      setToastType("success");
+      setShowToast(true);
+      setEditModalOpen(false);
+      await fetchData();
+    } catch (error) {
+      console.error("Error al actualizar el modelo:", error);
+      setToastMessage("Error al editar el modelo.");
       setToastType("error");
       setShowToast(true);
     } finally {
@@ -1340,6 +1377,16 @@ const EntitiesList = ({ entitie, title }) => {
           onSave={handleEquipoEditSave}
           onClose={() => setEditModalOpen(false)}
           isLoading={isModifyingEntity}
+        />
+      )}
+
+      {EditModalOpen && entitie === "modelosEquipo" && (
+        <EditModelModal
+          formData={EditModelFormData}
+          onSave={handleModelEditSave}
+          onClose={() => setEditModalOpen(false)}
+          isLoading={isModifyingEntity}
+          typesEquipMap={tiposMap}
         />
       )}
 
