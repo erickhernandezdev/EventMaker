@@ -84,6 +84,7 @@ import {
   buscarEquipos,
   filtrarEquipos,
 } from "../../api/equipo.js";
+
 // Imports Tipo de equipo físico
 import {
   getAllEquiposTipo,
@@ -101,6 +102,7 @@ import {
   deleteModeloEquipo,
   updateModeloEquipo,
   buscarModelos,
+  filtrarModelosEquipo
 } from "../../api/modelosEquipo.js";
 
 // Import centro modals
@@ -209,7 +211,14 @@ const EntitiesList = ({ entitie, title }) => {
     { value: 'INACTIVOS_ZA', label: 'Z-A Inactivos' }
   ];
 
-
+  const filterOptionsModelos = [
+    { value: 'NOMBRE_AZ', label: 'Nombre A-Z' },
+    { value: 'NOMBRE_ZA', label: 'Nombre Z-A' },
+    { value: 'MARCA_AZ', label: 'Marca A-Z' },
+    { value: 'MARCA_ZA', label: 'Marca Z-A' },
+    { value: 'MODELO_AZ', label: 'Modelo A-Z' },
+    { value: 'MODELO_ZA', label: 'Modelo Z-A' }
+  ];
 
   const [EditAdminFormData, setEditAdminFormData] = useState({
     CORREO_ELECTRONICO: "",
@@ -1168,6 +1177,7 @@ const EntitiesList = ({ entitie, title }) => {
     }
   };
 
+  // Función para procesar el filtrado por tipo de equipo
   const handleTipoFilterChange = async (selectedOption) => {
     setLoading(true);
     setCurrentPage(1);
@@ -1186,6 +1196,24 @@ const EntitiesList = ({ entitie, title }) => {
     }
   };
 
+  // Función para procesar el filtrado por modelo de equipo
+  const handleModeloFilterChange = async (selectedOption) => {
+    setLoading(true);
+    setCurrentPage(1);
+
+    try {
+      const filterValue = selectedOption.value || selectedOption;
+      const data = await filtrarModelosEquipo(filterValue);
+      mapAndSetModelosEquipo(data);
+    } catch (error) {
+      console.error("Error al filtrar:", error);
+      setToastMessage("Error al aplicar el filtro.");
+      setToastType("error");
+      setShowToast(true);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   // Función para manejar la confirmación de eliminación de Salas
   const handleSalaDeleteConfirm = async () => {
@@ -1264,10 +1292,13 @@ const EntitiesList = ({ entitie, title }) => {
           <DropdownFilter options={filterOptions} onSelect={handleCentrosFilterChange} />
         )}
         {entitie == "tipoEquipo" && (
-          <DropdownFilter options={filterOptionsClient} onSelect={handleTipoFilterChange} />
+          <DropdownFilter options={filterOptions} onSelect={handleTipoFilterChange} />
         )}
         {entitie == "equipo" && ( // Equipo.
           <DropdownFilter options={filterOptions} onSelect={handleEquipoFilterChange} />
+        )}
+        {entitie == "modelosEquipo" && ( // Equipo.
+          <DropdownFilter options={filterOptionsModelos} onSelect={handleModeloFilterChange} />
         )}
         <SearchBar
           onSearch={handleSearch}
@@ -1291,7 +1322,11 @@ const EntitiesList = ({ entitie, title }) => {
         <div className="description-message">
           {entitie == "modelosEquipo"
             ? "No hay modelos disponibles."
-            : `No hay ${entitie} disponibles.`
+            : entitie == "tiposServicios"
+              ? "No hay tipos de servicios disponibles."
+              : entitie == "tipoEquipo"
+                ? "No hay tipos de equipos disponibles."
+                : `No hay ${entitie} disponibles.`
           }
         </div>
       ) : (

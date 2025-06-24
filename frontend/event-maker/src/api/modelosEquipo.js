@@ -35,3 +35,14 @@ export const buscarModelos = async (q) => {
     throw err;
   }
 }
+
+// Función para filtrar los modelos de equipo
+export const filtrarModelosEquipo = async (filtro) => {
+  try {
+    const response = await axiosInstance.get(`/modelosEquipo/filter?status=${encodeURIComponent(filtro)}`);
+    return response.data;
+  } catch (err) {
+    console.error("Error al filtrar los modelos de equipo: ", err);
+    throw err;
+  }
+};

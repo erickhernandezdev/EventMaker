@@ -3,7 +3,8 @@ import {
   addModeloModel,
   deleteModeloModel,
   updateModeloModel,
-  searchModelosModel
+  searchModelosModel,
+  filterModelosModel
 } from "../models/modeloEquipoModel.js";
 
 // Se encarga de obtener todos los modelos de equipo de la base de datos
@@ -77,4 +78,21 @@ export async function searchModeloController(req, res) {
     res.status(500).json({ error: "Error en la busqueda." });
   }
 }
+
+// Controlador para el filtrado de los modelos de equipo
+export const filterModeloController = async (req, res) => {
+  try {
+    const estado = req.query.status;
+    if (!estado) {
+      return res
+        .status(400)
+        .json({ error: "Debe proporcionar un orden de filtrado." });
+    }
+    const resultado = await filterModelosModel(estado);
+    res.json(resultado);
+  } catch (error) {
+    console.error("Error en el controlador de filtrado para modelos de equipo:", error);
+    res.status(500).json({ error: "Error al filtrar el modelo de equipo." });
+  }
+};
 
