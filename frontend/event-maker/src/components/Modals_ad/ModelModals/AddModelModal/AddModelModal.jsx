@@ -52,7 +52,7 @@ function AddModelModal({ onClose, onCreate, isLoading, typesEquipMap }) {
                 {...register("nombre", {
                   required: "Se requiere un nombre.",
                   pattern: {
-                    value: /^[a-zA-ZáéíóúÁÉÍÓÚñÑ0-9\s]{5,50}$/,
+                    value: /^[a-zA-ZáéíóúÁÉÍÓÚñÑ0-9\s_-]{5,5}$/,
                     message:
                       "Debe tener entre 5 y 50 caracteres alfanuméricos.",
                   },
@@ -72,7 +72,7 @@ function AddModelModal({ onClose, onCreate, isLoading, typesEquipMap }) {
                 {...register("marca", {
                   required: "Se requiere la marca.",
                   pattern: {
-                    value: /^[a-zA-ZáéíóúÁÉÍÓÚñÑ0-9\s]{2,30}$/,
+                    value: /^[a-zA-ZáéíóúÁÉÍÓÚñÑ0-9\s_-]{2,30}$/,
                     message:
                       "Debe tener entre 2 y 30 caracteres alfanuméricos.",
                   },
@@ -92,7 +92,7 @@ function AddModelModal({ onClose, onCreate, isLoading, typesEquipMap }) {
                 {...register("modelo", {
                   required: "Se requiere el modelo del equipo.",
                   pattern: {
-                    value: /^[a-zA-ZáéíóúÁÉÍÓÚñÑ0-9\s]{2,30}$/,
+                    value: /^[a-zA-ZáéíóúÁÉÍÓÚñÑ0-9\s_-]{2,30}$/,
                     message:
                       "Debe tener entre 2 y 30 caracteres alfanuméricos.",
                   },

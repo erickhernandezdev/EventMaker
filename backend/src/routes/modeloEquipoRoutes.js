@@ -5,7 +5,7 @@ import { authenticateJWT } from "../middleware/authenticationJWT.js";
 import {
     getModeloController,
     addModeloController,
-    //updateTipoController,
+    updateModeloController,
     deleteModeloController,
     //searchTipoController,
 } from "../controllers/modeloEquipoController.js";
@@ -16,7 +16,7 @@ routerModelo.get("/", authenticateJWT, authenticateAdmin, getModeloController);
 // Cuando la ruta sea solicitada con post, se ejecutará la función de controller
 routerModelo.post("/", authenticateJWT, authenticateAdmin, addModeloController);
 // Cuando la ruta sea solicitada con put, se ejecutará la función de controller
-//routerTipo.put("/:idTipoEquipo", updateTipoController);
+routerModelo.put("/:idModeloEquipo", updateModeloController);
 // Cuando la ruta sea solicitada con delete, se ejecutará la función de controller
 routerModelo.delete("/:idModeloEquipo", authenticateJWT, authenticateAdmin, deleteModeloController);
 // Busqueda

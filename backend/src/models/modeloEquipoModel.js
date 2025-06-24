@@ -70,6 +70,34 @@ export async function deleteModeloModel(idModeloEquipo) {
   return { mensaje: `Modelo de equipo con ID ${idModeloEquipo} eliminado correctamente.` };
 }
 
+// Función que actualiza un modelo de equipo en la base de datos
+export async function updateModeloModel(idModeloEquipo, nuevosDatos) {
+  // Consulta SQL de actualización usando el ID del modelo de servicio
+  const query = `
+    UPDATE MODELOS_EQUIPOS
+    SET NOMBRE = :1,
+      MARCA = :2,
+      MODELO = :3,
+      DESCRIPCION = :4,
+      ID_TIPO_EQUIPO = :6
+    WHERE ID_MODELO_EQUIPO = :7`;
+
+  const values = [
+    nuevosDatos.NOMBRE,
+    nuevosDatos.MARCA,
+    nuevosDatos.MODELO,
+    nuevosDatos.DESCRIPCION,
+    nuevosDatos.ID_TIPO_EQUIPO,
+    idModeloEquipo
+  ];
+
+  // 'executeQuery' se encarga de enviar la consulta a la base de datos
+  await executeQuery(query, values);
+
+  // Retornamos un mensaje que indica que la actualización fue ejecutada
+  return { message: "Modelo de Equipo modificado correctamente." };
+}
+
 
 
 

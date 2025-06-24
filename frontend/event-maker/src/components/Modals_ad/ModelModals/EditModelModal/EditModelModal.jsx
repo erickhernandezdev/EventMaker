@@ -22,7 +22,10 @@ const EditModelModal = ({ formData, onClose, onSave, isLoading, typesEquipMap })
         </Modal.Header>
       )}
       <Form
-        onSubmit={handleSubmit((data) => onSave(data))}
+        onSubmit={handleSubmit((data) => {
+          const payload = { ...data, ID_MODELO_EQUIPO: formData.ID_MODELO_EQUIPO };
+          onSave(payload);
+        })}
         className="ed-ce-full-form"
         noValidate
       >
@@ -44,7 +47,7 @@ const EditModelModal = ({ formData, onClose, onSave, isLoading, typesEquipMap })
                 {...register("NOMBRE", {
                   required: "Se requiere un nombre.",
                   pattern: {
-                    value: /^[a-zA-ZáéíóúÁÉÍÓÚñÑ0-9\s]{5,50}$/,
+                    value: /^[a-zA-ZáéíóúÁÉÍÓÚñÑ0-9\s_-]{5,50}$/,
                     message:
                       "Debe tener entre 5 y 50 caracteres alfanuméricos.",
                   },
@@ -66,7 +69,7 @@ const EditModelModal = ({ formData, onClose, onSave, isLoading, typesEquipMap })
                 {...register("MARCA", {
                   required: "Se requiere la marca.",
                   pattern: {
-                    value: /^[a-zA-ZáéíóúÁÉÍÓÚñÑ0-9\s]{2,30}$/,
+                    value: /^[a-zA-ZáéíóúÁÉÍÓÚñÑ0-9\s_-]{2,30}$/,
                     message:
                       "Debe tener entre 2 y 30 caracteres alfanuméricos.",
                   },
@@ -88,7 +91,7 @@ const EditModelModal = ({ formData, onClose, onSave, isLoading, typesEquipMap })
                 {...register("MODELO", {
                   required: "Se requiere el modelo del equipo.",
                   pattern: {
-                    value: /^[a-zA-ZáéíóúÁÉÍÓÚñÑ0-9\s]{2,30}$/,
+                    value: /^[a-zA-ZáéíóúÁÉÍÓÚñÑ0-9\s_-]{2,30}$/,
                     message:
                       "Debe tener entre 2 y 30 caracteres alfanuméricos.",
                   },
@@ -112,7 +115,7 @@ const EditModelModal = ({ formData, onClose, onSave, isLoading, typesEquipMap })
                 {...register("DESCRIPCION", {
                   required: "Se requiere una descripcion.",
                   pattern: {
-                    value: /^(\b\w+\b[\s]*){3,}$/,
+                    value: /^(\b[\wÀ-ÿñÑ]+\b[\s]*){3,}$/,
                     message:
                       "Debe tener minimo 3 palabras.",
                   },

@@ -269,12 +269,14 @@ const EntitiesList = ({ entitie, title }) => {
     DESCRIPCION: "",
   });
 
+  // Estado para almacenar los datos del formulario de edición de un modelo de equipo.
   const [EditModelFormData, setEditModelFormData] = useState({
     NOMBRE: "",
     MARCA: "",
     DESCRIPCION: "",
     MODELO: "",
-    ID_TIPO_EQUIPO: 0
+    ID_TIPO_EQUIPO: 0,
+    ID_MODELO_EQUIPO: 0
   });
 
 
@@ -772,7 +774,8 @@ const EntitiesList = ({ entitie, title }) => {
         DESCRIPCION: entity.DESCRIPCION,
         MARCA: entity.MARCA,
         MODELO: entity.MODELO,
-        ID_TIPO_EQUIPO: entity.ID_TIPO_EQUIPO
+        ID_TIPO_EQUIPO: entity.ID_TIPO_EQUIPO,
+        ID_MODELO_EQUIPO: entity.ID_MODELO_EQUIPO
       });
     }
     setEditModalOpen(true);
@@ -970,7 +973,7 @@ const EntitiesList = ({ entitie, title }) => {
   const handleModelEditSave = async (nuevosDatos) => {
     setIsModifyingEntity(true);
     try {
-      //await updateModel(SelectedEntity.ID_TIPO_EQUIPO, nuevosDatos);
+      await updateModeloEquipo(SelectedEntity.ID_MODELO_EQUIPO, nuevosDatos);
       setToastMessage("Modelo editado con éxito.");
       setToastType("success");
       setShowToast(true);
