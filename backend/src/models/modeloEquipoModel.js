@@ -1,58 +1,63 @@
 import oracledb from "oracledb";
-import { getConnection } from "../config/databaseConfig.js";
+import { getConnection, executeQuery } from "../config/databaseConfig.js";
 
-/*
+// Función que devuelve los modelos y tipos de equipo obtenidos desde la base de datos
 export async function getModelosEquipo() {
-    // Consulta SQL que queremos ejecutar
-    const query = "SELECT * FROM MODELOS_EQUIPOS";
-    // 'executeQuery' se encarga de enviar la consulta a la base de datos
-    const result = await executeQuery(query);
+  // abrimos la conexión 
+  const connection = await getConnection();
+  // declaramos dos cursores 
+  const binds = {
+    p_modelos: { type: oracledb.CURSOR, dir: oracledb.BIND_OUT },
+    p_tipos: { type: oracledb.CURSOR, dir: oracledb.BIND_OUT }
+  };
+  try {
+    const result = await connection.execute(
+      `BEGIN PKG_MODELOS.OBTENER_MODELOS(:p_modelos, :p_tipos); END;`,
+      binds,
+      { outFormat: oracledb.OUT_FORMAT_OBJECT }
+    );
+    // almacenar el resultado
+    const modelosCursor = result.outBinds.p_modelos;
+    const tiposCursor = result.outBinds.p_tipos;
 
-    // Si la consulta devuelve resultados, los retornamos
-    // Si no, retornamos un mensaje indicando que no se encontraron resultados
-    if (result && result.length > 0) {
-        return result;
-    } else {
-        console.log("No se encontraron Modelos de Equipos en la base de datos.");
-        return [];
-    }
-}*/
+    const modelos = await modelosCursor.getRows();
+    const tipos = await tiposCursor.getRows();
 
-export async function getModelosEquipo() {
-    // abrimos la conexión 
-    const connection = await getConnection();
-    // declaramos dos cursores 
-    const binds = {
-        p_modelos: { type: oracledb.CURSOR, dir: oracledb.BIND_OUT },
-        p_tipos: { type: oracledb.CURSOR, dir: oracledb.BIND_OUT }
+    await modelosCursor.close();
+    await tiposCursor.close();
+
+    return {
+      // revisar que el resultado no sea nulo o indefinido 
+      modelos: Array.isArray(modelos) ? modelos : [],
+      tipos: Array.isArray(tipos) ? tipos : []
     };
-    try {
-        const result = await connection.execute(
-            `BEGIN PKG_MODELOS.OBTENER_MODELOS(:p_modelos, :p_tipos); END;`,
-            binds,
-            { outFormat: oracledb.OUT_FORMAT_OBJECT }
-        );
-        // almacenar el resultado
-        const modelosCursor = result.outBinds.p_modelos;
-        const tiposCursor = result.outBinds.p_tipos;
+  } catch (error) {
+    console.error("Error al obtener modelos y tipos de equipo:", error);
+    throw new Error("No se pudo obtener la información de modelos y tipos de equipo.");
+  } finally {
+    await connection.close();
+  }
+}
 
-        const modelos = await modelosCursor.getRows();
-        const tipos = await tiposCursor.getRows();
+// Función que realiza la consulta que agrega un nuevo modelo a la base de datos
+export async function addModeloModel(modeloEquipo) {
+  const insertQuery = `
+    INSERT INTO MODELOS_EQUIPOS 
+    (NOMBRE, MARCA, MODELO, DESCRIPCION, ID_PERSONA, ID_TIPO_EQUIPO)
+    VALUES (:1, :2, :3, :4, :5, :6)`;
+  const params = [
+    modeloEquipo.NOMBRE,
+    modeloEquipo.MARCA,
+    modeloEquipo.MODELO,
+    modeloEquipo.DESCRIPCION,
+    modeloEquipo.ID_PERSONA,
+    modeloEquipo.ID_TIPO_EQUIPO,
+  ];
+  // 'executeQuery' se encarga de enviar la consulta a la base de datos
+  await executeQuery(insertQuery, params);
 
-        await modelosCursor.close();
-        await tiposCursor.close();
-
-        return {
-            // revisar que el resultado no sea nulo o indefinido 
-            modelos: Array.isArray(modelos) ? modelos : [],
-            tipos: Array.isArray(tipos) ? tipos : []
-        };
-    } catch (error) {
-        console.error("Error al obtener modelos y tipos de equipo:", error);
-        throw new Error("No se pudo obtener la información de modelos y tipos de equipo.");
-    } finally {
-        await connection.close();
-    }
+  // Retornamos un mensaje que indica que la inserción fue ejecutada
+  return { message: "Modelo de equipo agregado correctamente" };
 }
 
 

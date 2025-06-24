@@ -97,9 +97,9 @@ import {
 // Imports modelos de equipo físico
 import {
   getAllModelosEquipo,
-  //insertModelosEquipo,
-  //deleteModelosEquipo,
-  //updateModelosEquipo,
+  insertModeloEquipo,
+  deleteModeloEquipo,
+  updateModeloEquipo,
 } from "../../api/modelosEquipo.js";
 
 // Import centro modals
@@ -684,11 +684,10 @@ const EntitiesList = ({ entitie, title }) => {
   };
 
   // Crear un tipo de equipo físico
-  const handleCrearModelo = async (nuevoTipo) => {
+  const handleCrearModelo = async (nuevoModelo) => {
     setIsModifyingEntity(true);
     try {
-      //await insertModeloEquipo(nuevoTipo);
-      alert("Por implementar");
+      await insertModeloEquipo(nuevoModelo);
       setToastMessage("Tipo de equipo agregado con éxito!");
       setToastType("success");
       setAddModalOpen(false);
@@ -1469,10 +1468,9 @@ const EntitiesList = ({ entitie, title }) => {
       {AddModalOpen && entitie === "modelosEquipo" && (
         <AddModelModal
           onClose={() => setAddModalOpen(false)}
-          onCreate={handleCrearTipoServicio}
+          onCreate={handleCrearModelo}
           isLoading={isModifyingEntity}
           typesEquipMap={tiposMap}
-
         />
       )}
 

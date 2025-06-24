@@ -21,7 +21,7 @@ function AddModelModal({ onClose, onCreate, isLoading, typesEquipMap }) {
       MARCA: data.marca,
       MODELO: data.modelo,
       DESCRIPCION: data.descripcion,
-      ID_TIPO_EQUIPO: parseInt(data.tipoEquipo),
+      ID_TIPO_EQUIPO: parseInt(data.id_tipo_equipo),
       ID_PERSONA: auth.idUser, // persona que lo está agregando
     };
     await onCreate(nuevoModelo);
@@ -113,7 +113,7 @@ function AddModelModal({ onClose, onCreate, isLoading, typesEquipMap }) {
                 {...register("descripcion", {
                   required: "Se requiere una descripción.",
                   pattern: {
-                    value: /^(\b\w+\b[\s]*){3,}$/,
+                    value: /^(\b[\wÀ-ÿñÑ]+\b[\s]*){3,}$/,
                     message:
                       "Debe tener mínimo 3 palabras.",
                   },
