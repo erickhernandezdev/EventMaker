@@ -60,6 +60,17 @@ export async function addModeloModel(modeloEquipo) {
   return { message: "Modelo de equipo agregado correctamente" };
 }
 
+// Función que elimina un modelo de equipo de la base de datos
+export async function deleteModeloModel(idModeloEquipo) {
+  // Consulta SQL de eliminación usando el ID
+  const query = "DELETE FROM MODELOS_EQUIPOS WHERE ID_MODELO_EQUIPO = :1";
+  // Se ejecuta la consulta con el parámetro que se pasa desde el frontend
+  await executeQuery(query, [idModeloEquipo]);
+  // Retornamos un mensaje que indica que la eliminación fue ejecutada
+  return { mensaje: `Modelo de equipo con ID ${idModeloEquipo} eliminado correctamente.` };
+}
+
+
 
 
 

@@ -688,13 +688,13 @@ const EntitiesList = ({ entitie, title }) => {
     setIsModifyingEntity(true);
     try {
       await insertModeloEquipo(nuevoModelo);
-      setToastMessage("Tipo de equipo agregado con éxito!");
+      setToastMessage("Modelo de equipo agregado con éxito!");
       setToastType("success");
       setAddModalOpen(false);
       await fetchData();
     } catch (error) {
-      console.error("Error al agregar tipo de equipo:", error);
-      setToastMessage("Error al agregar tipo de equipo.");
+      console.error("Error al agregar modelo de equipo:", error);
+      setToastMessage("Error al agregar modelo de equipo.");
       setToastType("error");
     } finally {
       setIsModifyingEntity(false);
@@ -1010,9 +1010,9 @@ const EntitiesList = ({ entitie, title }) => {
         setToastMessage("Tipo de Servicio eliminado con éxito.");
       } else if (entitie === "equipo") {
         await deleteEquipo(SelectedEntity.ID_EQUIPO_FISICO);
-        setToastMessage("Equipo fisico eliminado con éxito.");
+        setToastMessage("Equipo físico eliminado con éxito.");
       } else if (entitie === "modelosEquipo") {
-        //Todo
+        await deleteModeloEquipo(SelectedEntity.ID_MODELO_EQUIPO);
         setToastMessage("Modelo de equipo eliminado con éxito.");
       } else if (entitie === "tipoEquipo") {
         await deleteEquiposTipo(SelectedEntity.ID_TIPO_EQUIPO);
