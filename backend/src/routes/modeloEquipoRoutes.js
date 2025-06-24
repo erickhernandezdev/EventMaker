@@ -7,7 +7,7 @@ import {
     addModeloController,
     updateModeloController,
     deleteModeloController,
-    //searchTipoController,
+    searchModeloController,
 } from "../controllers/modeloEquipoController.js";
 const routerModelo = express.Router();
 
@@ -20,7 +20,8 @@ routerModelo.put("/:idModeloEquipo", updateModeloController);
 // Cuando la ruta sea solicitada con delete, se ejecutará la función de controller
 routerModelo.delete("/:idModeloEquipo", authenticateJWT, authenticateAdmin, deleteModeloController);
 // Busqueda
-// Ejemplo: GET /tipoEquipo/search?q=pedro
-//routerTipo.get("/search", searchTipoController);
+// Ejemplo: GET /modeloEquipo/search?q=samsung
+routerModelo.get("/search", authenticateJWT, authenticateAdmin, searchModeloController);
+
 
 export default routerModelo;

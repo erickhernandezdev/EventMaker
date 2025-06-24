@@ -98,9 +98,64 @@ export async function updateModeloModel(idModeloEquipo, nuevosDatos) {
   return { message: "Modelo de Equipo modificado correctamente." };
 }
 
+// Función que realiza la consulta de búsqueda de modelo en la base de datos
+// Se comunica con una función PL/SQL en un paquete Oracle
+export async function searchModelosModel(q) {
+  const connection = await getConnection(); // Obtiene la conexión a la base de datos
+  // Parámetros que serán enviados al procedimiento PL/SQL
+  const binds = {
+    busqueda: q,
+    resultado: { type: oracledb.CURSOR, dir: oracledb.BIND_OUT }, // Cursor de salida. Contendrá los resultados
+  };
 
+  try {
+    const result = await connection.execute(
+      `BEGIN PKG_MODELOS.BUSCAR_MODELOS(:busqueda, :resultado); END;`,
+      binds,
+      { outFormat: oracledb.OUT_FORMAT_OBJECT }
+    );
 
+    // Procesa el cursor para obtener todas las filas
+    const resultSet = result.outBinds.resultado;
+    const rows = await resultSet.getRows();
+    await resultSet.close();
 
+    return rows; // Devuelve un array de objetos con los tipos de equipo encontrados
+  } catch (err) {
+    console.error("Error en PL/SQL al realizar la búsqueda de modelos: ", err);
+    throw new Error("Error al ejecutar bloque PL/SQL.");
+  } finally {
+    await connection.close();
+  }
+}
 
+// Funcion que filtra modelos según el criterio de ordenamiento recibido como parámetro.
+//  Utiliza un procedimiento PL/SQL.
+export async function filterModelosModel(orden) {
+  const connection = await getConnection();
+  // Parámetros que se envían al procedimiento PL/SQL
+  // 'orden' puede ser: 'NOMBRE_AZ', 'NOMBRE_ZA', 'MARCA_AZ', MARCA_ZA, MODELO_AZ y MODELO_ZA
+  const binds = {
+    orden,
+    resultado: { type: oracledb.CURSOR, dir: oracledb.BIND_OUT } // Cursor de salida con los resultados
+  };
+  try {
+    // llamada al procedimiento del paquete Oracle para filtrar modelos
+    const result = await connection.execute(
+      `BEGIN PKG_MODELOS.FILTRAR_MODELOS(:orden, :resultado); END;`,
+      binds,
+      { outFormat: oracledb.OUT_FORMAT_OBJECT }
+    );
+    const resultSet = result.outBinds.resultado; // Acceder al resultado
+    const rows = await resultSet.getRows();
+    await resultSet.close();
+    return rows; // Devuelve la lista de modelos filtrados
+  } catch (error) {
+    console.error("Error al ejecutar PL/SQL para filtro: ", error);
+    throw new Error("Error al filtrar los modelos de equipo.");
+  } finally {
+    await connection.close();
+  }
+}
 
 

@@ -100,6 +100,7 @@ import {
   insertModeloEquipo,
   deleteModeloEquipo,
   updateModeloEquipo,
+  buscarModelos,
 } from "../../api/modelosEquipo.js";
 
 // Import centro modals
@@ -402,7 +403,7 @@ const EntitiesList = ({ entitie, title }) => {
     setEntities(mapped);
   };
 
-  // Tipo de equipo físico
+  // Modelo de equipo físico
   const mapAndSetModelosEquipo = (data) => {
     const mapped = data
       .map((t) => ({
@@ -448,7 +449,7 @@ const EntitiesList = ({ entitie, title }) => {
         } else {
           mapAndSetTiposServicios(data)
         }
-      } else if (entitie == "clientes") {
+      } else if (entitie === "clientes") {
         const data = await getAllClients();
         if (data.length === 0) {
           setEntities([]);
@@ -484,8 +485,6 @@ const EntitiesList = ({ entitie, title }) => {
         }
       } else if (entitie === "modelosEquipo") {
         const data = await getAllModelosEquipo();
-        // TODO:
-        console.log(data)
         if (!data.modelos || data.modelos.length === 0) {
           setEntities([]);
         } else {
@@ -538,6 +537,9 @@ const EntitiesList = ({ entitie, title }) => {
       } else if (entitie === "centros") {
         const resultados = await buscarCentros(query);
         mapAndSetCentros(resultados);
+      } else if (entitie === "modelosEquipo") {
+        const resultados = await buscarModelos(query);
+        mapAndSetModelosEquipo(resultados);
       } else if (entitie === "equipo") {
         const resultados = await buscarEquipos(query);
         mapAndSetEquipo(resultados);
@@ -1054,7 +1056,7 @@ const EntitiesList = ({ entitie, title }) => {
     }
   };
 
-  // Funcion para procesar el filtrado para admin
+  // Función para procesar el filtrado para cliente
   const handleClientFilterChange = async (selectedOption) => {
     setLoading(true);
     setCurrentPage(1);
@@ -1267,9 +1269,18 @@ const EntitiesList = ({ entitie, title }) => {
         {entitie == "equipo" && ( // Equipo.
           <DropdownFilter options={filterOptions} onSelect={handleEquipoFilterChange} />
         )}
-        {entitie != "tiposServicios" ? (
-          <SearchBar onSearch={handleSearch} placeholder={`Buscar ${entitie}...`} />
-        ) : (<SearchBar onSearch={handleSearch} placeholder={`Buscar tipo de servicio...`} />)}
+        <SearchBar
+          onSearch={handleSearch}
+          placeholder={
+            entitie === "tiposServicios"
+              ? "Buscar tipo de servicio..."
+              : entitie === "modelosEquipo"
+                ? "Buscar modelo de equipo..."
+                : entitie === "tipoEquipo"
+                  ? "Buscar tipo de equipo..."
+                  : `Buscar ${entitie}...`
+          }
+        />
       </div>
 
       {loading ? (
@@ -1278,7 +1289,10 @@ const EntitiesList = ({ entitie, title }) => {
         </div>
       ) : entities.length === 0 ? (
         <div className="description-message">
-          No hay {entitie} disponibles.
+          {entitie == "modelosEquipo"
+            ? "No hay modelos disponibles."
+            : `No hay ${entitie} disponibles.`
+          }
         </div>
       ) : (
         <>

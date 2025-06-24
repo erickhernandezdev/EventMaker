@@ -2,7 +2,8 @@ import {
   getModelosEquipo,
   addModeloModel,
   deleteModeloModel,
-  updateModeloModel
+  updateModeloModel,
+  searchModelosModel
 } from "../models/modeloEquipoModel.js";
 
 // Se encarga de obtener todos los modelos de equipo de la base de datos
@@ -65,4 +66,15 @@ export const updateModeloController = async (req, res) => {
   }
 };
 
+// Controlador para búsqueda de modelos
+export async function searchModeloController(req, res) {
+  const q = (req.query.q || "").toLowerCase();
+  try {
+    const resultados = await searchModelosModel(q);
+    res.json(resultados);
+  } catch (error) {
+    console.error("Error al buscar el modelo: ", error);
+    res.status(500).json({ error: "Error en la busqueda." });
+  }
+}
 
