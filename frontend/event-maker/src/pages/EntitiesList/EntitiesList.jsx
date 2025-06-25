@@ -406,7 +406,6 @@ const EntitiesList = ({ entitie, title }) => {
       .map((t, idx) => ({
         ...t,
         id: t.ID_TIPO_EQUIPO,
-        photo: imagenesTipo[idx % imagenesTipo.length],
         name: t.NOMBRE,
       }))
     setEntities(mapped);

@@ -20,7 +20,7 @@ function AddSalaModal({ onClose, onCreate, isLoading }) {
     const capacity_regex = /^(1[0-2][0-9]|130|[1-9][0-9]|10)$/;
     const num_sala_regex = /^(100|[1-9]?[0-9])$/;
     const piso_regex = /^[1-5]$/;
-    const precio_base_regex = /^(10000|[1-2][0-9]{4}|3[0-4][0-9]{3}|35000)$/;
+    const precio_base_regex = /^(10000|[1-2][0-9]{4}|3[0-4][0-9]{3}|350000)$/;
 
     // Maneja el evento de envío del formulario
     const onSubmit = async (data) => {
@@ -60,7 +60,7 @@ function AddSalaModal({ onClose, onCreate, isLoading }) {
                     <Form className="ag-ce-full-form" onSubmit={handleSubmit(onSubmit)} noValidate>
                         {/* NOMBRE */}
                         <Form.Group controlId="nombre" className="ag-ce-form-group">
-                            <Form.Label>Nombre</Form.Label>
+                            <Form.Label>Nombre *</Form.Label>
                             <Form.Control
                                 type="text"
                                 placeholder="Ingrese el nombre de la sala..."
@@ -80,7 +80,7 @@ function AddSalaModal({ onClose, onCreate, isLoading }) {
 
                         {/* DESCRIPCION */}
                         <Form.Group controlId="descripcion" className="ag-ce-form-group">
-                            <Form.Label>Descripcion</Form.Label>
+                            <Form.Label>Descripcion *</Form.Label>
                             <Form.Control
                                 type="text"
                                 placeholder="Ingrese la descripcion de la sala..."
@@ -100,7 +100,7 @@ function AddSalaModal({ onClose, onCreate, isLoading }) {
 
                         {/* CAPACIDAD */}
                         <Form.Group controlId="capacidad" className="ag-ce-form-group">
-                            <Form.Label>Capacidad</Form.Label>
+                            <Form.Label>Capacidad *</Form.Label>
                             <Form.Control
                                 type="number"
                                 placeholder="Ingrese la capacidad de la sala..."
@@ -120,7 +120,7 @@ function AddSalaModal({ onClose, onCreate, isLoading }) {
 
                         {/* NUMERO SALA */}
                         <Form.Group controlId="num_sala" className="ag-ce-form-group">
-                            <Form.Label>Número Sala</Form.Label>
+                            <Form.Label>Número Sala *</Form.Label>
                             <Form.Control
                                 type="number"
                                 placeholder="Ingrese el numero de la sala..."
@@ -140,7 +140,7 @@ function AddSalaModal({ onClose, onCreate, isLoading }) {
 
                         {/* PISO */}
                         <Form.Group controlId="piso" className="ag-ce-form-group">
-                            <Form.Label>Piso</Form.Label>
+                            <Form.Label>Piso *</Form.Label>
                             <Form.Control
                                 type="number"
                                 placeholder="Ingrese el piso de la sala..."
@@ -170,7 +170,7 @@ function AddSalaModal({ onClose, onCreate, isLoading }) {
 
                         {/* PRECIO BASE HORA*/}
                         <Form.Group controlId="precio_base_hora" className="ag-ce-form-group">
-                            <Form.Label>Precio Base Hora</Form.Label>
+                            <Form.Label>Precio Base Hora *</Form.Label>
                             <Form.Control
                                 type="number"
                                 placeholder="Ingrese el precio base de la sala..."
@@ -178,7 +178,7 @@ function AddSalaModal({ onClose, onCreate, isLoading }) {
                                     required: "Se requiere un precio base.",
                                     pattern: {
                                         value: precio_base_regex,
-                                        message: "Debe estar en 10 000 y 35 000."
+                                        message: "Debe estar en 10 000 y 350 000."
                                     }
                                 })}
                                 isInvalid={isSubmitted && !!errors.precio_base_hora}

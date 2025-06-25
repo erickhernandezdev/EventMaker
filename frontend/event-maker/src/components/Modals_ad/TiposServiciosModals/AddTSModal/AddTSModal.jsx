@@ -50,7 +50,7 @@ function Add_modal({ onClose, onCreate, isLoading }) {
 
                         {/* NOMBRE */}
                         <Form.Group controlId="nombre">
-                            <Form.Label>Nombre</Form.Label>
+                            <Form.Label>Nombre *</Form.Label>
                             <Form.Control
                                 type="text"
                                 placeholder="Ingrese el nombre del tipo de servicio..."
@@ -70,7 +70,7 @@ function Add_modal({ onClose, onCreate, isLoading }) {
 
                         {/* DESCRIPCION */}
                         <Form.Group controlId="descripcion">
-                            <Form.Label>Descripcion</Form.Label>
+                            <Form.Label>Descripcion *</Form.Label>
                             <Form.Control
                                 type="text"
                                 placeholder="Ingrese la descripcion del tipo de servicio..."
