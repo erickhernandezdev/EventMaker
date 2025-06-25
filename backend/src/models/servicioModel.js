@@ -3,8 +3,6 @@ import oracledb from "oracledb";
 
 // Función que obtiene todas las personas de la base de datos
 export async function getServiciosModel() {
-  // Se establece conexión con la base de datos
-  const connection = await getConnection();
   // Consulta SQL que queremos ejecutar
   const query = `
     SELECT s.*, 
@@ -16,9 +14,6 @@ export async function getServiciosModel() {
   `;
   // 'executeQuery' se encarga de enviar la consulta a la base de datos
   const result = await executeQuery(query);
-
-  // Se cierra la conexión con la base de datos
-  await connection.close();
 
   // Si la consulta devuelve resultados, los retornamos
   // Si no, retornamos un mensaje indicando que no se encontraron resultados

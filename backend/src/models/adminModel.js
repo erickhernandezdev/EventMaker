@@ -4,17 +4,11 @@ import bcrypt from "bcrypt";
 
 // Función que obtiene todas las personas administradoras de la base de datos
 export async function getAdminsModel() {
-  // Se establece conexión con la base de datos
-  const connection = await getConnection();
-  
   // Consulta SQL. Seleccionar todos los admins activos.
   const query = "SELECT * FROM PERSONAS WHERE ID_ROL_USUARIO = 'A' AND ESTADO = 'A'";
   console.log("LLEGO LA SOLICITUD");
   // 'executeQuery' se encarga de enviar la consulta a la base de datos
   const result = await executeQuery(query);
-
-  // Se cierra la conexión con la base de datos
-  await connection.close();
 
   // Si la consulta devuelve resultados, los retornamos
   // Si no, retornamos un mensaje indicando que no se encontraron resultados
@@ -175,7 +169,7 @@ export async function updateAdminModel(idAdmin, nuevosDatos) {
   const fechaRegistro = new Date(nuevosDatos.FECHA_REGISTRO);
 
   // Aquí pasamos los nuevos datos que se reciben desde el frontend
-  const values= [
+  const values = [
     nuevosDatos.CORREO_ELECTRONICO,
     nuevosDatos.PRIMER_NOMBRE,
     nuevosDatos.SEGUNDO_NOMBRE,
