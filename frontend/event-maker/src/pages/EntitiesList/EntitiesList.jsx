@@ -1267,39 +1267,39 @@ const EntitiesList = ({ entitie, title }) => {
   return (
     <div className="entity-list-container">
       <div className="entity-list-header mt-4 mb-4">
-        <h2>{title}</h2>
-        {(entitie !== "clientes") && (
-          <button className="btn-add" onClick={() => setAddModalOpen(true)}>
-            Agregar
-          </button>
-        )}
-        {entitie == "administradores" && (
-          <DropdownFilter options={filterOptions} onSelect={handleAdminFilterChange} />
-        )}
-        {entitie == "clientes" && (
-          <DropdownFilter options={filterOptionsClient} onSelect={handleClientFilterChange} />
-        )}
-        {entitie == "salas" && (
-          <DropdownFilter options={filterOptions} onSelect={handleSalaFilterChange} />
-        )}
-        {entitie == "tiposServicios" && (
-          <DropdownFilter options={filterOptions} onSelect={handleTipoServicioFilterChange} />
-        )}
-        {entitie == "servicios" && (
-          <DropdownFilter options={filterOptions} onSelect={handleServiciosFilterChange} />
-        )}
-        {entitie == "centros" && (
-          <DropdownFilter options={filterOptions} onSelect={handleCentrosFilterChange} />
-        )}
-        {entitie == "tipoEquipo" && (
-          <DropdownFilter options={filterOptions} onSelect={handleTipoFilterChange} />
-        )}
-        {entitie == "equipo" && ( // Equipo.
-          <DropdownFilter options={filterOptions} onSelect={handleEquipoFilterChange} />
-        )}
-        {entitie == "modelosEquipo" && ( // Equipo.
-          <DropdownFilter options={filterOptionsModelos} onSelect={handleModeloFilterChange} />
-        )}
+        <div className="title-and-controls">
+          <h2 className="entity-title">{title}</h2>
+
+          {(entitie !== "clientes") && (
+            <button className="btn-add" onClick={() => setAddModalOpen(true)}>
+              Agregar
+            </button>
+          )}
+
+          {["administradores", "clientes", "salas", "tiposServicios", "servicios", "centros", "tipoEquipo", "equipo", "modelosEquipo"].includes(entitie) && (
+            <DropdownFilter
+              options={
+                entitie === "clientes" ? filterOptionsClient :
+                  entitie === "modelosEquipo" ? filterOptionsModelos :
+                    filterOptions
+              }
+              onSelect={
+                entitie === "administradores" ? handleAdminFilterChange :
+                  entitie === "clientes" ? handleClientFilterChange :
+                    entitie === "salas" ? handleSalaFilterChange :
+                      entitie === "tiposServicios" ? handleTipoServicioFilterChange :
+                        entitie === "servicios" ? handleServiciosFilterChange :
+                          entitie === "centros" ? handleCentrosFilterChange :
+                            entitie === "tipoEquipo" ? handleTipoFilterChange :
+                              entitie === "equipo" ? handleEquipoFilterChange :
+                                entitie === "modelosEquipo" ? handleModeloFilterChange :
+                                  () => { }
+              }
+            />
+          )}
+        </div>
+
+
         <SearchBar
           onSearch={handleSearch}
           placeholder={
@@ -1312,7 +1312,10 @@ const EntitiesList = ({ entitie, title }) => {
                   : `Buscar ${entitie}...`
           }
         />
+
       </div>
+
+
 
       {loading ? (
         <div className="description-message">

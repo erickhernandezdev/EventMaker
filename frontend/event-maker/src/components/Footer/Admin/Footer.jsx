@@ -4,7 +4,7 @@ import "./Footer.css";
 const AdminFooter = () => {
   return (
     <footer className="copy-admin">
-      <p>&copy; 2025. University of Costa Rica.</p>
+      <p>&copy; 2025. Universidad de Costa Rica.</p>
     </footer>
   );
 };
