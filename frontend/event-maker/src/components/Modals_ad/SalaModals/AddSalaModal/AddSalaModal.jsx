@@ -15,7 +15,7 @@ function AddSalaModal({ onClose, onCreate, isLoading }) {
     } = useForm();
 
     // REGEX PARA VALIDAR FIELDS
-    const name_regex = /^[a-zA-Z0-9 ,._\/]{4,20}$/;
+    const name_regex = /^[a-zA-Z0-9 ,._\/]{5,20}$/;
     const desc_regex = /^[a-zA-Z0-9 ,._\/]{15,50}$/;
     const capacity_regex = /^(1[0-2][0-9]|130|[1-9][0-9]|10)$/;
     const num_sala_regex = /^(100|[1-9]?[0-9])$/;
@@ -68,7 +68,7 @@ function AddSalaModal({ onClose, onCreate, isLoading }) {
                                     required: "Se requiere un nombre.",
                                     pattern: {
                                         value: name_regex,
-                                        message: "Debe tener entre 8 y 20 caracteres alfanuméricos."
+                                        message: "Debe tener entre 5 y 20 caracteres alfanuméricos."
                                     }
                                 })}
                                 isInvalid={isSubmitted && !!errors.nombre}

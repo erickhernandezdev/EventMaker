@@ -38,16 +38,16 @@ const EditCentroModal = ({ formData, onClose, onSave, isLoading }) => {
         ) : (
           <Modal.Body className="ed-ce-modal-body">
             <Form.Group controlId="nombre" className="ed-ce-form-group">
-              <Form.Label className="fs-6">Nombre</Form.Label>
+              <Form.Label className="fs-6">Nombre *</Form.Label>
               <Form.Control
                 type="text"
                 placeholder="Ingrese el nombre del centro"
                 {...register("nombre", {
                   required: "Se requiere un nombre.",
                   pattern: {
-                    value: /^[a-zA-Z0-9 ]{8,20}$/,
+                    value: /^[a-zA-Z0-9 ]{5,20}$/,
                     message:
-                      "Debe tener entre 8 y 20 caracteres alfanuméricos.",
+                      "Debe tener entre 5 y 20 caracteres alfanuméricos.",
                   },
                 })}
                 isInvalid={isSubmitted && !!errors.nombre}
@@ -60,7 +60,7 @@ const EditCentroModal = ({ formData, onClose, onSave, isLoading }) => {
             </Form.Group>
 
             <Form.Group controlId="descripcion" className="ed-ce-form-group">
-              <Form.Label className="fs-6">Descripción</Form.Label>
+              <Form.Label className="fs-6">Descripción *</Form.Label>
               <Form.Control
                 as="textarea"
                 rows={3}
