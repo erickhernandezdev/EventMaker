@@ -45,7 +45,7 @@ function AddModelModal({ onClose, onCreate, isLoading, typesEquipMap }) {
         ) : (
           <Form className="ag-ce-full-form" onSubmit={handleSubmit(onSubmit)} noValidate>
             <Form.Group className="mb-3">
-              <Form.Label>Nombre</Form.Label>
+              <Form.Label>Nombre *</Form.Label>
               <Form.Control
                 type="text"
                 placeholder="Ej: ThinkPad T14"
@@ -65,7 +65,7 @@ function AddModelModal({ onClose, onCreate, isLoading, typesEquipMap }) {
             </Form.Group>
 
             <Form.Group className="mb-3">
-              <Form.Label>Marca</Form.Label>
+              <Form.Label>Marca *</Form.Label>
               <Form.Control
                 type="text"
                 placeholder="Ej: Lenovo"
@@ -85,7 +85,7 @@ function AddModelModal({ onClose, onCreate, isLoading, typesEquipMap }) {
             </Form.Group>
 
             <Form.Group className="mb-3">
-              <Form.Label>Modelo</Form.Label>
+              <Form.Label>Modelo *</Form.Label>
               <Form.Control
                 type="text"
                 placeholder="Ej: T14 Gen 2"
@@ -105,7 +105,7 @@ function AddModelModal({ onClose, onCreate, isLoading, typesEquipMap }) {
             </Form.Group>
 
             <Form.Group className="mb-3">
-              <Form.Label>Descripción</Form.Label>
+              <Form.Label>Descripción *</Form.Label>
               <Form.Control
                 as="textarea"
                 rows={3}

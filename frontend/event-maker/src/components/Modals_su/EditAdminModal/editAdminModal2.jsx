@@ -60,7 +60,7 @@ const EditAdminModal = ({ formData, onClose, onSave, isLoading }) => {
         ) : (
           <Modal.Body className="ed-ce-modal-body">
             <Form.Group className="ed-ce-form-group" controlId="CORREO_ELECTRONICO">
-              <Form.Label>Correo Electrónico</Form.Label>
+              <Form.Label>Correo Electrónico *</Form.Label>
               <Form.Control
                 type="email"
                 {...register("CORREO_ELECTRONICO", {
@@ -78,7 +78,7 @@ const EditAdminModal = ({ formData, onClose, onSave, isLoading }) => {
             </Form.Group>
 
             <Form.Group className="ed-ce-form-group" controlId="PRIMER_NOMBRE">
-              <Form.Label>Primer Nombre</Form.Label>
+              <Form.Label>Primer Nombre * </Form.Label>
               <Form.Control
                 type="text"
                 {...register("PRIMER_NOMBRE", {
@@ -97,7 +97,7 @@ const EditAdminModal = ({ formData, onClose, onSave, isLoading }) => {
             </Form.Group>
 
             <Form.Group className="ed-ce-form-group" controlId="PRIMER_APELLIDO">
-              <Form.Label>Primer Apellido</Form.Label>
+              <Form.Label>Primer Apellido *</Form.Label>
               <Form.Control
                 type="text"
                 {...register("PRIMER_APELLIDO", {
@@ -116,7 +116,7 @@ const EditAdminModal = ({ formData, onClose, onSave, isLoading }) => {
             </Form.Group>
 
             <Form.Group className="ed-ce-form-group" controlId="DOCUMENTO_IDENTIDAD">
-              <Form.Label>Documento de Identidad</Form.Label>
+              <Form.Label>Documento de Identidad *</Form.Label>
               <Form.Control
                 type="text"
                 {...register("DOCUMENTO_IDENTIDAD", {
@@ -130,7 +130,7 @@ const EditAdminModal = ({ formData, onClose, onSave, isLoading }) => {
             </Form.Group>
 
             <Form.Group className="ed-ce-form-group" controlId="FECHA_NACIMIENTO">
-              <Form.Label>Fecha de Nacimiento</Form.Label>
+              <Form.Label>Fecha de Nacimiento *</Form.Label>
               <Form.Control
                 type="date"
                 {...register("FECHA_NACIMIENTO", {
@@ -144,7 +144,7 @@ const EditAdminModal = ({ formData, onClose, onSave, isLoading }) => {
             </Form.Group>
 
             <Form.Group className="ed-ce-form-group" controlId="TELEFONO_CONTACTO">
-              <Form.Label>Teléfono</Form.Label>
+              <Form.Label>Teléfono *</Form.Label>
               <Form.Control
                 type="text"
                 {...register("TELEFONO_CONTACTO", {
@@ -162,7 +162,7 @@ const EditAdminModal = ({ formData, onClose, onSave, isLoading }) => {
             </Form.Group>
 
             <Form.Group className="ed-ce-form-group" controlId="DIRECCION_RESIDENCIA">
-              <Form.Label>Dirección de Residencia</Form.Label>
+              <Form.Label>Dirección de Residencia *</Form.Label>
               <Form.Control
                 as="textarea"
                 rows={3}
