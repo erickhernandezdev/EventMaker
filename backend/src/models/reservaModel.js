@@ -1,5 +1,5 @@
 import oracledb from "oracledb";
-import { getConnection } from "../config/databaseConfig.js";
+import { getConnection, executeQuery } from "../config/databaseConfig.js";
 
 // Función que devuelve la información necesaria para realizar una reserva 
 export async function getSalaInfModel(idSala) {
@@ -45,7 +45,8 @@ export async function getSalaInfModel(idSala) {
     await tiposEventoCursor.close();
 
     return {
-      // regresamos el resultado, si está vacío, devolvemos un array vació 
+      // regresamos el resultado, si está vacío, devolvemos un array vació
+      // Esto evita ciertos bugs en el front 
       sala: Array.isArray(sala) ? sala : [],
       ocupacion: Array.isArray(ocupacion) ? ocupacion : [],
       servicios: Array.isArray(servicios) ? servicios : [],
@@ -58,3 +59,39 @@ export async function getSalaInfModel(idSala) {
     await connection.close();
   }
 }
+
+export async function getSalasLibresModel(idSalaExcluir, fechaInicio, fechaFin) {
+  // Consulta SQL que queremos ejecutar
+
+  const query = `
+    SELECT ID_SALA, NOMBRE, DESCRIPCION, CAPACIDAD, PISO, PRECIO_BASE_HORA
+    FROM SALAS S
+    WHERE S.ID_SALA != :idSalaExcluir
+    AND S.DISPONIBLE = 0
+    AND NOT EXISTS (
+      SELECT 1
+      FROM REGISTRO_SALA R
+      WHERE R.ID_SALA = S.ID_SALA
+        AND (FROM_TZ(CAST(R.FECHA_HORA_INICIO AS TIMESTAMP), 'UTC') AT TIME ZONE 'America/Costa_Rica') < :fechaFin
+        AND (FROM_TZ(CAST(R.FECHA_HORA_FINAL AS TIMESTAMP), 'UTC') AT TIME ZONE 'America/Costa_Rica') > :fechaInicio
+    )`;
+
+  const values = {
+    idSalaExcluir,
+    fechaFin: new Date(fechaFin),
+    fechaInicio: new Date(fechaInicio),
+  };
+  // 'executeQuery' se encarga de enviar la consulta a la base de datos
+  const result = await executeQuery(query, values);
+
+  // Si la consulta devuelve resultados, los retornamos
+  // Si no, retornamos un mensaje indicando que no se encontraron resultados
+  if (result && result.length > 0) {
+    return result;
+  } else {
+    return [];
+  }
+}
+
+
+

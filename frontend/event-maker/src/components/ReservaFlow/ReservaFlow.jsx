@@ -3,7 +3,7 @@ import PasoFecha from './Pasos/PasoFecha';
 import PasoServicios from './Pasos/PasoServicios';
 import PasoResumen from './Pasos/PasoResumen';
 import PasoPago from './Pasos/PasoPago';
-import { getSalaInf } from '../../api/reserva.js'
+import { getSalaInf, getSalasLibres } from '../../api/reserva.js'
 import Loading from "../../components/Loading/Loading.jsx"
 
 import "./ReservaFlow.css";
@@ -17,6 +17,8 @@ function ReservaFlow({ salaInicial }) {
   const [salaInfo, setSalaInfo] = useState(null);
   // Para mostrar el "spinner" mientras se cargan los datos desde la bd
   const [isLoading, setIsLoading] = useState(false);
+  // De prueba para las salas libreas 
+  const [salasLibres, setSalasLibres] = useState();
 
   const [datosReserva, setDatosReserva] = useState({
     fecha: '2025-04-15',
@@ -54,6 +56,7 @@ function ReservaFlow({ salaInicial }) {
         setIsLoading(true);
         // Llama a a la API para obtener la información de la sala
         const data = await getSalaInf(salaInicial);
+        console.log(data)
         setSalaInfo(data); // Guarda la información de la sala en el estado
       } catch (err) {
         console.error("Error al obtener la información de la sala:", err);
@@ -61,18 +64,25 @@ function ReservaFlow({ salaInicial }) {
         setIsLoading(false);
       }
     };
-
     // revisar que exista el ID
     if (salaInicial) {
       fetchSalaInformation();
     }
   }, [salaInicial]);
 
+  // todo: BORRAR, de prueba para cargar las salas disponibles en un intervalor
   useEffect(() => {
-    if (salaInfo) {
-      console.log('Sala:', salaInfo);
-    }
-  }, [salaInfo]);
+    const cargarSalas = async () => {
+      try {
+        const data = await getSalasLibres(salaInicial, "2025-07-15T15:00:00.000Z", "2025-07-15T17:00:00.000Z");
+        console.log(data)
+        setSalasLibres(data);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+    cargarSalas();
+  }, [salaInicial]);
 
 
   return (
@@ -84,7 +94,7 @@ function ReservaFlow({ salaInicial }) {
           <div className="reserva-header">
             <h2>Haz tu reserva</h2>
           </div>
-          {/* Add a conditional check here */}
+          {/*Sección de demostración, mover a otro lado */}
           {salaInfo && salaInfo.sala && (
             <div>
               <p><strong>Mover lo siguiente a otro lado (Información de la sala)</strong></p>
@@ -116,7 +126,19 @@ function ReservaFlow({ salaInicial }) {
                   ))}
                 </select>
               </div>
-
+            </div>
+          )}
+          {salasLibres && (
+            <div>
+              <label htmlFor="tipoEvento">Aquí están las salas libres diferentes a la actual para la el rango de fechas "2025-07-15T15:00:00.000Z" a "2025-07-15T17:00:00.000Z" |respetar formato ISO al llamar|</label>
+              <select id="tipoEvento">
+                <option value="">Seleccione una sala</option>
+                {salasLibres.map((sala) => (
+                  <option key={sala.ID_SALA} value={sala.ID_SALA}>
+                    {sala.NOMBRE}
+                  </option>
+                ))}
+              </select>
             </div>
           )}
           <div>
