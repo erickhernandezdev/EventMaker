@@ -1,0 +1,10 @@
+// Instancia de axios con una configuración base
+import axiosInstance from "./axiosInstance";
+
+
+// Función que obtiene obtiene toda la información necesaria de la base de datos para realizar una reserva.
+export async function getSalaInf(idSala) {
+  const response = await axiosInstance.get(`/reserva/${idSala}`);
+  // Se retornan los datos devueltos por el backend
+  return response.data;
+}

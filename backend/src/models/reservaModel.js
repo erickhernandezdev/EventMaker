@@ -1,0 +1,60 @@
+import oracledb from "oracledb";
+import { getConnection } from "../config/databaseConfig.js";
+
+// Función que devuelve la información necesaria para realizar una reserva 
+export async function getSalaInfModel(idSala) {
+  // Abrimos la conexión con la bd
+  const connection = await getConnection();
+
+  const binds = {
+    p_id_sala: idSala,
+    // declaramos los cursores donde se va a recibir el resultado
+    cur_sala: { type: oracledb.CURSOR, dir: oracledb.BIND_OUT },
+    cur_ocupacion: { type: oracledb.CURSOR, dir: oracledb.BIND_OUT },
+    cur_servicios: { type: oracledb.CURSOR, dir: oracledb.BIND_OUT },
+    cur_tipos_evento: { type: oracledb.CURSOR, dir: oracledb.BIND_OUT }
+  };
+
+  try {
+    // Realizamos la consulta usando la función almacenada PL/SQL
+    const result = await connection.execute(
+      `BEGIN PKG_RESERVAS.OBTENER_DETALLE_SALA_Y_SERVICIOS(
+        :p_id_sala,
+        :cur_sala,
+        :cur_ocupacion,
+        :cur_servicios,
+        :cur_tipos_evento
+      ); END;`,
+      binds,
+      { outFormat: oracledb.OUT_FORMAT_OBJECT }
+    );
+
+    const salaCursor = result.outBinds.cur_sala;
+    const ocupacionCursor = result.outBinds.cur_ocupacion;
+    const serviciosCursor = result.outBinds.cur_servicios;
+    const tiposEventoCursor = result.outBinds.cur_tipos_evento;
+    // obtenemos el resultado 
+    const sala = await salaCursor.getRows();
+    const ocupacion = await ocupacionCursor.getRows();
+    const servicios = await serviciosCursor.getRows();
+    const tiposEvento = await tiposEventoCursor.getRows();
+    // Cerramos los cursores 
+    await salaCursor.close();
+    await ocupacionCursor.close();
+    await serviciosCursor.close();
+    await tiposEventoCursor.close();
+
+    return {
+      // regresamos el resultado, si está vacío, devolvemos un array vació 
+      sala: Array.isArray(sala) ? sala : [],
+      ocupacion: Array.isArray(ocupacion) ? ocupacion : [],
+      servicios: Array.isArray(servicios) ? servicios : [],
+      tiposEvento: Array.isArray(tiposEvento) ? tiposEvento : []
+    };
+  } catch (error) {
+    console.error("Error al obtener la información de la sala:", error);
+    throw new Error("No se pudo obtener la información de la sala.");
+  } finally {
+    await connection.close();
+  }
+}
