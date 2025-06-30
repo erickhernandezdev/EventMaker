@@ -72,8 +72,8 @@ export async function getSalasLibresModel(idSalaExcluir, fechaInicio, fechaFin) 
       SELECT 1
       FROM REGISTRO_SALA R
       WHERE R.ID_SALA = S.ID_SALA
-        AND (FROM_TZ(CAST(R.FECHA_HORA_INICIO AS TIMESTAMP), 'UTC') AT TIME ZONE 'America/Costa_Rica') < :fechaFin
-        AND (FROM_TZ(CAST(R.FECHA_HORA_FINAL AS TIMESTAMP), 'UTC') AT TIME ZONE 'America/Costa_Rica') > :fechaInicio
+        AND R.FECHA_HORA_INICIO < :fechaFin
+        AND R.FECHA_HORA_FINAL > :fechaInicio
     )`;
 
   const values = {
