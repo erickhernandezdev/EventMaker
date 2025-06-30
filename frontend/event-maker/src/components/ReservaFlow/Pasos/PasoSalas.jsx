@@ -1,11 +1,14 @@
-import React from 'react';
+import React, { useState } from 'react';
 
+// Datos simulados. En una app real, vendrían de una API.
 const salasMock = [
-  { id: 1, nombre: 'Sala Real', imagen: 'https://via.placeholder.com/100' },
-  { id: 2, nombre: 'Sala Aurora', imagen: 'https://via.placeholder.com/100' }
+  { id: 1, nombre: 'Sala Real', imagen: 'https://i.imgur.com/MVjd3va.png' },
+  { id: 2, nombre: 'Sala Aurora', imagen: 'https://i.imgur.com/5i3Cih1.png' }
 ];
 
 function PasoSalas({ avanzar, retroceder, actualizar, datos }) {
+  const [showAddOptions, setShowAddOptions] = useState(false);
+
   const handleAgregarSala = (sala) => {
     if (!datos.salasSeleccionadas.some(s => s.id === sala.id)) {
       actualizar({ salasSeleccionadas: [...datos.salasSeleccionadas, sala] });
@@ -17,26 +20,43 @@ function PasoSalas({ avanzar, retroceder, actualizar, datos }) {
   };
 
   return (
-    <div>
+    <>
       <h4>Salas agregadas:</h4>
-      {datos.salasSeleccionadas.map(sala => (
-        <div key={sala.id}>
-          <img src={sala.imagen} alt={sala.nombre} width={80} />
-          {sala.nombre}
-          <button onClick={() => handleEliminarSala(sala.id)}>Eliminar</button>
-        </div>
-      ))}
+      <div className="item-list">
+        {datos.salasSeleccionadas.length > 0 ? (
+          datos.salasSeleccionadas.map(sala => (
+            <div key={sala.id} className="item-card">
+              <img src={sala.imagen} alt={sala.nombre} />
+              <p className="item-name">{sala.nombre}</p>
+              <button onClick={() => handleEliminarSala(sala.id)} className="btn-eliminar">Eliminar</button>
+            </div>
+          ))
+        ) : (
+          <p>Aún no has agregado ninguna sala.</p>
+        )}
+      </div>
 
-      <h5>Agrega otras salas</h5>
-      {salasMock.map(sala => (
-        <button key={sala.id} onClick={() => handleAgregarSala(sala)}>+ {sala.nombre}</button>
-      ))}
+      <div className="add-more-section">
+         Agrega otras salas
+         <button className="btn-add-circular" onClick={() => setShowAddOptions(!showAddOptions)}>+</button>
+         {showAddOptions && (
+            <div style={{display: 'flex', gap: '1rem', marginTop: '1rem'}}>
+               {salasMock
+                  .filter(salaMock => !datos.salasSeleccionadas.some(s => s.id === salaMock.id))
+                  .map(sala => (
+                     <button key={sala.id} onClick={() => handleAgregarSala(sala)}>
+                        + {sala.nombre}
+                     </button>
+               ))}
+            </div>
+         )}
+      </div>
 
-      <div>
+      <div className="nav-buttons">
         <button onClick={retroceder}>Anterior</button>
         <button onClick={avanzar}>Siguiente</button>
       </div>
-    </div>
+    </>
   );
 }
 

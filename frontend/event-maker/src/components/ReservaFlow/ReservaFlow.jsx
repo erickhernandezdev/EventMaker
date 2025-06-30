@@ -1,21 +1,24 @@
 import React, { useState } from 'react';
 import PasoFecha from './Pasos/PasoFecha';
-import PasoSalas from './Pasos/PasoSalas';
+// PasoSalas is no longer imported as it's skipped
 import PasoServicios from './Pasos/PasoServicios';
 import PasoResumen from './Pasos/PasoResumen';
 import PasoPago from './Pasos/PasoPago';
 
-import "./ReservaFlow.css"
+import "./ReservaFlow.css";
 
-const pasos = ['Fecha', 'Salas', 'Servicios', 'Resumen', 'Pago'];
+// "Salas" has been removed from the steps array
+const pasos = ['Fecha', 'Servicios', 'Resumen', 'Pago'];
 
 function ReservaFlow({ salaInicial }) {
+  // The initial state for `pasoActual` remains 0, starting at the "Fecha" step.
   const [pasoActual, setPasoActual] = useState(0);
 
   const [datosReserva, setDatosReserva] = useState({
-    fecha: '',
-    horaInicio: '',
-    horaFin: '',
+    fecha: '2025-04-15',
+    horaInicio: '10:00',
+    horaFin: '13:00',
+    // The `salaInicial` is set directly. The user will not be able to change it.
     salasSeleccionadas: salaInicial ? [salaInicial] : [],
     serviciosSeleccionados: []
   });
@@ -27,28 +30,35 @@ function ReservaFlow({ salaInicial }) {
     setDatosReserva(prev => ({ ...prev, ...nuevosDatos }));
   };
 
+  // The `PasoSalas` component has been removed from the components array.
   const componentes = [
     <PasoFecha avanzar={avanzar} datos={datosReserva} actualizar={actualizarDatos} />,
-    <PasoSalas avanzar={avanzar} retroceder={retroceder} datos={datosReserva} actualizar={actualizarDatos} />,
     <PasoServicios avanzar={avanzar} retroceder={retroceder} datos={datosReserva} actualizar={actualizarDatos} />,
-    <PasoResumen avanzar={avanzar} retroceder={retroceder} datos={datosReserva} />,
+    <PasoResumen avanzar={avanzar} retroceder={retroceder} datos={datosReserva} actualizar={actualizarDatos} />,
     <PasoPago retroceder={retroceder} datos={datosReserva} />
   ];
 
+  const getPasoClass = (idx) => {
+    if (idx < pasoActual) return 'step completed';
+    if (idx === pasoActual) return 'step active';
+    return 'step';
+  };
+
   return (
     <div className="reserva-container">
-      <h2>Haz tu reserva</h2>
+      <div className="reserva-header">
+        <h2>Haz tu reserva</h2>
+      </div>
 
-      <div className="barra-pasos">
+      <div className="steps-progress">
         {pasos.map((nombre, idx) => (
-          <div key={idx} className={`paso ${idx <= pasoActual ? 'activo' : ''}`}>
-            <p>{idx + 1}. {nombre}</p>
-            <div className="barra" />
+          <div key={idx} className={getPasoClass(idx)}>
+            {idx + 1}. {nombre}
           </div>
         ))}
       </div>
 
-      <div className="contenido-paso">
+      <div className="paso-actual">
         {componentes[pasoActual]}
       </div>
     </div>

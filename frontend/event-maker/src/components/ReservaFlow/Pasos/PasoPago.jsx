@@ -2,17 +2,19 @@ import React from 'react';
 
 function PasoPago({ retroceder, datos }) {
   const handlePago = () => {
-    alert("¡Pago simulado!");
-    console.log("Datos de la reserva:", datos);
+    alert("¡Pago simulado con éxito!");
+    console.log("Datos finales de la reserva:", datos);
   };
 
   return (
-    <div>
+    <>
       <h4>Paso final: Pago</h4>
-      <p>Simular integración con plataforma de pago...</p>
-      <button onClick={retroceder}>Anterior</button>
-      <button onClick={handlePago}>Pagar</button>
-    </div>
+      <p>Aquí se integraría la plataforma de pago de tu elección.</p>
+      <div className="nav-buttons">
+        <button onClick={retroceder}>Anterior</button>
+        <button onClick={handlePago}>Pagar ahora</button>
+      </div>
+    </>
   );
 }
 

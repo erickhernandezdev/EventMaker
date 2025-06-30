@@ -1,21 +1,26 @@
 /* ReservaFlow.css */
 .reserva-container {
-  max-width: 800px;
+  /* Forcing the width with !important */
+  min-width: 800px !important;
+  width: 100% !important;
+  box-sizing: border-box;
+
   margin: 2rem auto;
   font-family: "Inter", sans-serif;
   background-color: #fff;
   padding: 2rem;
   border-radius: 10px;
-  /* box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
 .reserva-header h2 {
   font-size: 28px;
   font-weight: 700;
   margin-bottom: 2rem;
+  text-align: left;
 }
 
-/* --- Estilos del Stepper (Indicador de Pasos) --- */
+/* --- Stepper (Indicador de Pasos) --- */
 .steps-progress {
   display: flex;
   gap: 0.75rem;
@@ -32,6 +37,7 @@
   font-weight: 600;
   border: 1px solid #e0e0e0;
   transition: all 0.3s ease;
+  font-size: 0.9rem;
 }
 
 .step.active,
@@ -45,13 +51,14 @@
 .paso-actual {
   margin-top: 2rem;
   padding: 1rem 0;
-  min-height: 250px;
+  min-height: 300px;
 }
 
 .paso-actual h4 {
-  font-size: 18px;
+  font-size: 1.25rem;
   font-weight: 600;
   margin-bottom: 1.5rem;
+  text-align: left;
 }
 
 /* --- Tarjeta de Item (Salas/Servicios) --- */
@@ -59,20 +66,21 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  margin-bottom: 2.5rem;
 }
 
 .item-card {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.5rem;
   border: 1px solid #e0e0e0;
   border-radius: 8px;
-  padding: 0.75rem;
+  padding: 1rem;
 }
 
 .item-card img {
-  width: 100px;
-  height: 75px;
+  width: 120px;
+  height: 80px;
   object-fit: cover;
   border-radius: 6px;
 }
@@ -80,7 +88,7 @@
 .item-card .item-name {
   flex-grow: 1;
   font-weight: 500;
-  font-size: 1.1rem;
+  font-size: 1.2rem;
 }
 
 .item-card .btn-eliminar {
@@ -88,9 +96,14 @@
   color: white;
   border: none;
   border-radius: 6px;
-  padding: 0.5rem 1rem;
+  padding: 0.6rem 1.2rem;
   cursor: pointer;
   font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.item-card .btn-eliminar:hover {
+    background-color: #35636a;
 }
 
 /* --- Sección para agregar más items --- */
@@ -99,18 +112,20 @@
   flex-direction: column;
   align-items: center;
   gap: 1rem;
-  margin-top: 2.5rem;
+  margin-top: 2rem;
   color: #555;
   font-weight: 500;
+  font-size: 1.1rem;
 }
 
 .btn-add-circular {
-  width: 50px;
-  height: 50px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   border: 2px solid #ccc;
   background-color: #fff;
   font-size: 2rem;
+  line-height: 1;
   color: #888;
   cursor: pointer;
   display: flex;
@@ -121,18 +136,21 @@
 /* --- Estilos para inputs de Fecha --- */
 .date-step-container {
   display: flex;
-  gap: 2rem;
+  gap: 3rem;
   align-items: flex-start;
 }
 .calendar-placeholder {
   flex-basis: 50%;
-  /* Aquí irían los estilos de la cuadrícula del calendario */
   border: 1px solid #e0e0e0;
   padding: 1rem;
   border-radius: 8px;
-  min-height: 200px;
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
   color: #888;
+  font-size: 1.1rem;
 }
 .time-selection {
   flex-basis: 50%;
@@ -142,27 +160,31 @@
 }
 .time-selection label {
   font-weight: 500;
+  font-size: 1rem;
 }
-.time-selection select, .time-selection input {
+.time-selection select {
   width: 100%;
   padding: 0.75rem;
   border: 1px solid #ccc;
   border-radius: 6px;
   margin-top: 0.5rem;
+  font-size: 1rem;
 }
 
 /* --- Estilos del Resumen --- */
 .summary-details {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-    margin-bottom: 2rem;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+    text-align: left;
 }
 .summary-details p {
     font-size: 1.1rem;
 }
 .summary-details strong {
     color: #333;
+    font-weight: 600;
 }
 
 
@@ -173,6 +195,10 @@
   margin-top: 2.5rem;
   padding-top: 1.5rem;
   border-top: 1px solid #f0f0f0;
+}
+
+.nav-buttons.right-align {
+  justify-content: flex-end;
 }
 
 .nav-buttons button {
