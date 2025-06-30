@@ -4,6 +4,9 @@ import { useState } from 'react';
 
 function SalaPage({ sala }) {
   const [iniciandoReserva, setIniciandoReserva] = useState(false);
+  // Está es la variable de estado que se debe modificar cuando un cliente selecciona 
+  // una sala en especifico
+  const [idSala, setIdSala] = useState(87);
 
   return (
     <div className="sala-page">
@@ -17,7 +20,7 @@ function SalaPage({ sala }) {
           </button>
         </>
       ) : (
-        <ReservationFlow salaInicial={sala} />
+        <ReservationFlow salaInicial={idSala} />
       )}
     </div>
   );

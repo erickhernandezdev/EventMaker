@@ -1,7 +1,11 @@
 import React, { useState } from 'react';
 import CalendarioInteractivo from './CalendarioInteractivo';
 
-function PasoFecha({ avanzar, actualizar, datos }) {
+function PasoFecha({ avanzar, actualizar, datos, ocupacion }) {
+  // TODO: eliminar estos comentarios 
+  // TODO: definir la lógica para considerar que un día no está disponible
+  console.log("Estas son los horarios no disponibles:");
+  console.log(ocupacion);
   const [fecha, setFecha] = useState(datos.fecha || '');
   const [horaInicio, setHoraInicio] = useState(datos.horaInicio || '');
   const [horaFin, setHoraFin] = useState(datos.horaFin || '');
@@ -23,9 +27,13 @@ function PasoFecha({ avanzar, actualizar, datos }) {
   return (
     <>
       <div className="date-step-container">
-        <CalendarioInteractivo 
-          fechaSeleccionada={fecha} 
-          onFechaChange={handleFechaChange} 
+        <CalendarioInteractivo
+          fechaSeleccionada={"fecha"}
+          onFechaChange={handleFechaChange}
+          diasNoDisponibles={[
+            "2025-07-15", "2025-07-16", "2025-07-20", "2025-07-21", "2025-07-22",
+            "2025-08-01", "2025-08-02", "2025-08-05", "2025-08-10", "2025-08-12",
+          ]}
         />
 
         <div className="time-selection">

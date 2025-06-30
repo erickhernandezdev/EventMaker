@@ -1,30 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 
-// Simula una llamada a la API para obtener los días disponibles
-const fetchDiasDisponibles = async () => {
-  return new Promise(resolve => {
-    setTimeout(() => {
-      // Aqui vendrían del backend
-      const diasDisponiblesMock = [
-        "2025-07-15", "2025-07-16", "2025-07-20", "2025-07-21", "2025-07-22",
-        "2025-08-01", "2025-08-02", "2025-08-05", "2025-08-10", "2025-08-12",
-      ];
-      resolve(diasDisponiblesMock);
-    }, 500);
-  });
-};
-
-function CalendarioInteractivo({ fechaSeleccionada, onFechaChange }) {
+function CalendarioInteractivo({ fechaSeleccionada, onFechaChange, diasNoDisponibles = [] }) {
   const [fechaActual, setFechaActual] = useState(new Date());
-  const [diasDisponibles, setDiasDisponibles] = useState([]);
-
-  useEffect(() => {
-    const getDisponibilidad = async () => {
-      const disponibles = await fetchDiasDisponibles();
-      setDiasDisponibles(disponibles);
-    };
-    getDisponibilidad();
-  }, []);
 
   const hoy = new Date();
   const manana = new Date(hoy);
@@ -53,12 +30,12 @@ function CalendarioInteractivo({ fechaSeleccionada, onFechaChange }) {
     for (let dia = 1; dia <= diasEnMes; dia++) {
       const fechaDelDia = new Date(ano, mes, dia);
       const fechaISO = fechaDelDia.toISOString().split('T')[0];
-      
-      const estaDisponible = diasDisponibles.includes(fechaISO);
+
+      const estaNoDisponible = diasNoDisponibles.includes(fechaISO);
       const estaSeleccionado = fechaSeleccionada === fechaISO;
       const estaFueraDeRango = fechaDelDia < manana || fechaDelDia > limiteSuperior;
 
-      const isDisabled = !estaDisponible || estaFueraDeRango;
+      const isDisabled = estaNoDisponible || estaFueraDeRango;
 
       celdas.push(
         <button
@@ -66,7 +43,7 @@ function CalendarioInteractivo({ fechaSeleccionada, onFechaChange }) {
           disabled={isDisabled}
           className={`calendar-day 
             ${estaSeleccionado ? 'selected' : ''}
-            ${!estaDisponible ? 'unavailable' : ''}
+            ${estaNoDisponible ? 'unavailable' : ''}
             ${estaFueraDeRango ? 'out-of-range' : ''}`}
           onClick={() => onFechaChange(fechaISO)}
         >
