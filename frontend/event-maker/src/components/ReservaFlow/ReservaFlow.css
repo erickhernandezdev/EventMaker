@@ -171,6 +171,121 @@
   font-size: 1rem;
 }
 
+/* --- Estilos para Calendario Interactivo --- */
+.calendar-interactive {
+  flex-basis: 50%;
+  padding: 1rem;
+  border-radius: 8px;
+  min-height: 260px;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.calendar-header span {
+  font-weight: 600;
+  font-size: 1.2rem;
+  text-transform: capitalize;
+}
+
+.calendar-header button {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: #555;
+}
+
+.calendar-header button:disabled {
+  color: #ccc;
+  cursor: default;
+}
+
+.calendar-grid-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #888;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+}
+
+.calendar-day {
+  border: 1px solid transparent;
+  background-color: #f7f7f7;
+  padding: 0.75rem 0;
+  text-align: center;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.calendar-day:not(:disabled):hover {
+  border-color: #417A83;
+  background-color: #e8f0f1;
+}
+
+.calendar-day.selected {
+  background-color: #417A83;
+  color: white;
+  font-weight: 600;
+}
+
+.calendar-day.empty {
+  background-color: transparent;
+  cursor: default;
+}
+
+.calendar-day:disabled,
+.calendar-day.unavailable,
+.calendar-day.out-of-range {
+  background-color: #fdfdfd;
+  color: #ccc;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.calendar-day:disabled:hover {
+    border-color: transparent;
+}
+
+
+/* --- Estilos para inputs de Fecha --- */
+.date-step-container {
+  display: flex;
+  gap: 3rem;
+  align-items: flex-start;
+}
+.time-selection {
+  flex-basis: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 1rem; /* Alineación vertical */
+}
+.time-selection label {
+  font-weight: 500;
+  font-size: 1rem;
+}
+.time-selection select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-top: 0.5rem;
+  font-size: 1rem;
+}
+
 /* --- Estilos del Resumen --- */
 .summary-details {
     display: flex;

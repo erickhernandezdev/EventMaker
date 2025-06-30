@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import CalendarioInteractivo from './CalendarioInteractivo';
 
 function PasoFecha({ avanzar, actualizar, datos }) {
   const [fecha, setFecha] = useState(datos.fecha || '');
@@ -14,15 +15,18 @@ function PasoFecha({ avanzar, actualizar, datos }) {
     avanzar();
   };
 
+  // La función para manejar el cambio de fecha se pasa al calendario
+  const handleFechaChange = (nuevaFecha) => {
+    setFecha(nuevaFecha);
+  };
+
   return (
     <>
       <div className="date-step-container">
-        <div className="calendar-placeholder">
-          <p>Componente de Calendario Interactivo iría aquí.</p>
-          {/* Este es un placeholder. Un componente de calendario real como react-datepicker o react-calendar se integraría aquí. */}
-          {/* Para fines de demostración, un input de fecha oculto mantiene la funcionalidad */}
-          <input type="date" value={fecha} onChange={e => setFecha(e.target.value)} style={{ opacity: 0, width: 0, height: 0, position: 'absolute' }} />
-        </div>
+        <CalendarioInteractivo 
+          fechaSeleccionada={fecha} 
+          onFechaChange={handleFechaChange} 
+        />
 
         <div className="time-selection">
           <div>

@@ -1,17 +1,15 @@
 import React, { useState } from 'react';
 import PasoFecha from './Pasos/PasoFecha';
-// PasoSalas is no longer imported as it's skipped
 import PasoServicios from './Pasos/PasoServicios';
 import PasoResumen from './Pasos/PasoResumen';
 import PasoPago from './Pasos/PasoPago';
 
 import "./ReservaFlow.css";
 
-// "Salas" has been removed from the steps array
 const pasos = ['Fecha', 'Servicios', 'Resumen', 'Pago'];
 
 function ReservaFlow({ salaInicial }) {
-  // The initial state for `pasoActual` remains 0, starting at the "Fecha" step.
+  // The initial state for `pasoActual` is 0, starting at the "Fecha" step.
   const [pasoActual, setPasoActual] = useState(0);
 
   const [datosReserva, setDatosReserva] = useState({
@@ -30,7 +28,6 @@ function ReservaFlow({ salaInicial }) {
     setDatosReserva(prev => ({ ...prev, ...nuevosDatos }));
   };
 
-  // The `PasoSalas` component has been removed from the components array.
   const componentes = [
     <PasoFecha avanzar={avanzar} datos={datosReserva} actualizar={actualizarDatos} />,
     <PasoServicios avanzar={avanzar} retroceder={retroceder} datos={datosReserva} actualizar={actualizarDatos} />,
