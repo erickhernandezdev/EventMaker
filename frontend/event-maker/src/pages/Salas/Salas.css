@@ -1,7 +1,50 @@
 .salas-main {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin: 50px;
-    padding: 20px;
-  }
+  padding: 2rem 5vw;
+  background-color: #f9f9f9;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.titulo-salas {
+  font-size: 40px;
+  font-weight: 700;
+  margin-top: 10px;
+  margin-bottom: 60px;
+  color: #333;
+  text-align: center;
+}
+
+.salas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* fuerza 3 columnas */
+  gap: 2rem;
+  justify-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  margin-bottom: 100px;
+}
+
+.paginacion {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.paginacion button {
+  background-color: #417A83;
+  border: none;
+  padding: 0.6rem 1.5rem;
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.paginacion button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
