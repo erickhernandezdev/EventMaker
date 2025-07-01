@@ -1,0 +1,119 @@
+import oracledb from "oracledb";
+import { getConnection, executeQuery } from "../config/databaseConfig.js";
+
+export async function getHistorialAdminModel() {
+  // Consulta SQL que queremos ejecutar
+  const query = "SELECT * FROM RESERVACIONES";
+  console.log("LLEGO LA SOLICITUD reservacion model");
+  // 'executeQuery' se encarga de enviar la consulta a la base de datos
+  const result = await executeQuery(query);
+
+  // Si la consulta devuelve resultados, los retornamos
+  // Si no, retornamos un mensaje indicando que no se encontraron resultados
+  if (result && result.length > 0) {
+    return result;
+  } else {
+    console.log("No se encontraron reservaciones en la base de datos.");
+    return [];
+  }
+}
+
+// Función que elimina una reservación de la base de datos
+export async function deleteReservacionCompleta(idReservacion) {
+  const connection = await getConnection();
+  try {
+    await connection.execute("BEGIN");
+
+    // Eliminar nietos
+    await executeQuery(`
+      DELETE FROM CENTRO_EVENTOS.PAGOS 
+      WHERE ID_FACTURA IN (
+        SELECT ID_FACTURA FROM CENTRO_EVENTOS.FACTURAS 
+        WHERE ID_RESERVACION = :1
+      )`, [idReservacion]);
+
+    await executeQuery(`
+      DELETE FROM CENTRO_EVENTOS.DETALLE_FACTURAS 
+      WHERE ID_FACTURA IN (
+        SELECT ID_FACTURA FROM CENTRO_EVENTOS.FACTURAS 
+        WHERE ID_RESERVACION = :1
+      )`, [idReservacion]);
+
+    // Eliminación de los hijos
+    await executeQuery("DELETE FROM CENTRO_EVENTOS.FACTURAS WHERE ID_RESERVACION = :1", [idReservacion]);
+    await executeQuery("DELETE FROM CENTRO_EVENTOS.REGISTROS_SERVICIOS WHERE ID_RESERVACION = :1", [idReservacion]);
+    await executeQuery("DELETE FROM CENTRO_EVENTOS.REGISTRO_SALA WHERE ID_RESERVACION = :1", [idReservacion]);
+
+    // Eliminar reservación
+    await executeQuery("DELETE FROM CENTRO_EVENTOS.RESERVACIONES WHERE ID_RESERVACION = :1", [idReservacion]);
+
+    await connection.commit();
+    return { mensaje: `Reservación con ID ${idReservacion} y sus dependencias eliminadas.` };
+  } catch (error) {
+    await connection.rollback();
+    console.error("Error al eliminar reservación:", error);
+    throw error;
+  } finally {
+    await connection.close();
+  }
+}
+
+// Función que busca tipo de equipo por nombre
+// Se comunica con una función PL/SQL en un paquete Oracle
+export async function searchHistorialAdminModel(q) {
+  const connection = await getConnection();
+
+  const binds = {
+    busqueda: q,
+    resultado: { type: oracledb.CURSOR, dir: oracledb.BIND_OUT },
+  };
+
+  try {
+    const result = await connection.execute(
+      `BEGIN PKG_RESERVACIONES.BUSCAR_RESERVACIONES(:busqueda, :resultado); END;`,
+      binds,
+      { outFormat: oracledb.OUT_FORMAT_OBJECT }
+    );
+
+    const resultSet = result.outBinds.resultado;
+    const rows = await resultSet.getRows();
+    await resultSet.close();
+
+    return rows;
+  } catch (err) {
+    console.error('Error en PL/SQL al buscar reservaciones:', err);
+    throw new Error('Error al ejecutar búsqueda de reservaciones.');
+  } finally {
+    await connection.close();
+  }
+}
+
+// Funcion que filtra segun el estado recibido como parametro.
+// Utiliza PL/SQL.
+export async function searchTipoByFilterModel(orden) {
+  const connection = await getConnection();
+
+  const binds = {
+    orden,
+    resultado: { type: oracledb.CURSOR, dir: oracledb.BIND_OUT },
+  };
+
+  try {
+    const result = await connection.execute(
+      `BEGIN PKG_RESERVACIONES.FILTRAR_RESERVACIONES(:orden, :resultado); END;`,
+      binds,
+      { outFormat: oracledb.OUT_FORMAT_OBJECT }
+    );
+
+    const resultSet = result.outBinds.resultado;
+    const rows = await resultSet.getRows();
+    await resultSet.close();
+
+    return rows;
+  } catch (err) {
+    console.error('Error en PL/SQL al filtrar reservaciones:', err);
+    throw new Error('Error al ejecutar filtro de reservaciones.');
+  } finally {
+    await connection.close();
+  }
+}
