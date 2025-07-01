@@ -15,18 +15,55 @@ function PasoAdicionales({ avanzar, retroceder, datos, actualizar, tiposEvento, 
   const [showAddSala, setShowAddSala] = useState(false);
   const [showTipoModal, setShowTipoModal] = useState(false);
 
+  const salaAdicional = salasDisponibles.find(s => s.ID_SALA === parseInt(datos.salaAdicional));
+  const tipoSeleccionado = tiposEvento.find(t => t.ID_TIPO_EVENTO === datos.tipoEvento);
+
+  function calcularHoras(inicio, fin) {
+    const [hInicio, mInicio] = inicio.split(':').map(Number);
+    const [hFin, mFin] = fin.split(':').map(Number);
+
+    const inicioDate = new Date(0, 0, 0, hInicio, mInicio);
+    const finDate = new Date(0, 0, 0, hFin, mFin);
+
+    const diffMs = finDate - inicioDate;
+    return Math.max(diffMs / (1000 * 60 * 60), 0); // en horas
+  }
+
   const seleccionarSalaAdicional = (salaId) => {
-    actualizar({ salaAdicional: salaId });
+    const sala = salasDisponibles.find(s => s.ID_SALA === salaId);
+    if (!sala) return;
+
+    const precioAdicional = sala.PRECIO_BASE_HORA || 0;
+    const horas = calcularHoras(datos.horaInicio, datos.horaFin);
+    console.log(horas);
+    const totalAdicional = precioAdicional * horas;
+
+    actualizar({
+      salaAdicional: salaId,
+      precio: datos.precio + totalAdicional
+    });
+
     setShowAddSala(false);
+  };
+
+  const eliminarSalaAdicional = () => {
+    const sala = salasDisponibles.find(s => s.ID_SALA === parseInt(datos.salaAdicional));
+    if (!sala) return;
+
+    const precioAdicional = sala.PRECIO_BASE_HORA || 0;
+    const horas = calcularHoras(datos.horaInicio, datos.horaFin);
+    const totalAdicional = precioAdicional * horas;
+
+    actualizar({
+      salaAdicional: '',
+      precio: datos.precio - totalAdicional
+    });
   };
 
   const seleccionarTipoEvento = (tipoId) => {
     actualizar({ tipoEvento: tipoId });
     setShowTipoModal(false);
   };
-
-  const tipoSeleccionado = tiposEvento.find(t => t.ID_TIPO_EVENTO === datos.tipoEvento);
-  const salaAdicional = salasDisponibles.find(s => s.ID_SALA === parseInt(datos.salaAdicional));
 
   return (
     <div className="paso-adicionales">
@@ -48,18 +85,17 @@ function PasoAdicionales({ avanzar, retroceder, datos, actualizar, tiposEvento, 
         )}
       </div>
 
-        {/* Botón para agregar tipo de evento */}
-        {!tipoSeleccionado && (
+      {!tipoSeleccionado && (
         <div className="add-more-section">
-            Selecciona un tipo de evento
-            <button
+          Selecciona un tipo de evento
+          <button
             className="btn-add-circular"
             onClick={() => setShowTipoModal(true)}
-            >
+          >
             +
-            </button>
+          </button>
         </div>
-        )}
+      )}
 
       {showTipoModal && (
         <div className="modal">
@@ -70,7 +106,11 @@ function PasoAdicionales({ avanzar, retroceder, datos, actualizar, tiposEvento, 
             </div>
             <div className="modal-scroll">
               {tiposEvento.map(tipo => (
-                <div key={tipo.ID_TIPO_EVENTO} className="modal-option" onClick={() => seleccionarTipoEvento(tipo.ID_TIPO_EVENTO)}>
+                <div
+                  key={tipo.ID_TIPO_EVENTO}
+                  className="modal-option"
+                  onClick={() => seleccionarTipoEvento(tipo.ID_TIPO_EVENTO)}
+                >
                   + {tipo.NOMBRE}
                 </div>
               ))}
@@ -88,7 +128,7 @@ function PasoAdicionales({ avanzar, retroceder, datos, actualizar, tiposEvento, 
               alt="Sala adicional"
             />
             <p className="item-name">{salaAdicional.NOMBRE}</p>
-            <button className="btn-eliminar" onClick={() => actualizar({ salaAdicional: "" })}>
+            <button className="btn-eliminar" onClick={eliminarSalaAdicional}>
               Eliminar
             </button>
           </div>
@@ -97,15 +137,14 @@ function PasoAdicionales({ avanzar, retroceder, datos, actualizar, tiposEvento, 
         )}
       </div>
 
-        {/* Botón para agregar sala adicional */}
-        {!salaAdicional && (
+      {!salaAdicional && (
         <div className="add-more-section">
-            Agrega una sala adicional
-            <button className="btn-add-circular" onClick={() => setShowAddSala(true)}>
+          Agrega una sala adicional
+          <button className="btn-add-circular" onClick={() => setShowAddSala(true)}>
             +
-            </button>
+          </button>
         </div>
-        )}
+      )}
 
       {showAddSala && (
         <div className="modal">
@@ -118,10 +157,14 @@ function PasoAdicionales({ avanzar, retroceder, datos, actualizar, tiposEvento, 
               {salasDisponibles
                 .filter(s => s.ID_SALA !== parseInt(datos.salasSeleccionadas[0])) // evitar repetir la sala principal
                 .map(sala => (
-                  <div key={sala.ID_SALA} className="modal-option" onClick={() => seleccionarSalaAdicional(sala.ID_SALA)}>
+                  <div
+                    key={sala.ID_SALA}
+                    className="modal-option"
+                    onClick={() => seleccionarSalaAdicional(sala.ID_SALA)}
+                  >
                     + {sala.NOMBRE}
                   </div>
-              ))}
+                ))}
             </div>
           </div>
         </div>
