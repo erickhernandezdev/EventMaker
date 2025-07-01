@@ -68,16 +68,16 @@ function AddServicioModal({ onClose, onCreate, isLoading }) {
             noValidate
           >
             <Form.Group controlId="nombre" className="ag-ce-form-group">
-              <Form.Label className="fs-6">Nombre</Form.Label>
+              <Form.Label className="fs-6">Nombre *</Form.Label>
               <Form.Control
                 type="text"
                 placeholder="Ingrese el nombre del servicio adicional"
                 {...register("nombre", {
                   required: "Se requiere un nombre.",
                   pattern: {
-                    value: /^[a-zA-Z0-9 ]{8,20}$/,
+                    value: /^[a-zA-Z0-9 ]{5,20}$/,
                     message:
-                      "Debe tener entre 8 y 20 caracteres alfanuméricos.",
+                      "Debe tener entre 5 y 20 caracteres alfanuméricos.",
                   },
                 })}
                 isInvalid={isSubmitted && !!errors.nombre}
@@ -90,7 +90,7 @@ function AddServicioModal({ onClose, onCreate, isLoading }) {
             </Form.Group>
 
             <Form.Group controlId="descripcion" className="ag-ce-form-group">
-              <Form.Label className="fs-6">Descripción</Form.Label>
+              <Form.Label className="fs-6">Descripción *</Form.Label>
               <Form.Control
                 as="textarea"
                 rows={3}
@@ -108,7 +108,7 @@ function AddServicioModal({ onClose, onCreate, isLoading }) {
             </Form.Group>
 
             <Form.Group controlId="precio" className="ag-ce-form-group">
-              <Form.Label className="fs-6">Precio</Form.Label>
+              <Form.Label className="fs-6">Precio *</Form.Label>
               <Form.Control
                 type="text"
                 placeholder="Ingrese el precio del servicio"
@@ -117,7 +117,7 @@ function AddServicioModal({ onClose, onCreate, isLoading }) {
                   pattern: {
                     value: /^\d{3,}$/,
                     message:
-                      "Debe tener entre 8 y 20 caracteres alfanuméricos.",
+                      "Debe ingresar un precio",
                   },
                 })}
                 isInvalid={isSubmitted && !!errors.precio}
@@ -130,7 +130,7 @@ function AddServicioModal({ onClose, onCreate, isLoading }) {
             </Form.Group>
 
             <Form.Group controlId="tipo_servicio" className="mt-3">
-              <Form.Label className="fs-6">Tipo Servicio</Form.Label>
+              <Form.Label className="fs-6">Tipo Servicio *</Form.Label>
               <Form.Select
                 {...register("id_tipo_servicio", {
                   required: "Se requiere el ID del tipo de servicio.",

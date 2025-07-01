@@ -4,17 +4,11 @@ import bcrypt from "bcrypt";
 
 // Función que obtiene todas las personas administradoras de la base de datos
 export async function getEquiposModel() {
-  // Se establece conexión con la base de datos
-  const connection = await getConnection();
-  
   // Consulta SQL. Seleccionar todos los admins activos.
   const query = "SELECT * FROM EQUIPOS_FISICOS WHERE DISPONIBLE = 1";
   console.log("LLEGO LA SOLICITUD");
   // 'executeQuery' se encarga de enviar la consulta a la base de datos
   const result = await executeQuery(query);
-
-  // Se cierra la conexión con la base de datos
-  await connection.close();
 
   // Si la consulta devuelve resultados, los retornamos
   // Si no, retornamos un mensaje indicando que no se encontraron resultados
@@ -30,11 +24,11 @@ export async function getEquiposModel() {
 // Se comunica con una función PL/SQL en un paquete Oracle (PKG_ADMINISTRADORES.BUSCAR_ADMINISTRADORES)
 export async function searchEquipoModel(q) {
   const connection = await getConnection();
-  
+
   // Prepara el término de búsqueda para usar con LIKE, añadiendo wildcards
   // y convirtiéndolo a minúsculas para una búsqueda case-insensitive.
   const searchTerm = `%${q.toLowerCase()}%`;
-  
+
   // Consulta SQL para buscar en la tabla de equipos físicos.
   // Se usa LOWER() en la columna para que la comparación no sea sensible a mayúsculas/minúsculas.
   const query = `

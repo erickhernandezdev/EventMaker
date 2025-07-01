@@ -70,6 +70,10 @@ function Add_modal({ onClose, onCreate, isLoading }) {
       nuevosErrores.telefono = 'El teléfono debe tener exactamente 8 dígitos.';
     }
 
+    if (!direccion || !/^(\S+\s+){2,}\S+\s*$/.test(direccion.trim())) {
+      nuevosErrores.direccion = 'La dirección debe contener al menos 3 palabras.';
+    }
+
     setErrores(nuevosErrores);
     return Object.keys(nuevosErrores).length === 0;
   };
@@ -103,13 +107,13 @@ function Add_modal({ onClose, onCreate, isLoading }) {
     <>
       <Modal show onHide={onClose} backdrop="static" keyboard={false}>
         {!isLoading && (
-        <Modal.Header closeButton>
-          <Modal.Title>Añadir Administrador</Modal.Title>
-        </Modal.Header>
+          <Modal.Header closeButton>
+            <Modal.Title>Añadir Administrador</Modal.Title>
+          </Modal.Header>
         )}
 
         <Modal.Body>
-        {isLoading ? (
+          {isLoading ? (
             <div className="delete-loading-wrapper">
               <p className="add-modal-message">
                 Agregando Administrador...
@@ -117,152 +121,157 @@ function Add_modal({ onClose, onCreate, isLoading }) {
               <Loading />
             </div>
           ) : (
-          <Form className='full-form' >
-            <div className="row">
-              <Form.Group controlId="correo" className="col-md-6">
-                <Form.Label>Correo electrónico</Form.Label>
-                <Form.Control
-                  type="email"
-                  value={correo}
-                  onChange={(e) => setCorreo(e.target.value)}
-                  placeholder="ejemplo@dominio.com"
-                  isInvalid={!!errores.correo}
-                />
-                <Form.Control.Feedback type="invalid">
-                  {errores.correo}
-                </Form.Control.Feedback>
-              </Form.Group>
+            <Form className='full-form' >
+              <div className="row">
+                <Form.Group controlId="correo" className="col-md-6">
+                  <Form.Label>Correo electrónico *</Form.Label>
+                  <Form.Control
+                    type="email"
+                    value={correo}
+                    onChange={(e) => setCorreo(e.target.value)}
+                    placeholder="ejemplo@dominio.com"
+                    isInvalid={!!errores.correo}
+                  />
+                  <Form.Control.Feedback type="invalid">
+                    {errores.correo}
+                  </Form.Control.Feedback>
+                </Form.Group>
 
-              <Form.Group controlId="contrasena" className="col-md-6">
-                <Form.Label>Contraseña</Form.Label>
-                <Form.Control
-                  type="password"
-                  value={contrasena}
-                  onChange={(e) => setContrasena(e.target.value)}
-                  placeholder="••••••••"
-                  isInvalid={!!errores.contrasena}
-                />
-                <Form.Control.Feedback type="invalid">
-                  {errores.contrasena}
-                </Form.Control.Feedback>
-              </Form.Group>
-            </div>
+                <Form.Group controlId="contrasena" className="col-md-6">
+                  <Form.Label>Contraseña *</Form.Label>
+                  <Form.Control
+                    type="password"
+                    value={contrasena}
+                    onChange={(e) => setContrasena(e.target.value)}
+                    placeholder="••••••••"
+                    isInvalid={!!errores.contrasena}
+                  />
+                  <Form.Control.Feedback type="invalid">
+                    {errores.contrasena}
+                  </Form.Control.Feedback>
+                </Form.Group>
+              </div>
 
-            <div className="row mt-3">
-              <Form.Group controlId="primerNombre" className="col-md-6">
-                <Form.Label>Primer nombre</Form.Label>
-                <Form.Control
-                  type="text"
-                  value={primerNombre}
-                  onChange={(e) => setPrimerNombre(e.target.value)}
-                  isInvalid={!!errores.primerNombre}
-                />
-                <Form.Control.Feedback type="invalid">
-                  {errores.primerNombre}
-                </Form.Control.Feedback>
-              </Form.Group>
+              <div className="row mt-3">
+                <Form.Group controlId="primerNombre" className="col-md-6">
+                  <Form.Label>Primer nombre *</Form.Label>
+                  <Form.Control
+                    type="text"
+                    value={primerNombre}
+                    onChange={(e) => setPrimerNombre(e.target.value)}
+                    isInvalid={!!errores.primerNombre}
+                  />
+                  <Form.Control.Feedback type="invalid">
+                    {errores.primerNombre}
+                  </Form.Control.Feedback>
+                </Form.Group>
 
-              <Form.Group controlId="segundoNombre" className="col-md-6">
-                <Form.Label>Segundo nombre</Form.Label>
-                <Form.Control
-                  type="text"
-                  value={segundoNombre}
-                  onChange={(e) => setSegundoNombre(e.target.value)}
-                />
-              </Form.Group>
-            </div>
+                <Form.Group controlId="segundoNombre" className="col-md-6">
+                  <Form.Label>Segundo nombre</Form.Label>
+                  <Form.Control
+                    type="text"
+                    value={segundoNombre}
+                    onChange={(e) => setSegundoNombre(e.target.value)}
+                  />
+                </Form.Group>
+              </div>
 
-            <div className="row mt-3">
-              <Form.Group controlId="primerApellido" className="col-md-6">
-                <Form.Label>Primer apellido</Form.Label>
-                <Form.Control
-                  type="text"
-                  value={primerApellido}
-                  onChange={(e) => setPrimerApellido(e.target.value)}
-                  isInvalid={!!errores.primerApellido}
-                />
-                <Form.Control.Feedback type="invalid">
-                  {errores.primerApellido}
-                </Form.Control.Feedback>
-              </Form.Group>
+              <div className="row mt-3">
+                <Form.Group controlId="primerApellido" className="col-md-6">
+                  <Form.Label>Primer apellido *</Form.Label>
+                  <Form.Control
+                    type="text"
+                    value={primerApellido}
+                    onChange={(e) => setPrimerApellido(e.target.value)}
+                    isInvalid={!!errores.primerApellido}
+                  />
+                  <Form.Control.Feedback type="invalid">
+                    {errores.primerApellido}
+                  </Form.Control.Feedback>
+                </Form.Group>
 
-              <Form.Group controlId="segundoApellido" className="col-md-6">
-                <Form.Label>Segundo apellido</Form.Label>
-                <Form.Control
-                  type="text"
-                  value={segundoApellido}
-                  onChange={(e) => setSegundoApellido(e.target.value)}
-                />
-              </Form.Group>
-            </div>
+                <Form.Group controlId="segundoApellido" className="col-md-6">
+                  <Form.Label>Segundo apellido</Form.Label>
+                  <Form.Control
+                    type="text"
+                    value={segundoApellido}
+                    onChange={(e) => setSegundoApellido(e.target.value)}
+                  />
+                </Form.Group>
+              </div>
 
-            <div className="row mt-3">
-              <Form.Group controlId="documento" className="col-md-6">
-                <Form.Label>Documento de identidad</Form.Label>
-                <Form.Control
-                  type="text"
-                  value={documento}
-                  onChange={(e) => setDocumento(e.target.value)}
-                  placeholder="123456789"
-                  isInvalid={!!errores.documento}
-                />
-                <Form.Control.Feedback type="invalid">
-                  {errores.documento}
-                </Form.Control.Feedback>
-              </Form.Group>
+              <div className="row mt-3">
+                <Form.Group controlId="documento" className="col-md-6">
+                  <Form.Label>Documento de identidad *</Form.Label>
+                  <Form.Control
+                    type="text"
+                    value={documento}
+                    onChange={(e) => setDocumento(e.target.value)}
+                    placeholder="123456789"
+                    isInvalid={!!errores.documento}
+                  />
+                  <Form.Control.Feedback type="invalid">
+                    {errores.documento}
+                  </Form.Control.Feedback>
+                </Form.Group>
 
-              <Form.Group controlId="fechaNacimiento" className="col-md-6">
-                <Form.Label>Fecha de nacimiento</Form.Label>
-                <Form.Control
-                  type="date"
-                  value={fechaNacimiento}
-                  onChange={(e) => setFechaNacimiento(e.target.value)}
-                  isInvalid={!!errores.fechaNacimiento}
-                />
-                <Form.Control.Feedback type="invalid">
-                  {errores.fechaNacimiento}
-                </Form.Control.Feedback>
-              </Form.Group>
-            </div>
+                <Form.Group controlId="fechaNacimiento" className="col-md-6">
+                  <Form.Label>Fecha de nacimiento *</Form.Label>
+                  <Form.Control
+                    type="date"
+                    value={fechaNacimiento}
+                    onChange={(e) => setFechaNacimiento(e.target.value)}
+                    isInvalid={!!errores.fechaNacimiento}
+                  />
+                  <Form.Control.Feedback type="invalid">
+                    {errores.fechaNacimiento}
+                  </Form.Control.Feedback>
+                </Form.Group>
+              </div>
 
-            <div className="row mt-3">
-              <Form.Group controlId="telefono" className="col-md-6">
-                <Form.Label>Teléfono</Form.Label>
-                <Form.Control
-                  type="tel"
-                  value={telefono}
-                  onChange={(e) => setTelefono(e.target.value)}
-                  placeholder="88888888"
-                  isInvalid={!!errores.telefono}
-                />
-                <Form.Control.Feedback type="invalid">
-                  {errores.telefono}
-                </Form.Control.Feedback>
-              </Form.Group>
+              <div className="row mt-3">
+                <Form.Group controlId="telefono" className="col-md-6">
+                  <Form.Label>Teléfono *</Form.Label>
+                  <Form.Control
+                    type="tel"
+                    value={telefono}
+                    onChange={(e) => setTelefono(e.target.value)}
+                    placeholder="88888888"
+                    isInvalid={!!errores.telefono}
+                  />
+                  <Form.Control.Feedback type="invalid">
+                    {errores.telefono}
+                  </Form.Control.Feedback>
+                </Form.Group>
 
-              <Form.Group controlId="direccion" className="col-md-6">
-                <Form.Label>Dirección</Form.Label>
-                <Form.Control
-                  type="text"
-                  value={direccion}
-                  onChange={(e) => setDireccion(e.target.value)}
-                  placeholder="Ciudad, País"
-                />
-              </Form.Group>
-            </div>
-          </Form>
+                <Form.Group controlId="direccion" className="col-md-6">
+                  <Form.Label>Dirección *</Form.Label>
+                  <Form.Control
+                    as="textarea"
+                    rows={3}
+                    value={direccion}
+                    onChange={(e) => setDireccion(e.target.value)}
+                    placeholder="Costa Rica Cartago"
+                    isInvalid={!!errores.direccion}
+                  />
+                  <Form.Control.Feedback type="invalid">
+                    {errores.direccion}
+                  </Form.Control.Feedback>
+                </Form.Group>
+              </div>
+            </Form>
           )}
         </Modal.Body>
 
         {!isLoading && (
-        <Modal.Footer className="modal-buttons">
-          <Button className="btn-left-edit" variant="secondary" onClick={onClose}>
-            Cancelar
-          </Button>
-          <Button className="btn-right-edit" variant="primary" onClick={handleSubmit}>
-            Agregar
-          </Button>
-        </Modal.Footer>
+          <Modal.Footer className="modal-buttons">
+            <Button className="btn-left-edit" variant="secondary" onClick={onClose}>
+              Cancelar
+            </Button>
+            <Button className="btn-right-edit" variant="primary" onClick={handleSubmit}>
+              Agregar
+            </Button>
+          </Modal.Footer>
         )}
       </Modal>
     </>

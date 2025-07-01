@@ -18,7 +18,7 @@ const EditTipoServicioModal = ({ formData, onClose, onSave, isLoading }) => {
     });
 
     // REGEX PARA VALIDAR FIELDS
-    const name_regex = /^[a-zA-Z0-9 ,._\/]{4,20}$/;
+    const name_regex = /^[a-zA-Z0-9 ,._\/]{5,20}$/;
     const desc_regex = /^[a-zA-Z0-9 ,._\/]{15,50}$/;
 
     return (
@@ -43,7 +43,7 @@ const EditTipoServicioModal = ({ formData, onClose, onSave, isLoading }) => {
                 ) : (
                     <Modal.Body className="ed-ce-modal-body">
                         <Form.Group controlId="nombre" className="ed-ce-form-group">
-                            <Form.Label className="fs-6">Nombre</Form.Label>
+                            <Form.Label className="fs-6">Nombre *</Form.Label>
                             <Form.Control
                                 type="text"
                                 placeholder="Ingrese el nombre del tipo de servicio"
@@ -52,7 +52,7 @@ const EditTipoServicioModal = ({ formData, onClose, onSave, isLoading }) => {
                                     pattern: {
                                         value: name_regex,
                                         message:
-                                            "Debe tener entre 8 y 20 caracteres alfanuméricos.",
+                                            "Debe tener entre 5 y 20 caracteres alfanuméricos.",
                                     },
                                 })}
                                 isInvalid={isSubmitted && !!errors.NOMBRE}
@@ -65,7 +65,7 @@ const EditTipoServicioModal = ({ formData, onClose, onSave, isLoading }) => {
                         </Form.Group>
 
                         <Form.Group controlId="descripcion" className="ed-ce-form-group">
-                            <Form.Label className="fs-6">Descripción</Form.Label>
+                            <Form.Label className="fs-6">Descripción *</Form.Label>
                             <Form.Control
                                 as="textarea"
                                 rows={3}

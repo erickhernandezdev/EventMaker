@@ -25,7 +25,7 @@ const EditSalaModal = ({ formData, onClose, onSave, isLoading }) => {
     });
 
     // REGEX PARA VALIDAR FIELDS
-    const name_regex = /^[a-zA-Z0-9 ,._\/]{4,20}$/;
+    const name_regex = /^[a-zA-Z0-9 ,._\/]{5,20}$/;
     const desc_regex = /^[a-zA-Z0-9 ,._\/]{15,50}$/;
     const capacity_regex = /^(1[0-2][0-9]|130|[1-9][0-9]|10)$/;
     const num_sala_regex = /^(100|[1-9]?[0-9])$/;
@@ -56,7 +56,7 @@ const EditSalaModal = ({ formData, onClose, onSave, isLoading }) => {
 
                         {/* NOMBRE */}
                         <FormGroup className="ed-ce-form-group">
-                            <Form.Label>Nombre</Form.Label>
+                            <Form.Label>Nombre *</Form.Label>
                             <Form.Control
                                 type="text"
                                 id="nombre"
@@ -64,7 +64,7 @@ const EditSalaModal = ({ formData, onClose, onSave, isLoading }) => {
                                     required: "El nombre es obligatorio",
                                     pattern: {
                                         value: name_regex,
-                                        message: "Debe tener entre 8 y 20 caracteres alfanuméricos."
+                                        message: "Debe tener entre 5 y 20 caracteres alfanuméricos."
                                     },
                                 })}
                             />
@@ -78,7 +78,7 @@ const EditSalaModal = ({ formData, onClose, onSave, isLoading }) => {
 
                         {/* DESCRIPCION */}
                         <FormGroup>
-                            <Form.Label>Descripcion</Form.Label>
+                            <Form.Label>Descripcion *</Form.Label>
                             <Form.Control
                                 type="text"
                                 id="descripcion"
@@ -99,7 +99,7 @@ const EditSalaModal = ({ formData, onClose, onSave, isLoading }) => {
 
                         {/* CAPACIDAD */}
                         <FormGroup>
-                            <Form.Label>Capacidad</Form.Label>
+                            <Form.Label>Capacidad *</Form.Label>
                             <Form.Control
                                 type="number"
                                 id="capacidad"
@@ -120,7 +120,7 @@ const EditSalaModal = ({ formData, onClose, onSave, isLoading }) => {
 
                         {/* NUMERO SALA */}
                         <FormGroup>
-                            <Form.Label>Número Sala</Form.Label>
+                            <Form.Label>Número Sala *</Form.Label>
                             <Form.Control
                                 type="number"
                                 id="num_sala"
@@ -141,7 +141,7 @@ const EditSalaModal = ({ formData, onClose, onSave, isLoading }) => {
 
                         {/* PISO */}
                         <FormGroup>
-                            <Form.Label>Piso</Form.Label>
+                            <Form.Label>Piso *</Form.Label>
                             <Form.Control
                                 type="number"
                                 id="piso"
@@ -172,7 +172,7 @@ const EditSalaModal = ({ formData, onClose, onSave, isLoading }) => {
 
                         {/* PRECIO BASE HORA */}
                         <FormGroup>
-                            <Form.Label>Precio Base Hora</Form.Label>
+                            <Form.Label>Precio Base Hora *</Form.Label>
                             <Form.Control
                                 type="number"
                                 id="precio_base_hora"

@@ -40,16 +40,16 @@ const EditServicioModal = ({ formData, onClose, onSave, isLoading }) => {
         ) : (
           <Modal.Body className="ed-ce-modal-body">
             <Form.Group controlId="nombre" className="ed-ce-form-group">
-              <Form.Label className="fs-6">Nombre</Form.Label>
+              <Form.Label className="fs-6">Nombre *</Form.Label>
               <Form.Control
                 type="text"
                 placeholder="Ingrese el nombre del servicio"
                 {...register("nombre", {
                   required: "Se requiere un nombre.",
                   pattern: {
-                    value: /^[a-zA-Z0-9 ]{8,20}$/,
+                    value: /^[a-zA-Z0-9 ]{5,20}$/,
                     message:
-                      "Debe tener entre 8 y 20 caracteres alfanuméricos.",
+                      "Debe tener entre 5 y 20 caracteres alfanuméricos.",
                   },
                 })}
                 isInvalid={isSubmitted && !!errors.nombre}
@@ -62,7 +62,7 @@ const EditServicioModal = ({ formData, onClose, onSave, isLoading }) => {
             </Form.Group>
 
             <Form.Group controlId="descripcion" className="ed-ce-form-group">
-              <Form.Label className="fs-6">Descripción</Form.Label>
+              <Form.Label className="fs-6">Descripción *</Form.Label>
               <Form.Control
                 as="textarea"
                 rows={3}
@@ -84,7 +84,7 @@ const EditServicioModal = ({ formData, onClose, onSave, isLoading }) => {
             </Form.Group>
 
             <Form.Group controlId="disponible" className="ed-ce-form-group">
-              <Form.Label className="fs-6">Disponibilidad</Form.Label>
+              <Form.Label className="fs-6">Disponibilidad *</Form.Label>
               <Form.Select
                 {...register("disponible", {
                   required: "Se requiere un estado de disponibilidad.",
@@ -107,7 +107,7 @@ const EditServicioModal = ({ formData, onClose, onSave, isLoading }) => {
             </Form.Group>
 
             <Form.Group controlId="precio" className="ed-ce-form-group">
-              <Form.Label className="fs-6">Precio</Form.Label>
+              <Form.Label className="fs-6">Precio *</Form.Label>
               <Form.Control
                 type="text"
                 placeholder="Ingrese el precio del servicio"
@@ -116,7 +116,7 @@ const EditServicioModal = ({ formData, onClose, onSave, isLoading }) => {
                   pattern: {
                     value: /^\d{3,}$/,
                     message:
-                      "Debe tener entre 8 y 20 caracteres alfanuméricos.",
+                      "Debe tener entre 5 y 20 caracteres alfanuméricos.",
                   },
                 })}
                 isInvalid={isSubmitted && !!errors.precio}

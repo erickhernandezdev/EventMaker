@@ -15,7 +15,7 @@ function Add_modal({ onClose, onCreate, isLoading }) {
     } = useForm();
 
     // REGEX PARA VALIDAR FIELDS
-    const name_regex = /^[a-zA-Z0-9 ,._\/]{4,20}$/;
+    const name_regex = /^[a-zA-Z0-9 ,._\/]{5,20}$/;
     const desc_regex = /^[a-zA-Z0-9 ,._\/]{15,50}$/;
     const path_regex = /^[a-zA-Z0-9 ,._\/]{4,25}$/;
 
@@ -50,7 +50,7 @@ function Add_modal({ onClose, onCreate, isLoading }) {
 
                         {/* NOMBRE */}
                         <Form.Group controlId="nombre">
-                            <Form.Label>Nombre</Form.Label>
+                            <Form.Label>Nombre *</Form.Label>
                             <Form.Control
                                 type="text"
                                 placeholder="Ingrese el nombre del tipo de servicio..."
@@ -58,7 +58,7 @@ function Add_modal({ onClose, onCreate, isLoading }) {
                                     required: "Se requiere un nombre.",
                                     pattern: {
                                         value: name_regex,
-                                        message: "Debe tener entre 8 y 20 caracteres alfanuméricos."
+                                        message: "Debe tener entre 5 y 20 caracteres alfanuméricos."
                                     }
                                 })}
                                 isInvalid={isSubmitted && !!errors.nombre}
@@ -70,7 +70,7 @@ function Add_modal({ onClose, onCreate, isLoading }) {
 
                         {/* DESCRIPCION */}
                         <Form.Group controlId="descripcion">
-                            <Form.Label>Descripcion</Form.Label>
+                            <Form.Label>Descripcion *</Form.Label>
                             <Form.Control
                                 type="text"
                                 placeholder="Ingrese la descripcion del tipo de servicio..."
