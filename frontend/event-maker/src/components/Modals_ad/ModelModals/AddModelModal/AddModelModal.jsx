@@ -52,7 +52,7 @@ function AddModelModal({ onClose, onCreate, isLoading, typesEquipMap }) {
                 {...register("nombre", {
                   required: "Se requiere un nombre.",
                   pattern: {
-                    value: /^[a-zA-ZáéíóúÁÉÍÓÚñÑ0-9\s_-]{5,5}$/,
+                    value: /^[a-zA-ZáéíóúÁÉÍÓÚñÑ0-9\s_-]{5,50}$/,
                     message:
                       "Debe tener entre 5 y 50 caracteres alfanuméricos.",
                   },
