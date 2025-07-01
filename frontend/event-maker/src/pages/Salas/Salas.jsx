@@ -25,7 +25,9 @@ function Salas() {
       try {
         const data = await getAllSalas();
 
-        const salasConImagen = data.map((sala, index) => ({
+        const dataOrdenada = data.sort((a, b) => a.ID_SALA - b.ID_SALA);
+
+        const salasConImagen = dataOrdenada.map((sala, index) => ({
           id: sala.ID_SALA,
           nombre: sala.NOMBRE,
           descripcion: sala.DESCRIPCION,
