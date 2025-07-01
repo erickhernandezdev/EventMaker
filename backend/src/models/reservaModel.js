@@ -64,14 +64,16 @@ export async function getSalasLibresModel(idSalaExcluir, fechaInicio, fechaFin) 
   // Consulta SQL que queremos ejecutar
 
   const query = `
-    SELECT ID_SALA, NOMBRE, DESCRIPCION, CAPACIDAD, PISO, PRECIO_BASE_HORA
-    FROM SALAS S
-    WHERE S.ID_SALA != :idSalaExcluir
+  SELECT ID_SALA, NOMBRE, DESCRIPCION, CAPACIDAD, PISO, PRECIO_BASE_HORA
+  FROM SALAS S
+  WHERE S.ID_SALA != :idSalaExcluir
     AND S.DISPONIBLE = 0
     AND NOT EXISTS (
       SELECT 1
       FROM REGISTRO_SALA R
+      JOIN RESERVACIONES RES ON R.ID_RESERVACION = RES.ID_RESERVACION
       WHERE R.ID_SALA = S.ID_SALA
+        AND RES.ESTADO = 1
         AND R.FECHA_HORA_INICIO < :fechaFin
         AND R.FECHA_HORA_FINAL > :fechaInicio
     )`;
@@ -90,6 +92,59 @@ export async function getSalasLibresModel(idSalaExcluir, fechaInicio, fechaFin) 
     return result;
   } else {
     return [];
+  }
+}
+
+export async function realizarReservaModel({ idPersona, fechaInicio, fechaFinal,
+  salas, servicios, idTipoEvento }) {
+  // abrir la conexión con la base de datos 
+  const connection = await getConnection();
+  try {
+    // consulta donde se realiza el llamado a la función PL/SQL que contiene la lógica de la reservación 
+    const query = `BEGIN
+    CENTRO_EVENTOS.PKG_RESERVA_FACTURA.REALIZAR_RESERVA(
+      p_id_persona     => :p_id_persona,
+      p_fecha_inicio   => :p_fecha_inicio,
+      p_fecha_final    => :p_fecha_final,
+      p_id_tipo_evento => :p_id_tipo_evento,
+      p_salas          => :p_salas,
+      p_servicios      => :p_servicios
+      );
+    END;`
+    // Lo valores que se le pasan a la función PL/SQL
+    const values = {
+      p_id_persona: idPersona,
+      p_fecha_inicio: { val: new Date(fechaInicio), type: oracledb.DATE },
+      p_fecha_final: { val: new Date(fechaFinal), type: oracledb.DATE },
+      p_salas: {
+        dir: oracledb.BIND_IN,
+        type: "CENTRO_EVENTOS.T_TABLA_SALAS",
+        val: salas.map((sala) => ({ ID_SALA: sala.ID_SALA }))
+      },
+      p_servicios: {
+        dir: oracledb.BIND_IN,
+        type: "CENTRO_EVENTOS.T_TABLA_SERVICIOS",
+        val: servicios.map((servicio) => ({
+          ID_SERVICIO: servicio.ID_SERVICIO,
+          CANTIDAD: servicio.CANTIDAD
+        }))
+      },
+      p_id_tipo_evento: {
+        dir: oracledb.BIND_IN,
+        type: oracledb.NUMBER,
+        val: idTipoEvento
+      }
+    }
+    // 'executeQuery' se encarga de enviar la consulta a la base de datos
+    // no devuelve nada cuando no falla, si hay error levanta la excepción 
+    await executeQuery(query, values);
+    console.log("Reservación realizada con éxito.");
+    return true;
+  } catch (error) {
+    console.error("Error al realizar la reserva [verificar porque este error puede ser el resultado de haber recibido dos peticiones]:", error);
+    throw new Error("No se pudo realizar la reserva [verificar porque este error puede ser el resultado de haber recibido dos peticiones].");
+  } finally {
+    await connection.close();
   }
 }
 

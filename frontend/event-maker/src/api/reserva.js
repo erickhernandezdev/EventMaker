@@ -15,3 +15,18 @@ export async function getSalasLibres(idSalaExcluir, fechaInicio, fechaFin) {
   // Se retornan los datos devueltos por el backend
   return response.data;
 }
+
+// Función que se utiliza para realizar una reservación en la base de datos
+export async function postRealizarReserva(idPersona, fechaInicio, fechaFinal, salas, servicios, idTipoEvento) {
+  const body = {
+    idPersona,
+    fechaInicio,
+    fechaFinal,
+    salas,
+    servicios,
+    idTipoEvento
+  };
+  const response = await axiosInstance.post(`/reserva/`, body);
+  // Se retornan los datos devueltos por el backend
+  return response.data;
+}
