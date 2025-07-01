@@ -11,9 +11,11 @@ export default function useCarrito() {
   };
 
   const addItem = (item) => {
-    const updated = [...cart, item];
-    setCart(updated);
-    saveToStorage(updated);
+    setCart((prev) => {
+      const updated = [...prev, item];
+      saveToStorage(updated);
+      return updated;
+    });
   };
 
   const removeItem = (id) => {
