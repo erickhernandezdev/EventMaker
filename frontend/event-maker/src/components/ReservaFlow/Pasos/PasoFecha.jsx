@@ -1,64 +1,127 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import CalendarioInteractivo from './CalendarioInteractivo';
+import {
+  calcularDisponibilidadPorDia,
+  obtenerHorasDisponiblesPorDia
+} from "./AuxiliarPasoFecha.js";
 
 function PasoFecha({ avanzar, actualizar, datos, ocupacion }) {
-  // TODO: eliminar estos comentarios 
-  // TODO: definir la lógica para considerar que un día no está disponible
-  console.log("Estas son los horarios no disponibles:");
-  console.log(ocupacion);
   const [fecha, setFecha] = useState(datos.fecha || '');
   const [horaInicio, setHoraInicio] = useState(datos.horaInicio || '');
   const [horaFin, setHoraFin] = useState(datos.horaFin || '');
+  const [diasNoDisponibles, setDiasNoDisponibles] = useState([]);
+  const [horasDisponiblesDia, setHorasDisponiblesDia] = useState({});
+  const [opcionesHoraFin, setOpcionesHoraFin] = useState([]);
+
+  useEffect(() => {
+    const disponibilidad = calcularDisponibilidadPorDia(ocupacion);
+    console.log("Disponibilidad por día:", disponibilidad);
+
+    const dias = disponibilidad
+      .filter(d => d.horas_disponibles <= 3)
+      .map(d => d.fecha);
+    setDiasNoDisponibles(dias);
+
+    const horasDisp = obtenerHorasDisponiblesPorDia(ocupacion);
+    console.log("Horas disponibles por día:", horasDisp);
+
+    setHorasDisponiblesDia(horasDisp);
+  }, [ocupacion]);
+
+  useEffect(() => {
+    setHoraInicio('');
+    setHoraFin('');
+    setOpcionesHoraFin([]);
+  }, [fecha]);
+
+  useEffect(() => {
+    if (!fecha || !horaInicio) {
+      setOpcionesHoraFin([]);
+      return;
+    }
+
+    const disponibles = horasDisponiblesDia[fecha] || [];
+    const startIndex = disponibles.indexOf(horaInicio);
+    const nuevasOpciones = [];
+
+    for (let i = startIndex + 1; i < disponibles.length; i++) {
+      const prev = parseInt(disponibles[i - 1].split(':')[0], 10);
+      const curr = parseInt(disponibles[i].split(':')[0], 10);
+      if (curr - prev === 1) {
+        nuevasOpciones.push(disponibles[i]);
+      } else {
+        break;
+      }
+    }
+
+    console.log("Opciones de hora fin válidas:", nuevasOpciones);
+    setOpcionesHoraFin(nuevasOpciones);
+
+    if (nuevasOpciones.length === 1) {
+      setHoraFin(nuevasOpciones[0]);
+    } else {
+      setHoraFin('');
+    }
+  }, [horaInicio, fecha, horasDisponiblesDia]);
+
+  const handleFechaChange = (nuevaFecha) => {
+    console.log("Fecha seleccionada:", nuevaFecha);
+    setFecha(nuevaFecha);
+  };
 
   const handleNext = () => {
     if (!fecha || !horaInicio || !horaFin) {
-      alert("Por favor, complete todos los campos de fecha y hora.");
+      alert("Por favor, completa fecha, hora inicio y hora fin.");
       return;
     }
+
     actualizar({ fecha, horaInicio, horaFin });
     avanzar();
-  };
-
-  // La función para manejar el cambio de fecha se pasa al calendario
-  const handleFechaChange = (nuevaFecha) => {
-    setFecha(nuevaFecha);
   };
 
   return (
     <>
       <div className="date-step-container">
         <CalendarioInteractivo
-          fechaSeleccionada={"fecha"}
+          fechaSeleccionada={fecha}
           onFechaChange={handleFechaChange}
-          diasNoDisponibles={[
-            "2025-07-15", "2025-07-16", "2025-07-20", "2025-07-21", "2025-07-22",
-            "2025-08-01", "2025-08-02", "2025-08-05", "2025-08-10", "2025-08-12",
-          ]}
+          diasNoDisponibles={diasNoDisponibles}
         />
 
         <div className="time-selection">
           <div>
             <label htmlFor="hora-inicio">Hora inicio</label>
-            <select id="hora-inicio" value={horaInicio} onChange={e => setHoraInicio(e.target.value)}>
+            <select
+              id="hora-inicio"
+              value={horaInicio}
+              onChange={e => {
+                console.log("Hora inicio seleccionada:", e.target.value);
+                setHoraInicio(e.target.value);
+              }}
+              disabled={!fecha}
+            >
               <option value="">Escoja hora</option>
-              <option value="10:00">10:00 a.m</option>
-              <option value="11:00">11:00 a.m</option>
-              <option value="12:00">12:00 p.m</option>
-              <option value="13:00">1:00 p.m</option>
-              <option value="14:00">2:00 p.m</option>
-              <option value="15:00">3:00 p.m</option>
+              {horasDisponiblesDia[fecha]?.map(h => (
+                <option key={h} value={h}>{h}</option>
+              ))}
             </select>
           </div>
+
           <div>
             <label htmlFor="hora-fin">Hora fin</label>
-            <select id="hora-fin" value={horaFin} onChange={e => setHoraFin(e.target.value)}>
+            <select
+              id="hora-fin"
+              value={horaFin}
+              onChange={e => {
+                console.log("Hora fin seleccionada:", e.target.value);
+                setHoraFin(e.target.value);
+              }}
+              disabled={!horaInicio || opcionesHoraFin.length === 0}
+            >
               <option value="">Escoja hora</option>
-              <option value="11:00">11:00 a.m</option>
-              <option value="12:00">12:00 p.m</option>
-              <option value="13:00">1:00 p.m</option>
-              <option value="14:00">2:00 p.m</option>
-              <option value="15:00">3:00 p.m</option>
-              <option value="16:00">4:00 p.m</option>
+              {opcionesHoraFin.map(h => (
+                <option key={h} value={h}>{h}</option>
+              ))}
             </select>
           </div>
         </div>
