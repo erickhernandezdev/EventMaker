@@ -3,7 +3,21 @@ import { getConnection, executeQuery } from "../config/databaseConfig.js";
 
 export async function getHistorialAdminModel() {
   // Consulta SQL que queremos ejecutar
-  const query = "SELECT * FROM RESERVACIONES";
+  const query = `
+    SELECT 
+    r.ID_RESERVACION,
+    r.FECHA_INICIO,
+    r.FECHA_FINAL,
+    r.ESTADO,
+    t.NOMBRE AS TIPO_EVENTO,
+    p.PRIMER_NOMBRE, 
+    p.PRIMER_APELLIDO, 
+    p.CORREO_ELECTRONICO
+  FROM CENTRO_EVENTOS.RESERVACIONES r
+  JOIN CENTRO_EVENTOS.TIPOS_EVENTOS t 
+    ON r.ID_TIPO_EVENTO = t.ID_TIPO_EVENTO
+  JOIN CENTRO_EVENTOS.PERSONAS p 
+    ON r.ID_PERSONA = p.ID_PERSONA;  `;
   console.log("LLEGO LA SOLICITUD reservacion model");
   // 'executeQuery' se encarga de enviar la consulta a la base de datos
   const result = await executeQuery(query);
@@ -19,7 +33,7 @@ export async function getHistorialAdminModel() {
 }
 
 // Función que elimina una reservación de la base de datos
-export async function deleteReservacionCompleta(idReservacion) {
+export async function deleteHistorialAdminModel(idReservacion) {
   const connection = await getConnection();
   try {
     await connection.execute("BEGIN");
@@ -90,7 +104,7 @@ export async function searchHistorialAdminModel(q) {
 
 // Funcion que filtra segun el estado recibido como parametro.
 // Utiliza PL/SQL.
-export async function searchTipoByFilterModel(orden) {
+export async function searchHistorialAdminByFilterModel(orden) {
   const connection = await getConnection();
 
   const binds = {

@@ -105,6 +105,14 @@ import {
   filtrarModelosEquipo
 } from "../../api/modelosEquipo.js";
 
+// Imports del historial de la reserva de un cliente
+import {
+  getAllReservasHistorial,
+  deleteReservaHistorial,
+  buscarReservasHistorial,
+  filtrarReservasHistorial
+} from "../../api/historialAdmin.js"
+
 // Import centro modals
 import EditCentroModal from "../../components/Modals_su/EditCentroModal/editCentroModal";
 import DeleteCentroModal from "../../components/Modals_su/DeleteCentroModal/deleteCentroModal";
@@ -139,6 +147,9 @@ import EditTipoModal from "../../components/ModalsEquipo/EditTipoModal/EditTipoM
 import DeleteTipoModal from "../../components/ModalsEquipo/DeleteTipoModal/DeleteTipoModal.jsx";
 import ViewTipoModal from "../../components/ModalsEquipo/ViewTipoModal/ViewTipoModal.jsx";
 import AddTipoModal from "../../components/ModalsEquipo/AddTipoModal/AddTipoModal.jsx";
+
+// Import reserva historial de cliente
+
 
 // Importar la SearchBar
 import SearchBar from "../../components/SearchBar/SearchBar.jsx";
@@ -506,6 +517,15 @@ const EntitiesList = ({ entitie, title }) => {
           setTiposMap(tiposMap);
         } else {
           setTiposMap(new Map()); // Mapa vacío si no hay datos
+        }
+      } else if (entitie === "reservaClientes") {
+        console.log("Estamos en linea 522 entities");
+        const data = await getAllReservasHistorial();
+        console.log(data);
+        if (data.length === 0) {
+          setEntities([]);
+        } else {
+          //mapAndSetTipo(data);
         }
       }
     } catch (error) {
@@ -1269,7 +1289,7 @@ const EntitiesList = ({ entitie, title }) => {
         <div className="title-and-controls">
           <h2 className="entity-title">{title}</h2>
 
-          {(entitie !== "clientes") && (
+          {entitie !== "clientes" && entitie !== "reservaClientes" && (
             <button className="btn-add" onClick={() => setAddModalOpen(true)}>
               Agregar
             </button>
@@ -1299,18 +1319,21 @@ const EntitiesList = ({ entitie, title }) => {
         </div>
 
 
-        <SearchBar
-          onSearch={handleSearch}
-          placeholder={
-            entitie === "tiposServicios"
-              ? "Buscar tipo de servicio..."
-              : entitie === "modelosEquipo"
-                ? "Buscar modelo de equipo..."
-                : entitie === "tipoEquipo"
-                  ? "Buscar tipo de equipo..."
-                  : `Buscar ${entitie}...`
-          }
-        />
+        {entitie !== "reservaClientes" && (
+          <SearchBar
+            onSearch={handleSearch}
+            placeholder={
+              entitie === "tiposServicios"
+                ? "Buscar tipo de servicio..."
+                : entitie === "modelosEquipo"
+                  ? "Buscar modelo de equipo..."
+                  : entitie === "tipoEquipo"
+                    ? "Buscar tipo de equipo..."
+                    : `Buscar ${entitie}...`
+            }
+          />
+        )}
+
 
       </div>
 

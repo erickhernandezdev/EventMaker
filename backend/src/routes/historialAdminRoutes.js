@@ -15,8 +15,8 @@ routerHistorialAdmin.get("/", authenticateJWT, authenticateAdmin, getHistorialAd
 // Cuando la ruta sea solicitada con delete, se ejecutará la función de controller
 routerHistorialAdmin.delete("/:idReserva", authenticateJWT, authenticateAdmin, deleteHistorialAdminController);
 // Búsqueda
-routerHistorialAdmin.get("/search", authenticateJWT, authenticateAdmin, searchHistorialAdminModel);
+routerHistorialAdmin.get("/reservaClientes/search", authenticateJWT, authenticateAdmin, searchHistorialAdminModel);
 // Filtrado
-routerHistorialAdmin.get("/filter", authenticateJWT, authenticateAdmin, searchHistorialAdminControllerByFilter);
+routerHistorialAdmin.get("/reservaClientes/filter", authenticateJWT, authenticateAdmin, searchHistorialAdminControllerByFilter);
 
 export default routerHistorialAdmin;

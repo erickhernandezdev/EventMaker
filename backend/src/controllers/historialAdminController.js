@@ -7,9 +7,9 @@ import { searchHistorialAdminByFilterModel } from "../models/historialAdminModel
 export const getHistorialAdminController = async (req, res) => {
   try {
     // Llamamos a la función para obtener los datos desde la base de datos
-    const tipo = await getHistorialAdminModel();
+    const reservaciones = await getHistorialAdminModel();
     // Se envia la respuesta en formato JSON con los datos
-    res.json(tipo);
+    res.json(reservaciones);
   } catch (error) {
     console.error("Error en el controlador:", error);
     res.status(500).json({ error: "Error al obtener los tipos de equipo" }); // error 500(server).
@@ -22,6 +22,9 @@ export const deleteHistorialAdminController = async (req, res) => {
     // Se recibe el ID a eliminar
     const { idReservacion } = req.params;
     console.log("ID de la reservacion a eliminar (estamos en el controlador):", idReservacion);
+    if (isNaN(idReservacion)) {
+      return res.status(400).json({ error: "ID de reservacion invalido" });
+    }
     // Se llama a la función para eliminar el Tipo de equipo de la base de datos
     const resultado = await deleteHistorialAdminModel(idReservacion);
     // Se envia la respuesta en formato JSON con el mensaje de éxito
