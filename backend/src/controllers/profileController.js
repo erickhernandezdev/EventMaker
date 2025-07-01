@@ -1,4 +1,4 @@
-import { getUserById, deactivateUser, updateUser, updateUserPassword } from "../models/profileModel.js";
+import { getUserById, deactivateUser, updateUser, updateUserPassword, getReservationsById } from "../models/profileModel.js";
 import { getPasswordHash } from "../models/loginModel.js";
 import bcrypt from "bcrypt";
 import { validateUserInformation } from "../utils/validators.js";
@@ -108,6 +108,16 @@ export async function putUpdatePassword(req, res) {
         } else {
             res.status(500).json({ error: "Error inesperado" });
         }
+    } catch (error) {
+        res.status(500).json({ error: "Error del servidor", message: error.message });
+    }
+}
+
+// Función que se usa para obtener la información de las reservas
+export async function getReservations(req, res) {
+    try {
+        const userInformation = await getReservationsById({ idUser: req.user.idUser })
+        res.status(200).json({ profile: userInformation })
     } catch (error) {
         res.status(500).json({ error: "Error del servidor", message: error.message });
     }

@@ -75,3 +75,29 @@ export async function updateUserPassword(values) {
   const result = await executeQueryGetAll(query, values, { autoCommit: true });
   return result.rowsAffected > 0;
 }
+
+// Función utilizada para obtener las reservaciones hechas por el usuario
+export async function getReservationsById(idUser) {
+  let query = `
+        SELECT ID_RESERVACION,
+        FECHA_INICIO,
+        FECHA_FINAL
+        FROM CENTRO_EVENTOS.RESERVACIONES
+        WHERE RESERVACIONES.ID_PERSONA = :idUser
+    `;
+  let result;
+
+  result = await executeQueryGetAll(query, idUser);
+
+  if (result.rows.length === 0) {
+    return null;
+  }
+  // extraer las variables de la consulta
+  const [
+    reservation_id, fecha_inicio, fecha_fin
+  ] = result.rows[0];
+
+  return {
+    reservation_id, fecha_inicio, fecha_fin
+  };
+}
