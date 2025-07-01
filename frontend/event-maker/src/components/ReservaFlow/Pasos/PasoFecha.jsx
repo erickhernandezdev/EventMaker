@@ -11,6 +11,7 @@ function PasoFecha({ avanzar, actualizar, datos, ocupacion }) {
   const [horaFin, setHoraFin] = useState(datos.horaFin || '');
   const [diasNoDisponibles, setDiasNoDisponibles] = useState([]);
   const [horasDisponiblesDia, setHorasDisponiblesDia] = useState({});
+  const [opcionesHoraInicio, setOpcionesHoraInicio] = useState([]);
   const [opcionesHoraFin, setOpcionesHoraFin] = useState([]);
 
   useEffect(() => {
@@ -32,7 +33,26 @@ function PasoFecha({ avanzar, actualizar, datos, ocupacion }) {
     setHoraInicio('');
     setHoraFin('');
     setOpcionesHoraFin([]);
-  }, [fecha]);
+
+    if (!fecha || !horasDisponiblesDia[fecha]) {
+      setOpcionesHoraInicio([]);
+      return;
+    }
+
+    const disponibles = horasDisponiblesDia[fecha];
+    const opcionesValidas = [];
+
+    for (let i = 0; i < disponibles.length - 1; i++) {
+      const horaActual = parseInt(disponibles[i].split(':')[0], 10);
+      const horaSiguiente = parseInt(disponibles[i + 1].split(':')[0], 10);
+      if (horaSiguiente - horaActual === 1) {
+        opcionesValidas.push(disponibles[i]);
+      }
+    }
+
+    console.log("Opciones válidas de hora inicio:", opcionesValidas);
+    setOpcionesHoraInicio(opcionesValidas);
+  }, [fecha, horasDisponiblesDia]);
 
   useEffect(() => {
     if (!fecha || !horaInicio) {
@@ -101,7 +121,7 @@ function PasoFecha({ avanzar, actualizar, datos, ocupacion }) {
               disabled={!fecha}
             >
               <option value="">Escoja hora</option>
-              {horasDisponiblesDia[fecha]?.map(h => (
+              {opcionesHoraInicio.map(h => (
                 <option key={h} value={h}>{h}</option>
               ))}
             </select>
