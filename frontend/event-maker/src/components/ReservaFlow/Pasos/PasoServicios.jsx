@@ -5,53 +5,50 @@ import servicio2 from "../../../assets/servicios/catering.jpg";
 import servicio3 from "../../../assets/servicios/salones.png";
 import servicio4 from "../../../assets/servicios/slide.jpg";
 
-// Las imágenes ahora están en un array para asignación cíclica
 const servicioImagenes = [servicio1, servicio2, servicio3, servicio4];
 
-const serviciosMock = [
-  { id: 1, nombre: 'Catering' },
-  { id: 2, nombre: 'Sonido Profesional' },
-  { id: 3, nombre: 'Decoración Floral' },
-  { id: 4, nombre: 'DJ y Música en Vivo' }
-];
-
-function PasoServicios({ avanzar, retroceder, actualizar, datos }) {
+function PasoServicios({ avanzar, retroceder, actualizar, datos, salaInfo }) {
   const [showServiceModal, setShowServiceModal] = useState(false);
   const MAX_SERVICIOS = 3;
+
+  const serviciosDisponibles = salaInfo?.servicios
+    ?.filter(serv =>
+      !datos.serviciosSeleccionados.some(s => s.id === serv.ID_SERVICIO)
+    )
+    ?.map((serv, index) => ({
+      id: serv.ID_SERVICIO,
+      nombre: serv.NOMBRE,
+      precio: serv.PRECIO_UNIDAD_SERVICIO,
+      imagen: servicioImagenes[index % servicioImagenes.length]
+    })) || [];
 
   const agregarServicio = (servicio) => {
     if (datos.serviciosSeleccionados.length >= MAX_SERVICIOS) {
       alert(`Puedes seleccionar un máximo de ${MAX_SERVICIOS} servicios.`);
       return;
     }
-    
+
     if (!datos.serviciosSeleccionados.some(s => s.id === servicio.id)) {
-      const servicioConImagen = {
-        ...servicio,
-        // Se asigna la imagen usando el operador de módulo (%) para ciclar el array
-        imagen: servicioImagenes[servicio.id % servicioImagenes.length]
-      };
       actualizar({ 
-        serviciosSeleccionados: [...datos.serviciosSeleccionados, servicioConImagen] 
+        serviciosSeleccionados: [...datos.serviciosSeleccionados, servicio],
+        precio: datos.precio + (servicio.precio || 0)
       });
     }
-    
+
     if (datos.serviciosSeleccionados.length + 1 >= MAX_SERVICIOS) {
       setShowServiceModal(false);
     }
   };
 
   const eliminarServicio = (id) => {
+    const servicioEliminado = datos.serviciosSeleccionados.find(s => s.id === id);
+
     actualizar({
-      serviciosSeleccionados: datos.serviciosSeleccionados.filter(s => s.id !== id)
+      serviciosSeleccionados: datos.serviciosSeleccionados.filter(s => s.id !== id),
+      precio: datos.precio - (servicioEliminado?.precio || 0)
     });
   };
 
-  const serviciosDisponibles = serviciosMock.filter(
-    servMock => !datos.serviciosSeleccionados.some(s => s.id === servMock.id)
-  );
-
-  // --- COMPONENTE MODAL REUTILIZABLE ---
   const SelectionModal = ({ title, items, onSelect, onClose, renderItem }) => (
     <div className="modal">
       <div className="modal-content">
@@ -92,15 +89,15 @@ function PasoServicios({ avanzar, retroceder, actualizar, datos }) {
       </div>
 
       {datos.serviciosSeleccionados.length < MAX_SERVICIOS && (
-         <div className="add-more-section">
-            Agrega otros servicios
-            <button 
-               className="btn-add-circular" 
-               onClick={() => setShowServiceModal(true)}
-            >
-               +
-            </button>
-         </div>
+        <div className="add-more-section">
+          Agrega otros servicios
+          <button 
+            className="btn-add-circular" 
+            onClick={() => setShowServiceModal(true)}
+          >
+            +
+          </button>
+        </div>
       )}
 
       {showServiceModal && (
