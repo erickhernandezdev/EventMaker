@@ -29,6 +29,7 @@ function Salas() {
           id: sala.ID_SALA,
           nombre: sala.NOMBRE,
           descripcion: sala.DESCRIPCION,
+          precio: sala.PRECIO_BASE_HORA,
           imagen: imagenes[index % imagenes.length],
         }));
 

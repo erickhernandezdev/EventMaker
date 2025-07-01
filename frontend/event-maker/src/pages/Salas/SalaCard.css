@@ -6,7 +6,7 @@
   display: flex;
   flex-direction: column;
   transition: transform 0.2s ease;
-  min-width: 320px;
+  min-width: 330px;
 }
 
 .sala-card:hover {
@@ -14,8 +14,8 @@
 }
 
 .sala-imagen {
-  width: 100%;
-  height: 160px;
+  width: 100% !important;
+  height: 160px !important;
   object-fit: cover;
 }
 
@@ -23,7 +23,7 @@
   padding: 1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.5rem;
 }
 
 .sala-info h3 {

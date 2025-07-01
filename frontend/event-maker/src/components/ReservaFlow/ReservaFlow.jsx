@@ -10,11 +10,9 @@ import "./ReservaFlow.css";
 
 const pasos = ['Fecha', 'Servicios', 'Resumen', 'Pago'];
 
-function ReservaFlow({ salaInicial }) {
+function ReservaFlow({ salaInicial, salaInfo }) {
   // The initial state for `pasoActual` is 0, starting at the "Fecha" step.
   const [pasoActual, setPasoActual] = useState(0);
-  // Estados para manejar la información de la sala, el estado de carga y errores
-  const [salaInfo, setSalaInfo] = useState(null);
   // Para mostrar el "spinner" mientras se cargan los datos desde la bd
   const [isLoading, setIsLoading] = useState(false);
   // De prueba para las salas libreas 
@@ -49,27 +47,6 @@ function ReservaFlow({ salaInicial }) {
     return 'step';
   };
 
-  useEffect(() => {
-    // Función asíncrona para obtener la información de la sala
-    const fetchSalaInformation = async () => {
-      try {
-        setIsLoading(true);
-        // Llama a a la API para obtener la información de la sala
-        const data = await getSalaInf(salaInicial);
-        console.log(data)
-        setSalaInfo(data); // Guarda la información de la sala en el estado
-      } catch (err) {
-        console.error("Error al obtener la información de la sala:", err);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-    // revisar que exista el ID
-    if (salaInicial) {
-      fetchSalaInformation();
-    }
-  }, [salaInicial]);
-
   // todo: BORRAR, de prueba para cargar las salas disponibles en un intervalor
   useEffect(() => {
     const cargarSalas = async () => {
@@ -87,9 +64,6 @@ function ReservaFlow({ salaInicial }) {
 
   return (
     <div className="reserva-container">
-      {isLoading ? (
-        <Loading />
-      ) : (
         <>
           <div className="reserva-header">
             <h2>Haz tu reserva</h2>
@@ -97,12 +71,6 @@ function ReservaFlow({ salaInicial }) {
           {/*Sección de demostración, mover a otro lado */}
           {salaInfo && salaInfo.sala && (
             <div>
-              <p><strong>Mover lo siguiente a otro lado (Información de la sala)</strong></p>
-              <p>Nombre: {salaInfo.sala[0].NOMBRE}</p>
-              <p>Descripción: {salaInfo.sala[0].DESCRIPCION}</p>
-              <p>Capacidad: {salaInfo.sala[0].CAPACIDAD}</p>
-              <p>Precio base por hora:  &#8353;{salaInfo.sala[0].PRECIO_BASE_HORA}</p>
-              <p>Piso: {salaInfo.sala[0].PISO}</p>
               <div>
                 <label htmlFor="servicio">Aquí están los servicio: </label>
                 <select id="servicio">
@@ -155,7 +123,6 @@ function ReservaFlow({ salaInicial }) {
             {componentes[pasoActual]}
           </div>
         </>
-      )}
     </div>
   );
 }

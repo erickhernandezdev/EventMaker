@@ -45,7 +45,7 @@ export const realizarReservaController = async (req, res) => {
         { ID_SALA: 88 }
       ],
       servicios: [
-        { ID_SERVICIO: 16, CANTIDAD: 2 },
+        { ID_SERVICIO: 16, CANTIDAD: 1 },
         { ID_SERVICIO: 19, CANTIDAD: 1 }
       ],
       idTipoEvento: 2
