@@ -48,6 +48,7 @@ function Profile() {
             <ListGroup variant="flush">
               <ListGroup.Item action onClick={() => setView('profile')}>Perfil de Usuario</ListGroup.Item>
               <ListGroup.Item action onClick={() => setView('changePassword')}>Cambiar Contraseña</ListGroup.Item>
+              <ListGroup.Item action onClick={() => setView('changePassword')}>Historial Reservaciones</ListGroup.Item>
               {/*Solo mostrar la opción de eliminar cuenta cuando el usuario es un cliente*/}
               {userRole === 'C' && (
                 <ListGroup.Item action onClick={() => setView('delete')}>
