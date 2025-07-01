@@ -3,12 +3,14 @@ import PasoFecha from './Pasos/PasoFecha';
 import PasoServicios from './Pasos/PasoServicios';
 import PasoResumen from './Pasos/PasoResumen';
 import PasoPago from './Pasos/PasoPago';
+import PasoAdicionales from './Pasos/PasoAdicionales';
+
 import { getSalaInf, getSalasLibres } from '../../api/reserva.js'
 import Loading from "../../components/Loading/Loading.jsx"
 
 import "./ReservaFlow.css";
 
-const pasos = ['Fecha', 'Servicios', 'Resumen', 'Pago'];
+const pasos = ['Fecha', 'Servicios', 'Adicionales', 'Resumen', 'Pago'];
 
 function ReservaFlow({ salaInicial, salaInfo }) {
   // The initial state for `pasoActual` is 0, starting at the "Fecha" step.
@@ -22,9 +24,10 @@ function ReservaFlow({ salaInicial, salaInfo }) {
     fecha: '2025-04-15',
     horaInicio: '10:00',
     horaFin: '13:00',
-    // The `salaInicial` is set directly. The user will not be able to change it.
     salasSeleccionadas: salaInicial ? [salaInicial] : [],
-    serviciosSeleccionados: []
+    serviciosSeleccionados: [],
+    tipoEvento: '',
+    salaAdicional: ''
   });
 
   const avanzar = () => setPasoActual(p => Math.min(p + 1, pasos.length - 1));
@@ -35,11 +38,40 @@ function ReservaFlow({ salaInicial, salaInfo }) {
   };
 
   const componentes = salaInfo ? [
-    <PasoFecha avanzar={avanzar} actualizar={actualizarDatos} datos={datosReserva} ocupacion={salaInfo.ocupacion} />,
-    <PasoServicios avanzar={avanzar} retroceder={retroceder} datos={datosReserva} actualizar={actualizarDatos} />,
-    <PasoResumen avanzar={avanzar} retroceder={retroceder} datos={datosReserva} actualizar={actualizarDatos} />,
-    <PasoPago retroceder={retroceder} datos={datosReserva} />
-  ] : []; // Si salaInfo es null, se retorna un array vacío para evitar el error.
+    <PasoFecha
+      avanzar={avanzar}
+      actualizar={actualizarDatos}
+      datos={datosReserva}
+      ocupacion={salaInfo.ocupacion}
+    />,
+    <PasoServicios
+      avanzar={avanzar}
+      retroceder={retroceder}
+      datos={datosReserva}
+      actualizar={actualizarDatos}
+    />,
+    <PasoAdicionales
+      avanzar={avanzar}
+      retroceder={retroceder}
+      datos={datosReserva}
+      actualizar={actualizarDatos}
+      tiposEvento={salaInfo.tiposEvento}
+      salasDisponibles={salasLibres || []}
+    />,
+    <PasoResumen
+      avanzar={avanzar}
+      retroceder={retroceder}
+      datos={datosReserva}
+      actualizar={actualizarDatos}
+      salaInfo={salaInfo}
+      salasLibres={salasLibres}
+    />,
+    <PasoPago
+      retroceder={retroceder}
+      datos={datosReserva}
+    />
+  ] : [];
+ // Si salaInfo es null, se retorna un array vacío para evitar el error.
 
   const getPasoClass = (idx) => {
     if (idx < pasoActual) return 'step completed';

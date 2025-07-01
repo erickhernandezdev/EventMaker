@@ -1,34 +1,89 @@
 import React, { useState } from 'react';
 
-// Datos simulados
+import servicio1 from "../../../assets/servicios/Catering Card.jpg";
+import servicio2 from "../../../assets/servicios/catering.jpg";
+import servicio3 from "../../../assets/servicios/salones.png";
+import servicio4 from "../../../assets/servicios/slide.jpg";
+
+// Las imágenes ahora están en un array para asignación cíclica
+const servicioImagenes = [servicio1, servicio2, servicio3, servicio4];
+
 const serviciosMock = [
-  { id: 1, nombre: 'Catering', imagen: 'https://i.imgur.com/5l3XLj9.png' },
-  { id: 2, nombre: 'Sonido Profesional', imagen: 'https://i.imgur.com/so8ENT7.png' }
+  { id: 1, nombre: 'Catering' },
+  { id: 2, nombre: 'Sonido Profesional' },
+  { id: 3, nombre: 'Decoración Floral' },
+  { id: 4, nombre: 'DJ y Música en Vivo' }
 ];
 
 function PasoServicios({ avanzar, retroceder, actualizar, datos }) {
-  const [showAddOptions, setShowAddOptions] = useState(false);
+  const [showServiceModal, setShowServiceModal] = useState(false);
+  const MAX_SERVICIOS = 3;
 
-  const agregar = (serv) => {
-    if (!datos.serviciosSeleccionados.some(s => s.id === serv.id)) {
-      actualizar({ serviciosSeleccionados: [...datos.serviciosSeleccionados, serv] });
+  const agregarServicio = (servicio) => {
+    if (datos.serviciosSeleccionados.length >= MAX_SERVICIOS) {
+      alert(`Puedes seleccionar un máximo de ${MAX_SERVICIOS} servicios.`);
+      return;
+    }
+    
+    if (!datos.serviciosSeleccionados.some(s => s.id === servicio.id)) {
+      const servicioConImagen = {
+        ...servicio,
+        // Se asigna la imagen usando el operador de módulo (%) para ciclar el array
+        imagen: servicioImagenes[servicio.id % servicioImagenes.length]
+      };
+      actualizar({ 
+        serviciosSeleccionados: [...datos.serviciosSeleccionados, servicioConImagen] 
+      });
+    }
+    
+    if (datos.serviciosSeleccionados.length + 1 >= MAX_SERVICIOS) {
+      setShowServiceModal(false);
     }
   };
 
-  const eliminar = (id) => {
-    actualizar({ serviciosSeleccionados: datos.serviciosSeleccionados.filter(s => s.id !== id) });
+  const eliminarServicio = (id) => {
+    actualizar({
+      serviciosSeleccionados: datos.serviciosSeleccionados.filter(s => s.id !== id)
+    });
   };
+
+  const serviciosDisponibles = serviciosMock.filter(
+    servMock => !datos.serviciosSeleccionados.some(s => s.id === servMock.id)
+  );
+
+  // --- COMPONENTE MODAL REUTILIZABLE ---
+  const SelectionModal = ({ title, items, onSelect, onClose, renderItem }) => (
+    <div className="modal">
+      <div className="modal-content">
+        <div className="modal-header">
+          <h5>{title}</h5>
+          <button className="modal-close-btn" onClick={onClose}>&times;</button>
+        </div>
+        <div className="modal-scroll">
+          {items.length > 0 ? items.map(item => (
+            <div
+              key={item.id}
+              className="modal-option"
+              onClick={() => onSelect(item)}
+            >
+              {renderItem(item)}
+            </div>
+          )) : <p>No hay más servicios para agregar.</p>}
+        </div>
+      </div>
+    </div>
+  );
 
   return (
     <>
-      <h4>Servicios agregados:</h4>
+      <h4>Servicios agregados: ({datos.serviciosSeleccionados.length}/{MAX_SERVICIOS})</h4>
       <div className="item-list">
         {datos.serviciosSeleccionados.length > 0 ? (
           datos.serviciosSeleccionados.map(serv => (
             <div key={serv.id} className="item-card">
               <img src={serv.imagen} alt={serv.nombre} />
               <p className="item-name">{serv.nombre}</p>
-              <button onClick={() => eliminar(serv.id)} className="btn-eliminar">Eliminar</button>
+              <button onClick={() => eliminarServicio(serv.id)} className="btn-eliminar">Eliminar</button>
             </div>
           ))
         ) : (
@@ -36,21 +91,27 @@ function PasoServicios({ avanzar, retroceder, actualizar, datos }) {
         )}
       </div>
 
-      <div className="add-more-section">
-         Agrega otros servicios
-         <button className="btn-add-circular" onClick={() => setShowAddOptions(!showAddOptions)}>+</button>
-         {showAddOptions && (
-            <div style={{display: 'flex', gap: '1rem', marginTop: '1rem'}}>
-               {serviciosMock
-                  .filter(servMock => !datos.serviciosSeleccionados.some(s => s.id === servMock.id))
-                  .map(serv => (
-                     <button key={serv.id} onClick={() => agregar(serv)}>
-                        + {serv.nombre}
-                     </button>
-               ))}
-            </div>
-         )}
-      </div>
+      {datos.serviciosSeleccionados.length < MAX_SERVICIOS && (
+         <div className="add-more-section">
+            Agrega otros servicios
+            <button 
+               className="btn-add-circular" 
+               onClick={() => setShowServiceModal(true)}
+            >
+               +
+            </button>
+         </div>
+      )}
+
+      {showServiceModal && (
+        <SelectionModal
+          title="Selecciona un servicio"
+          items={serviciosDisponibles}
+          onSelect={agregarServicio}
+          onClose={() => setShowServiceModal(false)}
+          renderItem={(item) => `+ ${item.nombre}`}
+        />
+      )}
 
       <div className="nav-buttons">
         <button onClick={retroceder}>Anterior</button>

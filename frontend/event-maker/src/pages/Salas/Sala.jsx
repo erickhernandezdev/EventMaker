@@ -64,13 +64,12 @@ function SalaPage() {
   return (
     <div className="sala-page-container">
       <div className="sala-info-card">
-        <img className="sala-imagen" src={sala.imagen} alt={sala.nombre} />
+        <img className="sala-imagen-reserva" src={sala.imagen} alt={sala.nombre} />
         <div className="sala-info">
           <h2 className="sala-nombre">{sala.nombre}</h2>
           <p className="sala-descripcion">{sala.descripcion}</p>
-          <p>Capacidad: {salaInfo.sala[0].CAPACIDAD}</p>
-          <p>Precio base por hora:  &#8353;{salaInfo.sala[0].PRECIO_BASE_HORA}</p>
-          <p>Piso: {salaInfo.sala[0].PISO}</p>
+          <p>Capacidad: {salaInfo.sala[0].CAPACIDAD} <br />Precio base por hora:  &#8353;{salaInfo.sala[0].PRECIO_BASE_HORA}
+          <br />Piso: {salaInfo.sala[0].PISO}</p>
         </div>
       </div>
 

@@ -25,14 +25,14 @@
 .sala-info-card {
   display: flex;
   background: #fff;
-  border-radius: 12px;
+  border-radius: 5px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
   overflow: hidden;
   margin-bottom: 2rem;
 }
 
-.sala-imagen {
-  width: 300px;
+.sala-imagen-reserva {
+  width: 50%;
   height: auto;
   object-fit: cover;
 }

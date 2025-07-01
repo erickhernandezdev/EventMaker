@@ -331,3 +331,97 @@
 .nav-buttons button:hover {
   background-color: #35636a;
 }
+
+/* --- Modal Global --- */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* Un poco más oscuro para más contraste */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(5px); /* Efecto de desenfoque para el fondo */
+}
+
+/* --- Contenido del Modal --- */
+.modal-content {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem 2rem; /* Ajuste de padding */
+  width: 95%;
+  max-width: 500px; /* Ancho ajustado */
+  max-height: 85vh;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Cabecera del Modal --- */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #f0f0f0;
+  margin-bottom: 1.5rem;
+}
+
+.modal-header h5 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #333;
+  margin: 0; /* Eliminar margen por defecto */
+}
+
+/* --- Botón para cerrar el modal --- */
+.modal-close-btn {
+  background-color: #f0f0f0;
+  color: #555;
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  font-weight: bold;
+  transition: all 0.2s ease;
+}
+
+.modal-close-btn:hover {
+  background-color: #e0e0e0;
+  transform: rotate(90deg);
+}
+
+/* --- Lista con scroll --- */
+.modal-scroll {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem; /* Espacio entre las tarjetas */
+  padding-right: 0.5rem; /* Espacio para la barra de scroll */
+}
+
+/* --- Nueva tarjeta de opción (reemplaza el botón) --- */
+.modal-option {
+  background-color: #fff;
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07); /* Sombra sutil */
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  border: 1px solid #f0f0f0;
+}
+
+.modal-option:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+  border-color: #417A83;
+}
