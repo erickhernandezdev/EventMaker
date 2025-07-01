@@ -11,6 +11,7 @@ import Profile from "./components/Profile/Profile";
 import SessionExpired from "./components/SessionExpired/SessionExpired";
 import NotAllowed from "./components/NotAllowed/NotAllowed";
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
+import SalaPage from "./pages/Salas/Sala.jsx";
 
 function App() {
   return (
@@ -27,6 +28,7 @@ function App() {
           <Route path="/carrito" element={<Carrito />} />
           <Route path="/contacto" element={<Contacto />} />
           <Route path="/salas" element={<Salas />} />
+          <Route path="/salas/:idSala" element={<SalaPage />} />
         </Route>
       </Route>
 

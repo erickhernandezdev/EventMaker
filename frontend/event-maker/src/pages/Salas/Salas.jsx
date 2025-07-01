@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./Salas.css";
 import "../../assets/global.css";
 import sala1 from "../../assets/images/sala1.jpg";
@@ -9,24 +9,43 @@ import sala5 from "../../assets/images/sala5.jpg";
 import sala6 from "../../assets/images/sala6.jpg";
 
 import SalaCard from "./SalaCard";
+import { getAllSalas } from "../../api/salas";
+import Loading from "../../components/Loading/Loading"; // Asegúrate que la ruta sea correcta
 
 function Salas() {
   const imagenes = [sala1, sala2, sala3, sala4, sala5, sala6];
 
-  // Mock de 9+ salas
-  const mockSalas = Array.from({ length: 12 }).map((_, idx) => ({
-    id: idx + 1,
-    nombre: `Sala ${idx + 1}`,
-    descripcion: `Descripción de la sala ${idx + 1}. Ideal para reuniones y eventos.`,
-    imagen: imagenes[idx % imagenes.length]  // Usa las imágenes cíclicamente
-  }));
-
-  // Paginación
+  const [salas, setSalas] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [paginaActual, setPaginaActual] = useState(1);
   const salasPorPagina = 9;
-  const totalPaginas = Math.ceil(mockSalas.length / salasPorPagina);
 
-  const salasMostradas = mockSalas.slice(
+  useEffect(() => {
+    async function fetchSalas() {
+      try {
+        const data = await getAllSalas();
+
+        const salasConImagen = data.map((sala, index) => ({
+          id: sala.ID_SALA,
+          nombre: sala.NOMBRE,
+          descripcion: sala.DESCRIPCION,
+          imagen: imagenes[index % imagenes.length],
+        }));
+
+        setSalas(salasConImagen);
+      } catch (error) {
+        console.error("Error al obtener salas:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+
+    fetchSalas();
+  }, []);
+
+  const totalPaginas = Math.ceil(salas.length / salasPorPagina);
+
+  const salasMostradas = salas.slice(
     (paginaActual - 1) * salasPorPagina,
     paginaActual * salasPorPagina
   );
@@ -42,29 +61,39 @@ function Salas() {
   return (
     <main className="salas-main">
       <h1 className="titulo-salas">Explora nuestras salas</h1>
-      <div className="salas-grid">
-        {salasMostradas.map((sala) => (
-          <SalaCard key={sala.id} sala={sala} />
-        ))}
-      </div>
 
-      <div className="paginacion">
-        <button
-          onClick={() => cambiarPagina("anterior")}
-          disabled={paginaActual === 1}
-        >
-          ← Anterior
-        </button>
-        <span>
-          Página {paginaActual} de {totalPaginas}
-        </span>
-        <button
-          onClick={() => cambiarPagina("siguiente")}
-          disabled={paginaActual === totalPaginas}
-        >
-          Siguiente →
-        </button>
-      </div>
+      {isLoading ? (
+        <div className="loading-wrapper">
+          <p className="cargando-texto">Cargando salas...</p>
+          <Loading />
+        </div>
+      ) : (
+        <>
+          <div className="salas-grid">
+            {salasMostradas.map((sala) => (
+              <SalaCard key={sala.id} sala={sala} />
+            ))}
+          </div>
+
+          <div className="paginacion">
+            <button
+              onClick={() => cambiarPagina("anterior")}
+              disabled={paginaActual === 1}
+            >
+              ← Anterior
+            </button>
+            <span>
+              Página {paginaActual} de {totalPaginas}
+            </span>
+            <button
+              onClick={() => cambiarPagina("siguiente")}
+              disabled={paginaActual === totalPaginas}
+            >
+              Siguiente →
+            </button>
+          </div>
+        </>
+      )}
     </main>
   );
 }
