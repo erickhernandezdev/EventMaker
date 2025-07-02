@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { getSalasLibres } from '../../../api/reserva.js';
 
 import sala1 from "../../../assets/images/sala1.jpg";
 import sala2 from "../../../assets/images/sala2.jpg";
@@ -11,9 +12,11 @@ import tipo2 from "../../../assets/tipoevento/sala5.jpg";
 const imagenesSalas = [sala1, sala2, sala3, sala4];
 const tipoImagenes = [tipo1, tipo2];
 
-function PasoAdicionales({ avanzar, retroceder, datos, actualizar, tiposEvento, salasDisponibles, salaInfo }) {
+function PasoAdicionales({ avanzar, retroceder, datos, actualizar, tiposEvento, salaInfo, setSalasLibresGlobal }) {
   const [showAddSala, setShowAddSala] = useState(false);
   const [showTipoModal, setShowTipoModal] = useState(false);
+  const [salasDisponibles, setSalasDisponibles] = useState([]);
+
 
   const salaPrincipal = salaInfo?.sala?.[0];
   const salaAdicional = salasDisponibles.find(s => s.ID_SALA === parseInt(datos.salaAdicional));
@@ -27,6 +30,28 @@ function PasoAdicionales({ avanzar, retroceder, datos, actualizar, tiposEvento, 
     const diff = end - start;
     return Math.max(diff / (1000 * 60 * 60), 0);
   };
+
+  useEffect(() => {
+    const cargarSalasLibres = async () => {
+      if (!salaPrincipal || !datos.fecha || !datos.horaInicio || !datos.horaFin) return;
+
+      const inicioISO = new Date(`${datos.fecha}T${datos.horaInicio}:00`).toISOString();
+      const finISO = new Date(`${datos.fecha}T${datos.horaFin}:00`).toISOString();
+
+      try {
+        const libres = await getSalasLibres(salaPrincipal.ID_SALA, inicioISO, finISO);
+        setSalasDisponibles(libres);
+        if (typeof setSalasLibresGlobal === 'function') {
+          setSalasLibresGlobal(libres); // pasar al resumen
+        }
+      } catch (err) {
+        console.error("Error al cargar salas libres:", err);
+      }
+    };
+
+    cargarSalasLibres();
+  }, [salaPrincipal, datos.fecha, datos.horaInicio, datos.horaFin]);
+
 
   useEffect(() => {
     if (!salaPrincipal) return;

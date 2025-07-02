@@ -21,6 +21,7 @@ function ReservaFlow({ salaInicial, salaInfo }) {
   const [isLoading, setIsLoading] = useState(false);
   // De prueba para las salas libreas 
   const [salasLibres, setSalasLibres] = useState();
+  const [salasLibresInternas, setSalasLibresInternas] = useState([]);
 
   const {auth} = useAuth();
   const idUser = auth?.idUser;
@@ -49,6 +50,7 @@ function ReservaFlow({ salaInicial, salaInfo }) {
     }
   };
 
+
   const componentes = salaInfo ? [
     <PasoFecha
       avanzar={avanzar}
@@ -69,8 +71,8 @@ function ReservaFlow({ salaInicial, salaInfo }) {
       datos={datosReserva}
       actualizar={actualizarDatos}
       tiposEvento={salaInfo.tiposEvento}
-      salasDisponibles={salasLibres || []}
       salaInfo={salaInfo}
+      setSalasLibresGlobal={setSalasLibresInternas}
     />,
     <PasoResumen
       avanzar={avanzar}
@@ -78,13 +80,14 @@ function ReservaFlow({ salaInicial, salaInfo }) {
       datos={datosReserva}
       actualizar={actualizarDatos}
       salaInfo={salaInfo}
-      salasLibres={salasLibres}
+      salasLibres={salasLibresInternas}
     />,
     <PasoPago
       retroceder={retroceder}
       datos={datosReserva}
     />
   ] : [];
+
  // Si salaInfo es null, se retorna un array vacío para evitar el error.
 
   const getPasoClass = (idx) => {
@@ -93,69 +96,11 @@ function ReservaFlow({ salaInicial, salaInfo }) {
     return 'step';
   };
 
-  // todo: BORRAR, de prueba para cargar las salas disponibles en un intervalor
-  useEffect(() => {
-    const cargarSalas = async () => {
-      try {
-        const data = await getSalasLibres(salaInicial, "2025-07-15T15:00:00.000Z", "2025-07-15T17:00:00.000Z");
-        console.log(data)
-        setSalasLibres(data);
-      } catch (err) {
-        console.error(err);
-      }
-    };
-    cargarSalas();
-  }, [salaInicial]);
-
-
   return (
     <div className="reserva-container">
         <>
           <div className="reserva-header">
             <h2>Haz tu reserva</h2>
-          </div>
-          {/*Sección de demostración, mover a otro lado */}
-          {salaInfo && salaInfo.sala && (
-            <div>
-              <div>
-                <label htmlFor="servicio">Aquí están los servicio: </label>
-                <select id="servicio">
-                  <option value="">Seleccione un servicio</option>
-                  {salaInfo.servicios.map((servicio) => (
-                    <option key={servicio.ID_SERVICIO} value={servicio.ID_SERVICIO}>
-                      {servicio.NOMBRE}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label htmlFor="tipoEvento">Aquí están los eventos:</label>
-                <select id="tipoEvento">
-                  <option value="">Seleccione un tipo de servicio</option>
-                  {salaInfo.tiposEvento.map((tipo) => (
-                    <option key={tipo.ID_TIPO_EVENTO} value={tipo.ID_TIPO_EVENTO}>
-                      {tipo.NOMBRE}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-          )}
-          {salasLibres && (
-            <div>
-              <label htmlFor="tipoEvento">Aquí están las salas libres diferentes a la actual para la el rango de fechas "2025-07-15T15:00:00.000Z" a "2025-07-15T17:00:00.000Z" |respetar formato ISO al llamar|</label>
-              <select id="tipoEvento">
-                <option value="">Seleccione una sala</option>
-                {salasLibres.map((sala) => (
-                  <option key={sala.ID_SALA} value={sala.ID_SALA}>
-                    {sala.NOMBRE}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
-          <div>
           </div>
           <div className="steps-progress">
             {pasos.map((nombre, idx) => (
