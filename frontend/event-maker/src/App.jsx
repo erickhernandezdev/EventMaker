@@ -29,13 +29,13 @@ function App() {
           <Route path="/registro" element={<Registro />} />
           <Route path="/login" element={<Login />} />
           <Route path="/profile" element={<Profile />} />
-        </Route>
-        {/* Rutas exclusivas de clientes*/}
-        <Route element={<ProtectedRoute allowedRoles={["C"]} />}>
-          <Route path="/carrito" element={<Carrito />} />
-          <Route path="/contacto" element={<Contacto />} />
-          <Route path="/salas" element={<Salas />} />
-          <Route path="/salas/:idSala" element={<SalaPage />} />
+          {/* Rutas exclusivas de clientes*/}
+          <Route element={<ProtectedRoute allowedRoles={["C"]} />}>
+            <Route path="/carrito" element={<Carrito />} />
+            <Route path="/contacto" element={<Contacto />} />
+            <Route path="/salas" element={<Salas />} />
+            <Route path="/salas/:idSala" element={<SalaPage />} />
+          </Route>
         </Route>
 
         {/* Rutas exclusivas de administradores */}
