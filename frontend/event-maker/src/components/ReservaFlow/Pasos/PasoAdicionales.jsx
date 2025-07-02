@@ -11,7 +11,6 @@ import tipo2 from "../../../assets/tipoevento/sala5.jpg";
 
 import "./PasoAdicionales.css"
 
-// Imagen de carga (puedes reemplazar por un SVG o componente)
 const LoadingSpinner = () => (
   <div className="spinner-container">
     <div className="spinner"></div>
@@ -26,7 +25,8 @@ function PasoAdicionales({ avanzar, retroceder, datos, actualizar, tiposEvento, 
   const [showAddSala, setShowAddSala] = useState(false);
   const [showTipoModal, setShowTipoModal] = useState(false);
   const [salasDisponibles, setSalasDisponibles] = useState([]);
-  const [loadingSalas, setLoadingSalas] = useState(true); // 🆕
+  const [loadingSalas, setLoadingSalas] = useState(true);
+  const [errorTipoEvento, setErrorTipoEvento] = useState(false); // NUEVO
 
   const salaPrincipal = salaInfo?.sala?.[0];
   const salaAdicional = salasDisponibles.find(s => s.ID_SALA === parseInt(datos.salaAdicional));
@@ -44,8 +44,7 @@ function PasoAdicionales({ avanzar, retroceder, datos, actualizar, tiposEvento, 
   useEffect(() => {
     const cargarSalasLibres = async () => {
       if (!salaPrincipal || !datos.fecha || !datos.horaInicio || !datos.horaFin) return;
-
-      setLoadingSalas(true); // 🆕 empieza la carga
+      setLoadingSalas(true);
 
       const inicioISO = new Date(`${datos.fecha}T${datos.horaInicio}:00`).toISOString();
       const finISO = new Date(`${datos.fecha}T${datos.horaFin}:00`).toISOString();
@@ -59,7 +58,7 @@ function PasoAdicionales({ avanzar, retroceder, datos, actualizar, tiposEvento, 
       } catch (err) {
         console.error("Error al cargar salas libres:", err);
       } finally {
-        setLoadingSalas(false); // 🆕 termina la carga
+        setLoadingSalas(false);
       }
     };
 
@@ -73,7 +72,6 @@ function PasoAdicionales({ avanzar, retroceder, datos, actualizar, tiposEvento, 
     const precioBase = salaPrincipal.PRECIO_BASE_HORA * horas;
 
     actualizar(prev => {
-      // Si hay una sala adicional, recalculamos también su precio
       const salaExtra = salasDisponibles.find(s => s.ID_SALA === parseInt(prev.salaAdicional));
       const precioAdicional = salaExtra ? salaExtra.PRECIO_BASE_HORA * horas : 0;
 
@@ -83,7 +81,6 @@ function PasoAdicionales({ avanzar, retroceder, datos, actualizar, tiposEvento, 
       };
     });
   }, [salaPrincipal, datos.horaInicio, datos.horaFin, datos.salaAdicional, salasDisponibles]);
-
 
   const seleccionarSalaAdicional = (salaId) => {
     const sala = salasDisponibles.find(s => s.ID_SALA === salaId);
@@ -120,14 +117,15 @@ function PasoAdicionales({ avanzar, retroceder, datos, actualizar, tiposEvento, 
   };
 
   const seleccionarTipoEvento = (tipoId) => {
-    actualizar({ tipoEvento: tipoId, idTipoEvento: tipoId});
+    actualizar({ tipoEvento: tipoId, idTipoEvento: tipoId });
+    setErrorTipoEvento(false); // Quitar error si se selecciona
     setShowTipoModal(false);
   };
 
   return (
     <div className="paso-adicionales">
       <h4>Tipo de Evento Seleccionado:</h4>
-      <div className="item-list">
+      <div className={`item-list ${errorTipoEvento ? "error-borde" : ""}`}>
         {tipoSeleccionado ? (
           <div className="item-card">
             <img
@@ -143,6 +141,11 @@ function PasoAdicionales({ avanzar, retroceder, datos, actualizar, tiposEvento, 
           <p>No has seleccionado ningún tipo de evento aún.</p>
         )}
       </div>
+      {errorTipoEvento && (
+        <p className="error-mensaje" style={{ color: "red", marginTop: "8px" }}>
+          Debes seleccionar un tipo de evento antes de continuar.
+        </p>
+      )}
 
       {!tipoSeleccionado && (
         <div className="add-more-section">
@@ -227,7 +230,18 @@ function PasoAdicionales({ avanzar, retroceder, datos, actualizar, tiposEvento, 
 
       <div className="nav-buttons">
         <button onClick={retroceder}>Anterior</button>
-        <button onClick={avanzar}>Siguiente</button>
+        <button
+          onClick={() => {
+            if (!datos.tipoEvento) {
+              setErrorTipoEvento(true);
+            } else {
+              setErrorTipoEvento(false);
+              avanzar();
+            }
+          }}
+        >
+          Siguiente
+        </button>
       </div>
     </div>
   );
