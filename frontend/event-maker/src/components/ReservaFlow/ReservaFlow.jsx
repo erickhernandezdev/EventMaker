@@ -35,7 +35,10 @@ function ReservaFlow({ salaInicial, salaInfo }) {
     tipoEvento: '',
     salaAdicional: '',
     precioSalas: 0,
-    precioServicios: 0
+    precioServicios: 0,
+    idTipoEvento: 0,
+    serviciosSeleccionadosId: [],
+    salasSeleccionadasNombres: salaInfo?.sala?.[0]?.NOMBRE ? [salaInfo.sala[0].NOMBRE] : []
   });
 
   const avanzar = () => setPasoActual(p => Math.min(p + 1, pasos.length - 1));

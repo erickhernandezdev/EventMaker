@@ -31,6 +31,7 @@ function PasoServicios({ avanzar, retroceder, actualizar, datos, salaInfo }) {
     if (!datos.serviciosSeleccionados.some(s => s.id === servicio.id)) {
       actualizar({ 
         serviciosSeleccionados: [...datos.serviciosSeleccionados, servicio],
+        serviciosSeleccionadosId: [...datos.serviciosSeleccionadosId, servicio.id],
         precioServicios: datos.precioServicios + (servicio.precioServicios || 0)
       });
     }
@@ -45,6 +46,7 @@ function PasoServicios({ avanzar, retroceder, actualizar, datos, salaInfo }) {
 
     actualizar({
       serviciosSeleccionados: datos.serviciosSeleccionados.filter(s => s.id !== id),
+      serviciosSeleccionadosId: datos.serviciosSeleccionadosId.filter(servId => servId !== id),
       precioServicios: datos.precioServicios - (servicioEliminado?.precioServicios || 0)
     });
   };

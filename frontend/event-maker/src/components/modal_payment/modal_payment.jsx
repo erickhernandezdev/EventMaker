@@ -15,6 +15,42 @@ import { useStripe, useElements } from "@stripe/react-stripe-js";
 import { createPaymentIntent } from "../../api/stripe";
 import CheckLogo from "../../assets/imgs/CheckLogo.jpeg";
 import ErrorLogo from "../../assets/imgs/ErrorLogo.jpeg";
+import {postRealizarReserva} from "../../api/reserva"
+
+function transformarReservaParaAPI(reserva) {
+  if (!reserva) throw new Error("Reserva inválida");
+
+  const {
+    idPersona,
+    date,
+    startTime,
+    endTime,
+    roomsId = [],
+    serviciesId = [],
+    idTipoEvento
+  } = reserva[0];
+
+  // Crear objetos Date válidos
+  const fechaInicio = new Date(`${date}T${startTime}:00`);
+  const fechaFinal = new Date(`${date}T${endTime}:00`);
+
+  // Formatear salas
+  const salas = roomsId.map(id => ({ ID_SALA: id }));
+
+  // Formatear servicios
+  const servicios = serviciesId.map(id => ({ ID_SERVICIO: id, CANTIDAD: 1 }));
+
+  // Devolver el objeto en el formato correcto
+  return {
+    idPersona,
+    fechaInicio,
+    fechaFinal,
+    salas,
+    servicios,
+    idTipoEvento
+  };
+}
+
 
 function PaymentModal({ onClose }) {
   const stripe = useStripe();
@@ -36,7 +72,7 @@ function PaymentModal({ onClose }) {
   const [showFinalMessage, setShowFinalMessage] = useState(false);
   const [successfulPayment, setSuccessfulPayment] = useState(false);
   const [finalMessage, setFinalMessage] = useState("");
-  const { clearCart } = useCarrito();
+  const { cart: cartItems, addItem, removeItem, clearCart } = useCarrito();
 
   const CARD_ELEMENT_OPTIONS = {
     style: {
@@ -123,6 +159,23 @@ function PaymentModal({ onClose }) {
         );
       } else if (confirmResult.paymentIntent.status === "succeeded") {
         setSuccessfulPayment(true);
+        // llamar endpoint para guardar reserva en la base.
+        console.log(cartItems);
+        try{
+          const datosTransformados = transformarReservaParaAPI(cartItems);
+          await postRealizarReserva(
+            datosTransformados.idPersona,
+            datosTransformados.fechaInicio,
+            datosTransformados.fechaFinal,
+            datosTransformados.salas,
+            datosTransformados.servicios,
+            datosTransformados.idTipoEvento
+          );
+          clearCart();
+          console.log("Alerta. Exito.");
+        } catch(err){
+          console.log(err);
+        }
         setFinalMessage("Pago realizado con éxito");
       } else {
         setSuccessfulPayment(false);
@@ -134,9 +187,7 @@ function PaymentModal({ onClose }) {
       setFinalMessage("Error inesperado al procesar el pago.");
     }
 
-    setShowFinalMessage(true);
-    // llamar endpoint para guardar reserva en la base.
-    clearCart();
+    setShowFinalMessage(true);D
   };
 
   return (

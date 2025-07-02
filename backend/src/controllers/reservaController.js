@@ -59,6 +59,7 @@ export const realizarReservaController = async (req, res) => {
       servicios,
       idTipoEvento
     } = req.body;
+    console.log(req.body);
     // llamamos al modelo 
     const resultado = await realizarReservaModel({
       idPersona,

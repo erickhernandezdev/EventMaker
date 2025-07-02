@@ -17,33 +17,6 @@ const Carrito = () => {
     return cartItems.reduce((total, item) => total + item.price, 0);
   };
 
-  // Esto se debe eliminar cuando se integre
-  // la funcionalidad de agregar reservas reales
-  const handleAgregarReserva = () => {
-    const nuevaReserva = {
-      id: baseId,
-      date: "1 de julio del 2025",
-      startTime: "2:00 p.m",
-      endTime: "4:00 p.m",
-      rooms: ["Sala Real"],
-      services: ["Decoración"],
-      price: 75000,
-    };
-
-    const nuevaReservaDos = {
-      id: baseId + 1,
-      date: "5 de agosto del 2025",
-      startTime: "3:00 p.m",
-      endTime: "6:00 p.m",
-      rooms: ["Sala Nova"],
-      services: ["Catering"],
-      price: 82000,
-    };
-
-    addItem(nuevaReserva);
-    addItem(nuevaReservaDos);
-  };
-
   if (cartItems.length === 0) {
     return (
       <div className="cart-container">
@@ -67,9 +40,6 @@ const Carrito = () => {
           <p className="empty-cart-text">
             No tienes reservaciones en tu carrito actualmente.
           </p>
-          <button onClick={handleAgregarReserva} className="explore-btn">
-            Explorar eventos
-          </button>
         </div>
       </div>
     );

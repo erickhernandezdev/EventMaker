@@ -18,6 +18,8 @@ import servicio4 from "../../../assets/servicios/slide.jpg";
 
 import useCarrito from '../../../pages/Carrito/useCarrito';
 
+import { useNavigate } from 'react-router-dom';
+
 // Las imágenes ahora están en un array para asignación cíclica
 const servicioImagenes = [servicio1, servicio2, servicio3, servicio4];
 const imagenes = [sala1, sala2, sala3, sala4, sala5, sala6];
@@ -25,6 +27,7 @@ const tipoImagenes = [tipo1, tipo2, tipo3];
 
 function PasoResumen({ avanzar, retroceder, datos, actualizar, salaInfo, salasLibres }) {
   const { addItem } = useCarrito();
+  const navigate = useNavigate();
   var baseId = Date.now();
   
   const handleEliminarServicio = (id) => {
@@ -40,14 +43,24 @@ function PasoResumen({ avanzar, retroceder, datos, actualizar, salaInfo, salasLi
       date: datos.fecha,
       startTime: datos.horaInicio,
       endTime: datos.horaFin,
-      rooms: datos.salasSeleccionadas.map(sala => sala.nombre || sala.NOMBRE), // o lo que sea correcto
       services: datos.serviciosSeleccionados.map(serv => serv.nombre),
       price: datos.precioSalas + datos.precioServicios,
       // Para reserva
       idPersona: datos.idPersona,
+      roomsId: datos.salasSeleccionadas.map(sala => sala ),
+      idTipoEvento: datos.idTipoEvento,
+      serviciesId: datos.serviciosSeleccionadosId,
+      rooms: datos.salasSeleccionadasNombres
     };
+    console.log(datos.serviciosSeleccionados);
+    console.log(datos.salasSeleccionadas);
+    console.log(datos.idTipoEvento);
+    console.log(datos.serviciosSeleccionadosId);
+    console.log(datos.salasSeleccionadasNombres);
+    console.log(datos.salasSeleccionadas);
 
     addItem(nuevaReserva);
+    navigate('/carrito');
   };
 
   const tipoEventoSeleccionado = salaInfo?.tiposEvento.find(

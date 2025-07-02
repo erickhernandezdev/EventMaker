@@ -94,6 +94,8 @@ function PasoAdicionales({ avanzar, retroceder, datos, actualizar, tiposEvento, 
 
     actualizar({
       salaAdicional: salaId,
+      salasSeleccionadas: [...datos.salasSeleccionadas, salaId],
+      salasSeleccionadasNombres: [...datos.salasSeleccionadasNombres, sala.NOMBRE],
       precioSalas: datos.precioSalas + precio
     });
 
@@ -107,14 +109,18 @@ function PasoAdicionales({ avanzar, retroceder, datos, actualizar, tiposEvento, 
     const horas = calcularHoras(datos.horaInicio, datos.horaFin);
     const precio = sala.PRECIO_BASE_HORA * horas;
 
+    const index = datos.salasSeleccionadas.findIndex(id => id === sala.ID_SALA);
+
     actualizar({
       salaAdicional: '',
+      salasSeleccionadas: datos.salasSeleccionadas.filter(id => id !== sala.ID_SALA),
+      salasSeleccionadasNombres: datos.salasSeleccionadasNombres.filter((_, i) => i !== index),
       precioSalas: datos.precioSalas - precio
     });
   };
 
   const seleccionarTipoEvento = (tipoId) => {
-    actualizar({ tipoEvento: tipoId });
+    actualizar({ tipoEvento: tipoId, idTipoEvento: tipoId});
     setShowTipoModal(false);
   };
 
