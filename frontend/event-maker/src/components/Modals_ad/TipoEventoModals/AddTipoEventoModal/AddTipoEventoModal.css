@@ -1,0 +1,74 @@
+.ag-ce-modal-body {
+  padding: 1.5rem !important;
+  margin-bottom: 0 !important;
+  width: 100% !important;
+}
+
+.ag-ce-modal-header {
+  margin: 10px 30px 0 30px;
+}
+
+.ag-ce-modal-header .modal-title{
+  font-weight: bolder !important;
+  font-size: 30px !important;
+}
+
+.ag-ce-form-group {
+  margin-bottom: 1.5rem;
+}
+
+.ag-ce-full-form {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  border: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.form-control {
+  width: 100% !important;
+}
+
+.ag-ce-modal-buttons {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding-left: 45px;
+  padding-right: 45px;
+  margin-top: 0 !important;
+}
+
+.ag-ce-modal-buttons button {
+  flex: 1;
+  max-width: 150px;
+  color: white;
+}
+
+.btn-ag-ce-primary {
+  margin-left: auto !important;
+  background-color: #0a7d7d !important;
+  border: none !important;
+}
+
+.btn-ag-ce-primary:hover {
+  background-color: #086b6b !important;
+  color: white !important;
+}
+
+.btn-ag-ce-secondary {
+  margin-right: auto !important;
+  background-color: #6c757d !important;
+  border: none !important;
+}
+
+.btn-ag-ce-secondary:hover {
+  background-color: #5a6268 !important;
+  color: white !important;
+}
+
+.add-modal-message {
+  font-size: 24px;
+  font-weight: bold;
+  color: #000;
+  text-align: center;
+}
