@@ -115,6 +115,12 @@ import {
   filtrarModelosEquipo
 } from "../../api/modelosEquipo.js";
 
+// Imports del historial de la reserva de un cliente
+import {
+  getAllReservasHistorial,
+  deleteReservaHistorial,
+} from "../../api/historialAdmin.js"
+
 // Import centro modals
 import EditCentroModal from "../../components/Modals_su/EditCentroModal/editCentroModal";
 import DeleteCentroModal from "../../components/Modals_su/DeleteCentroModal/deleteCentroModal";
@@ -155,6 +161,10 @@ import EditTipoModal from "../../components/ModalsEquipo/EditTipoModal/EditTipoM
 import DeleteTipoModal from "../../components/ModalsEquipo/DeleteTipoModal/DeleteTipoModal.jsx";
 import ViewTipoModal from "../../components/ModalsEquipo/ViewTipoModal/ViewTipoModal.jsx";
 import AddTipoModal from "../../components/ModalsEquipo/AddTipoModal/AddTipoModal.jsx";
+
+// Import reserva modals
+import ViewHistoriaReservaModal from "../../components/Modals_ad/HistorialReservaModals/ViewHistorialReservaModal/ViewHistoriaReservaModal.jsx";
+import EliminarReservaModal from "../../components/Modals_ad/HistorialReservaModals/EliminarReservaModal/EliminarReservaModal.jsx";
 
 // Importar la SearchBar
 import SearchBar from "../../components/SearchBar/SearchBar.jsx";
@@ -206,6 +216,10 @@ const EntitiesList = ({ entitie, title }) => {
 
   // Estado para controlar si hay una operación en curso
   const [isModifyingEntity, setIsModifyingEntity] = useState(false);
+
+  // Estados para manejar el historial de reservas 
+  const [serviciosMap, setServiciosMap] = useState(new Map());
+  const [salasMap, setSalasMap] = useState(new Map());
 
   // Estados de formulario de edición
   const [EditFormData, setEditFormData] = useState({
@@ -455,6 +469,22 @@ const EntitiesList = ({ entitie, title }) => {
     setEntities(mapped);
   };
 
+  const mapAndSetReservas = (data) => {
+    const mapped = data
+      .map((t) => ({
+        ...t,
+        id: t.ID_RESERVACION,
+        name: t.TIPO_EVENTO,
+        nameUser: t.PRIMER_NOMBRE,
+        lastNameUser: t.PRIMER_APELLIDO,
+        email: t.CORREO_ELECTRONICO,
+        date: ((f => `${f.getDate().toString().padStart(2, '0')}-${(f.getMonth() + 1).toString().padStart(2, '0')}-${f.getFullYear()}`)(new Date(t.FECHA_INICIO))),
+        startTime: new Date(t.FECHA_INICIO).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true }),
+        endTime: new Date(t.FECHA_FINAL).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true })
+      }))
+    setEntities(mapped);
+  };
+
   // Carga inicial y recarga
   const fetchData = async () => {
     setLoading(true);
@@ -544,6 +574,44 @@ const EntitiesList = ({ entitie, title }) => {
           setEntities([]);
         } else {
           mapAndSetTiposEventos(data);
+        }
+      }
+      else if (entitie === "reservaClientes") {
+        const data = await getAllReservasHistorial();
+        console.log(data);
+        if (!data.reservas || data.reservas.length === 0) {
+          setEntities([]);
+        } else {
+          mapAndSetReservas(data.reservas);
+        }
+        // Mapear servicios por ID_RESERVACION
+        if (data.servicios && data.servicios.length > 0) {
+          const serviciosMap = new Map();
+          data.servicios.forEach(servicio => {
+            const id = servicio.ID_RESERVACION;
+            if (!serviciosMap.has(id)) {
+              serviciosMap.set(id, []);
+            }
+            serviciosMap.get(id).push(servicio);
+          });
+          setServiciosMap(serviciosMap);
+        } else {
+          setServiciosMap(new Map()); // Mapa vacío si no hay datos
+        }
+
+        // Mapear salas por ID_RESERVACION
+        if (data.salas && data.salas.length > 0) {
+          const salasMap = new Map();
+          data.salas.forEach(sala => {
+            const id = sala.ID_RESERVACION;
+            if (!salasMap.has(id)) {
+              salasMap.set(id, []);
+            }
+            salasMap.get(id).push(sala);
+          });
+          setSalasMap(salasMap);
+        } else {
+          setSalasMap(new Map()); // Mapa vacío si no hay datos
         }
       }
     } catch (error) {
@@ -1117,7 +1185,11 @@ const EntitiesList = ({ entitie, title }) => {
       } else if (entitie === "tiposEventos") {
         await deleteTipoEvento(SelectedEntity.ID_TIPO_EVENTO);
         setToastMessage("Tipo de evento eliminado con éxito.");
+      } else if (entitie === "reservaClientes") {
+        await deleteReservaHistorial(SelectedEntity.ID_RESERVACION);
+        setToastMessage("Reserva eliminada con éxito.");
       }
+
       setToastType("success");
       setShowToast(true);
       setDeleteModalOpen(false);
@@ -1374,11 +1446,12 @@ const EntitiesList = ({ entitie, title }) => {
         <div className="title-and-controls">
           <h2 className="entity-title">{title}</h2>
 
-          {(entitie !== "clientes") && (
+          {(entitie !== "clientes" && entitie !== "reservaClientes") && (
             <button className="btn-add" onClick={() => setAddModalOpen(true)}>
               Agregar
             </button>
           )}
+
 
           {["administradores", "clientes", "salas", "tiposServicios", "servicios", "centros", "tipoEquipo", "equipo", "modelosEquipo", "tiposEventos"].includes(entitie) && (
             <DropdownFilter
@@ -1398,25 +1471,27 @@ const EntitiesList = ({ entitie, title }) => {
                               entitie === "equipo" ? handleEquipoFilterChange :
                                 entitie === "modelosEquipo" ? handleModeloFilterChange :
                                   entitie === "tiposEventos" ? handleTipoEventoFilterChange :
-                                  () => { }
+                                    () => { }
               }
             />
           )}
         </div>
 
 
-        <SearchBar
-          onSearch={handleSearch}
-          placeholder={
-            entitie === "tiposServicios"
-              ? "Buscar tipo de servicio..."
-              : entitie === "modelosEquipo"
-                ? "Buscar modelo de equipo..."
-                : entitie === "tipoEquipo"
-                  ? "Buscar tipo de equipo..."
-                  : `Buscar ${entitie}...`
-          }
-        />
+        {entitie !== "reservaClientes" && (
+          <SearchBar
+            onSearch={handleSearch}
+            placeholder={
+              entitie === "tiposServicios"
+                ? "Buscar tipo de servicio..."
+                : entitie === "modelosEquipo"
+                  ? "Buscar modelo de equipo..."
+                  : entitie === "tipoEquipo"
+                    ? "Buscar tipo de equipo..."
+                    : `Buscar ${entitie}...`
+            }
+          />
+        )}
 
       </div>
 
@@ -1624,6 +1699,13 @@ const EntitiesList = ({ entitie, title }) => {
           isLoading={isModifyingEntity}
         />
       )}
+      {DeleteModalOpen && entitie === "reservaClientes" && (
+        <EliminarReservaModal
+          onClose={() => setDeleteModalOpen(false)}
+          onConfirm={handleDeleteConfirm}
+          isLoading={isModifyingEntity}
+        />
+      )}
 
       {/* Modales de creación */}
       {AddModalOpen && entitie === "salas" && (
@@ -1758,6 +1840,15 @@ const EntitiesList = ({ entitie, title }) => {
         <ViewModelModal
           entity={SelectedEntity}
           onClose={() => setViewModalOpen(false)}
+        />
+      )}
+
+      {ViewModalOpen && SelectedEntity && entitie === "reservaClientes" && (
+        <ViewHistoriaReservaModal
+          entity={SelectedEntity}
+          onClose={() => setViewModalOpen(false)}
+          rooms={salasMap.get(SelectedEntity.id) || []}
+          services={serviciosMap.get(SelectedEntity.id) || []}
         />
       )}
 
