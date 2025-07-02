@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 import sala1 from "../../../assets/images/sala1.jpg";
 import sala2 from "../../../assets/images/sala2.jpg";
@@ -11,36 +11,52 @@ import tipo2 from "../../../assets/tipoevento/sala5.jpg";
 const imagenesSalas = [sala1, sala2, sala3, sala4];
 const tipoImagenes = [tipo1, tipo2];
 
-function PasoAdicionales({ avanzar, retroceder, datos, actualizar, tiposEvento, salasDisponibles }) {
+function PasoAdicionales({ avanzar, retroceder, datos, actualizar, tiposEvento, salasDisponibles, salaInfo }) {
   const [showAddSala, setShowAddSala] = useState(false);
   const [showTipoModal, setShowTipoModal] = useState(false);
 
+  const salaPrincipal = salaInfo?.sala?.[0];
   const salaAdicional = salasDisponibles.find(s => s.ID_SALA === parseInt(datos.salaAdicional));
   const tipoSeleccionado = tiposEvento.find(t => t.ID_TIPO_EVENTO === datos.tipoEvento);
 
-  function calcularHoras(inicio, fin) {
+  const calcularHoras = (inicio, fin) => {
     const [hInicio, mInicio] = inicio.split(':').map(Number);
     const [hFin, mFin] = fin.split(':').map(Number);
+    const start = new Date(0, 0, 0, hInicio, mInicio);
+    const end = new Date(0, 0, 0, hFin, mFin);
+    const diff = end - start;
+    return Math.max(diff / (1000 * 60 * 60), 0);
+  };
 
-    const inicioDate = new Date(0, 0, 0, hInicio, mInicio);
-    const finDate = new Date(0, 0, 0, hFin, mFin);
+  useEffect(() => {
+    if (!salaPrincipal) return;
 
-    const diffMs = finDate - inicioDate;
-    return Math.max(diffMs / (1000 * 60 * 60), 0); // en horas
-  }
+    const horas = calcularHoras(datos.horaInicio, datos.horaFin);
+    const precioBase = salaPrincipal.PRECIO_BASE_HORA * horas;
+
+    actualizar(prev => {
+      // Si hay una sala adicional, recalculamos también su precio
+      const salaExtra = salasDisponibles.find(s => s.ID_SALA === parseInt(prev.salaAdicional));
+      const precioAdicional = salaExtra ? salaExtra.PRECIO_BASE_HORA * horas : 0;
+
+      return {
+        ...prev,
+        precioSalas: precioBase + precioAdicional
+      };
+    });
+  }, [salaPrincipal, datos.horaInicio, datos.horaFin, datos.salaAdicional, salasDisponibles]);
+
 
   const seleccionarSalaAdicional = (salaId) => {
     const sala = salasDisponibles.find(s => s.ID_SALA === salaId);
     if (!sala) return;
 
-    const precioAdicional = sala.PRECIO_BASE_HORA || 0;
     const horas = calcularHoras(datos.horaInicio, datos.horaFin);
-    console.log(horas);
-    const totalAdicional = precioAdicional * horas;
+    const precio = sala.PRECIO_BASE_HORA * horas;
 
     actualizar({
       salaAdicional: salaId,
-      precio: datos.precio + totalAdicional
+      precioSalas: datos.precioSalas + precio
     });
 
     setShowAddSala(false);
@@ -50,13 +66,12 @@ function PasoAdicionales({ avanzar, retroceder, datos, actualizar, tiposEvento, 
     const sala = salasDisponibles.find(s => s.ID_SALA === parseInt(datos.salaAdicional));
     if (!sala) return;
 
-    const precioAdicional = sala.PRECIO_BASE_HORA || 0;
     const horas = calcularHoras(datos.horaInicio, datos.horaFin);
-    const totalAdicional = precioAdicional * horas;
+    const precio = sala.PRECIO_BASE_HORA * horas;
 
     actualizar({
       salaAdicional: '',
-      precio: datos.precio - totalAdicional
+      precioSalas: datos.precioSalas - precio
     });
   };
 
@@ -88,10 +103,7 @@ function PasoAdicionales({ avanzar, retroceder, datos, actualizar, tiposEvento, 
       {!tipoSeleccionado && (
         <div className="add-more-section">
           Selecciona un tipo de evento
-          <button
-            className="btn-add-circular"
-            onClick={() => setShowTipoModal(true)}
-          >
+          <button className="btn-add-circular" onClick={() => setShowTipoModal(true)}>
             +
           </button>
         </div>
@@ -106,11 +118,7 @@ function PasoAdicionales({ avanzar, retroceder, datos, actualizar, tiposEvento, 
             </div>
             <div className="modal-scroll">
               {tiposEvento.map(tipo => (
-                <div
-                  key={tipo.ID_TIPO_EVENTO}
-                  className="modal-option"
-                  onClick={() => seleccionarTipoEvento(tipo.ID_TIPO_EVENTO)}
-                >
+                <div key={tipo.ID_TIPO_EVENTO} className="modal-option" onClick={() => seleccionarTipoEvento(tipo.ID_TIPO_EVENTO)}>
                   + {tipo.NOMBRE}
                 </div>
               ))}
@@ -155,13 +163,9 @@ function PasoAdicionales({ avanzar, retroceder, datos, actualizar, tiposEvento, 
             </div>
             <div className="modal-scroll">
               {salasDisponibles
-                .filter(s => s.ID_SALA !== parseInt(datos.salasSeleccionadas[0])) // evitar repetir la sala principal
+                .filter(s => s.ID_SALA !== salaPrincipal?.ID_SALA)
                 .map(sala => (
-                  <div
-                    key={sala.ID_SALA}
-                    className="modal-option"
-                    onClick={() => seleccionarSalaAdicional(sala.ID_SALA)}
-                  >
+                  <div key={sala.ID_SALA} className="modal-option" onClick={() => seleccionarSalaAdicional(sala.ID_SALA)}>
                     + {sala.NOMBRE}
                   </div>
                 ))}

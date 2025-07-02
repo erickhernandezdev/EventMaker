@@ -8,6 +8,8 @@ import PasoAdicionales from './Pasos/PasoAdicionales';
 import { getSalaInf, getSalasLibres } from '../../api/reserva.js'
 import Loading from "../../components/Loading/Loading.jsx"
 
+import {useAuth} from "../../context/AuthContext.jsx"
+
 import "./ReservaFlow.css";
 
 const pasos = ['Fecha', 'Servicios', 'Adicionales', 'Resumen', 'Pago'];
@@ -20,7 +22,11 @@ function ReservaFlow({ salaInicial, salaInfo }) {
   // De prueba para las salas libreas 
   const [salasLibres, setSalasLibres] = useState();
 
+  const {auth} = useAuth();
+  const idUser = auth?.idUser;
+
   const [datosReserva, setDatosReserva] = useState({
+    idPersona: idUser,
     fecha: '2025-04-15',
     horaInicio: '10:00',
     horaFin: '13:00',
@@ -28,14 +34,19 @@ function ReservaFlow({ salaInicial, salaInfo }) {
     serviciosSeleccionados: [],
     tipoEvento: '',
     salaAdicional: '',
-    precio: 0
+    precioSalas: 0,
+    precioServicios: 0
   });
 
   const avanzar = () => setPasoActual(p => Math.min(p + 1, pasos.length - 1));
   const retroceder = () => setPasoActual(p => Math.max(p - 1, 0));
 
   const actualizarDatos = (nuevosDatos) => {
-    setDatosReserva(prev => ({ ...prev, ...nuevosDatos }));
+    if (typeof nuevosDatos === "function") {
+      setDatosReserva(prev => ({ ...prev, ...nuevosDatos(prev) }));
+    } else {
+      setDatosReserva(prev => ({ ...prev, ...nuevosDatos }));
+    }
   };
 
   const componentes = salaInfo ? [
@@ -59,6 +70,7 @@ function ReservaFlow({ salaInicial, salaInfo }) {
       actualizar={actualizarDatos}
       tiposEvento={salaInfo.tiposEvento}
       salasDisponibles={salasLibres || []}
+      salaInfo={salaInfo}
     />,
     <PasoResumen
       avanzar={avanzar}

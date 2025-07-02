@@ -18,8 +18,8 @@ function PasoServicios({ avanzar, retroceder, actualizar, datos, salaInfo }) {
     ?.map((serv, index) => ({
       id: serv.ID_SERVICIO,
       nombre: serv.NOMBRE,
-      precio: serv.PRECIO_UNIDAD_SERVICIO,
-      imagen: servicioImagenes[index % servicioImagenes.length]
+      precioServicios: serv.PRECIO_UNIDAD_SERVICIO,
+      imagen: servicioImagenes[serv.ID_SERVICIO % servicioImagenes.length]
     })) || [];
 
   const agregarServicio = (servicio) => {
@@ -31,7 +31,7 @@ function PasoServicios({ avanzar, retroceder, actualizar, datos, salaInfo }) {
     if (!datos.serviciosSeleccionados.some(s => s.id === servicio.id)) {
       actualizar({ 
         serviciosSeleccionados: [...datos.serviciosSeleccionados, servicio],
-        precio: datos.precio + (servicio.precio || 0)
+        precioServicios: datos.precioServicios + (servicio.precioServicios || 0)
       });
     }
 
@@ -45,7 +45,7 @@ function PasoServicios({ avanzar, retroceder, actualizar, datos, salaInfo }) {
 
     actualizar({
       serviciosSeleccionados: datos.serviciosSeleccionados.filter(s => s.id !== id),
-      precio: datos.precio - (servicioEliminado?.precio || 0)
+      precioServicios: datos.precioServicios - (servicioEliminado?.precioServicios || 0)
     });
   };
 

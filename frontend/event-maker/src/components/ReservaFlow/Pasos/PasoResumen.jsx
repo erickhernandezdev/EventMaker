@@ -103,8 +103,9 @@ function PasoResumen({ avanzar, retroceder, datos, actualizar, salaInfo, salasLi
         )}
         </div>
 
-        <h4 style={{ marginTop: '2rem' }}>Precio total:</h4>
-        <p><strong>₡{datos.precio.toLocaleString()}</strong></p>
+        <h4 style={{ marginTop: '2rem' }}>Precio total: <strong>₡{datos.precioSalas + datos.precioServicios}</strong></h4>
+        <p>Salas: ₡{datos.precioSalas}</p>
+        <p>Servicios adicionales: ₡{datos.precioServicios}</p>
 
       <div className="nav-buttons">
         <button onClick={retroceder}>Anterior</button>
