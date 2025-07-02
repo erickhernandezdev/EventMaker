@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import PasoFecha from './Pasos/PasoFecha';
 import PasoServicios from './Pasos/PasoServicios';
 import PasoResumen from './Pasos/PasoResumen';
-import PasoPago from './Pasos/PasoPago';
 import PasoAdicionales from './Pasos/PasoAdicionales';
 
 import { getSalaInf, getSalasLibres } from '../../api/reserva.js'
@@ -12,7 +11,7 @@ import {useAuth} from "../../context/AuthContext.jsx"
 
 import "./ReservaFlow.css";
 
-const pasos = ['Fecha', 'Servicios', 'Adicionales', 'Resumen', 'Pago'];
+const pasos = ['Fecha', 'Servicios', 'Adicionales', 'Resumen'];
 
 function ReservaFlow({ salaInicial, salaInfo }) {
   // The initial state for `pasoActual` is 0, starting at the "Fecha" step.
@@ -81,10 +80,6 @@ function ReservaFlow({ salaInicial, salaInfo }) {
       actualizar={actualizarDatos}
       salaInfo={salaInfo}
       salasLibres={salasLibresInternas}
-    />,
-    <PasoPago
-      retroceder={retroceder}
-      datos={datosReserva}
     />
   ] : [];
 

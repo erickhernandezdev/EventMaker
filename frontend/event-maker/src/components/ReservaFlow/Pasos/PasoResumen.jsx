@@ -109,7 +109,7 @@ function PasoResumen({ avanzar, retroceder, datos, actualizar, salaInfo, salasLi
 
       <div className="nav-buttons">
         <button onClick={retroceder}>Anterior</button>
-        <button onClick={avanzar}>Proceder con la compra</button>
+        <button onClick={avanzar}>Agregar al carrito</button>
       </div>
     </>
   );

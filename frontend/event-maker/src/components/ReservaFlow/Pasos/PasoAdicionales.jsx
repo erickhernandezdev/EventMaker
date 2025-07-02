@@ -9,6 +9,16 @@ import sala4 from "../../../assets/images/sala4.jpg";
 import tipo1 from "../../../assets/tipoevento/sala6.jpg";
 import tipo2 from "../../../assets/tipoevento/sala5.jpg";
 
+import "./PasoAdicionales.css"
+
+// Imagen de carga (puedes reemplazar por un SVG o componente)
+const LoadingSpinner = () => (
+  <div className="spinner-container">
+    <div className="spinner"></div>
+    <p>Cargando salas disponibles...</p>
+  </div>
+);
+
 const imagenesSalas = [sala1, sala2, sala3, sala4];
 const tipoImagenes = [tipo1, tipo2];
 
@@ -16,7 +26,7 @@ function PasoAdicionales({ avanzar, retroceder, datos, actualizar, tiposEvento, 
   const [showAddSala, setShowAddSala] = useState(false);
   const [showTipoModal, setShowTipoModal] = useState(false);
   const [salasDisponibles, setSalasDisponibles] = useState([]);
-
+  const [loadingSalas, setLoadingSalas] = useState(true); // 🆕
 
   const salaPrincipal = salaInfo?.sala?.[0];
   const salaAdicional = salasDisponibles.find(s => s.ID_SALA === parseInt(datos.salaAdicional));
@@ -35,6 +45,8 @@ function PasoAdicionales({ avanzar, retroceder, datos, actualizar, tiposEvento, 
     const cargarSalasLibres = async () => {
       if (!salaPrincipal || !datos.fecha || !datos.horaInicio || !datos.horaFin) return;
 
+      setLoadingSalas(true); // 🆕 empieza la carga
+
       const inicioISO = new Date(`${datos.fecha}T${datos.horaInicio}:00`).toISOString();
       const finISO = new Date(`${datos.fecha}T${datos.horaFin}:00`).toISOString();
 
@@ -42,16 +54,17 @@ function PasoAdicionales({ avanzar, retroceder, datos, actualizar, tiposEvento, 
         const libres = await getSalasLibres(salaPrincipal.ID_SALA, inicioISO, finISO);
         setSalasDisponibles(libres);
         if (typeof setSalasLibresGlobal === 'function') {
-          setSalasLibresGlobal(libres); // pasar al resumen
+          setSalasLibresGlobal(libres);
         }
       } catch (err) {
         console.error("Error al cargar salas libres:", err);
+      } finally {
+        setLoadingSalas(false); // 🆕 termina la carga
       }
     };
 
     cargarSalasLibres();
   }, [salaPrincipal, datos.fecha, datos.horaInicio, datos.horaFin]);
-
 
   useEffect(() => {
     if (!salaPrincipal) return;
@@ -153,30 +166,37 @@ function PasoAdicionales({ avanzar, retroceder, datos, actualizar, tiposEvento, 
       )}
 
       <h4>Sala Adicional:</h4>
-      <div className="item-list">
-        {salaAdicional ? (
-          <div className="item-card">
-            <img
-              src={imagenesSalas[parseInt(datos.salaAdicional) % imagenesSalas.length]}
-              alt="Sala adicional"
-            />
-            <p className="item-name">{salaAdicional.NOMBRE}</p>
-            <button className="btn-eliminar" onClick={eliminarSalaAdicional}>
-              Eliminar
-            </button>
-          </div>
-        ) : (
-          <p>No has agregado ninguna sala adicional.</p>
-        )}
-      </div>
 
-      {!salaAdicional && (
-        <div className="add-more-section">
-          Agrega una sala adicional
-          <button className="btn-add-circular" onClick={() => setShowAddSala(true)}>
-            +
-          </button>
-        </div>
+      {loadingSalas ? (
+        <LoadingSpinner />
+      ) : (
+        <>
+          <div className="item-list">
+            {salaAdicional ? (
+              <div className="item-card">
+                <img
+                  src={imagenesSalas[parseInt(datos.salaAdicional) % imagenesSalas.length]}
+                  alt="Sala adicional"
+                />
+                <p className="item-name">{salaAdicional.NOMBRE}</p>
+                <button className="btn-eliminar" onClick={eliminarSalaAdicional}>
+                  Eliminar
+                </button>
+              </div>
+            ) : (
+              <p>No has agregado ninguna sala adicional.</p>
+            )}
+          </div>
+
+          {!salaAdicional && (
+            <div className="add-more-section">
+              Agrega una sala adicional
+              <button className="btn-add-circular" onClick={() => setShowAddSala(true)}>
+                +
+              </button>
+            </div>
+          )}
+        </>
       )}
 
       {showAddSala && (
