@@ -135,6 +135,7 @@ function PaymentModal({ onClose }) {
     }
 
     setShowFinalMessage(true);
+    // llamar endpoint para guardar reserva en la base.
     clearCart();
   };
 

@@ -16,16 +16,38 @@ import servicio2 from "../../../assets/servicios/catering.jpg";
 import servicio3 from "../../../assets/servicios/salones.png";
 import servicio4 from "../../../assets/servicios/slide.jpg";
 
+import useCarrito from '../../../pages/Carrito/useCarrito';
+
 // Las imágenes ahora están en un array para asignación cíclica
 const servicioImagenes = [servicio1, servicio2, servicio3, servicio4];
 const imagenes = [sala1, sala2, sala3, sala4, sala5, sala6];
 const tipoImagenes = [tipo1, tipo2, tipo3];
 
 function PasoResumen({ avanzar, retroceder, datos, actualizar, salaInfo, salasLibres }) {
+  const { addItem } = useCarrito();
+  var baseId = Date.now();
+  
   const handleEliminarServicio = (id) => {
     actualizar({
       serviciosSeleccionados: datos.serviciosSeleccionados.filter(s => s.id !== id)
     });
+  };
+
+  const handleAgregarReserva = () => {
+    const nuevaReserva = {
+      // Para carrito
+      id: baseId++,
+      date: datos.fecha,
+      startTime: datos.horaInicio,
+      endTime: datos.horaFin,
+      rooms: datos.salasSeleccionadas.map(sala => sala.nombre || sala.NOMBRE), // o lo que sea correcto
+      services: datos.serviciosSeleccionados.map(serv => serv.nombre),
+      price: datos.precioSalas + datos.precioServicios,
+      // Para reserva
+      idPersona: datos.idPersona,
+    };
+
+    addItem(nuevaReserva);
   };
 
   const tipoEventoSeleccionado = salaInfo?.tiposEvento.find(
@@ -109,7 +131,7 @@ function PasoResumen({ avanzar, retroceder, datos, actualizar, salaInfo, salasLi
 
       <div className="nav-buttons">
         <button onClick={retroceder}>Anterior</button>
-        <button onClick={avanzar}>Agregar al carrito</button>
+        <button onClick={handleAgregarReserva}>Agregar al carrito</button>
       </div>
     </>
   );
