@@ -97,9 +97,9 @@ const ReservationHistory = () => {
     };
 
     return (
-        <div className="w-40 p-4  rounded mt-3 mb-5">
-            <div className="reservation-history-container mt-4 mb-4">
-                <h2 className="entity-title">Historial de Reservaciones</h2>
+        <div className="w-80 p-4 bg-light rounded shadow-sm mt-3 mb-5">
+            <h2 className="fw-bold fs-3" style={{ paddingTop: "0rem" }}>Historial de Reservaciones</h2>
+            <div className="reservation-history-container mt-8 mb-8" style={{ width: "40rem", margin: "0 auto" }}>
                 <ul className="entity-list">
                     {currentItems.map((item) => (
                         <ReservationCard
@@ -138,8 +138,8 @@ const ReservationHistory = () => {
                         />
                     )
                 }
-            </div>
-        </div >
+            </div >
+        </div>
     );
 
 };
