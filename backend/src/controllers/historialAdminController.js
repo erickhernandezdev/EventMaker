@@ -16,6 +16,7 @@ export const getHistorialAdminController = async (req, res) => {
   }
 };
 
+/*
 // Se encarga de eliminar de la base de datos
 export const deleteHistorialAdminController = async (req, res) => {
   try {
@@ -76,4 +77,4 @@ export const searchHistorialAdminControllerByFilter = async (req, res) => {
     console.error("Error en el controlador de filtrado:", error);
     res.status(500).json({ error: "Error al filtrar historial admin controlador." });
   }
-};
+};*/

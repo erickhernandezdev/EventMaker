@@ -109,8 +109,8 @@ import {
 import {
   getAllReservasHistorial,
   deleteReservaHistorial,
-  buscarReservasHistorial,
-  filtrarReservasHistorial
+  //buscarReservasHistorial,
+  //filtrarReservasHistorial
 } from "../../api/historialAdmin.js"
 
 // Import centro modals
@@ -435,6 +435,22 @@ const EntitiesList = ({ entitie, title }) => {
     setEntities(mapped);
   };
 
+  const mapAndSetReservas = (data) => {
+    const mapped = data
+      .map((t) => ({
+        ...t,
+        id: t.ID_RESERVACION,
+        name: t.TIPO_EVENTO,
+        nameUser: t.PRIMER_NOMBRE,
+        lastNameUser: t.PRIMER_APELLIDO,
+        email: t.CORREO_ELECTRONICO,
+        date: ((f => `${f.getDate().toString().padStart(2, '0')}-${(f.getMonth() + 1).toString().padStart(2, '0')}-${f.getFullYear()}`)(new Date(t.FECHA_INICIO))),
+        startTime: new Date(t.FECHA_INICIO).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true }),
+        endTime: new Date(t.FECHA_FINAL).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true })
+      }))
+    setEntities(mapped);
+  };
+
   // Carga inicial y recarga
   const fetchData = async () => {
     setLoading(true);
@@ -519,14 +535,22 @@ const EntitiesList = ({ entitie, title }) => {
           setTiposMap(new Map()); // Mapa vacío si no hay datos
         }
       } else if (entitie === "reservaClientes") {
-        console.log("Estamos en linea 522 entities");
         const data = await getAllReservasHistorial();
         console.log(data);
-        if (data.length === 0) {
+        if (!data.reservas || data.reservas.length === 0) {
           setEntities([]);
         } else {
-          //mapAndSetTipo(data);
+          mapAndSetReservas(data.reservas);
         }
+        // if (data.tipos && data.tipos.length > 0) {
+        // mapeamos el array
+        //const tiposMap = new Map(
+        //data.tipos.map(tipo => [tipo.ID_TIPO_EQUIPO, tipo.NOMBRE])
+        //);
+        //setTiposMap(tiposMap);
+        //} else {
+        //setTiposMap(new Map()); // Mapa vacío si no hay datos
+        //}
       }
     } catch (error) {
       console.error("Error al cargar entidades:", error);

@@ -1,10 +1,11 @@
 import oracledb from "oracledb";
 import { getConnection, executeQuery } from "../config/databaseConfig.js";
 
+/*
 export async function getHistorialAdminModel() {
   // Consulta SQL que queremos ejecutar
   const query = `
-    SELECT 
+  SELECT 
     r.ID_RESERVACION,
     r.FECHA_INICIO,
     r.FECHA_FINAL,
@@ -17,7 +18,7 @@ export async function getHistorialAdminModel() {
   JOIN CENTRO_EVENTOS.TIPOS_EVENTOS t 
     ON r.ID_TIPO_EVENTO = t.ID_TIPO_EVENTO
   JOIN CENTRO_EVENTOS.PERSONAS p 
-    ON r.ID_PERSONA = p.ID_PERSONA;  `;
+    ON r.ID_PERSONA = p.ID_PERSONA`;
   console.log("LLEGO LA SOLICITUD reservacion model");
   // 'executeQuery' se encarga de enviar la consulta a la base de datos
   const result = await executeQuery(query);
@@ -29,6 +30,55 @@ export async function getHistorialAdminModel() {
   } else {
     console.log("No se encontraron reservaciones en la base de datos.");
     return [];
+  }
+}
+*/
+// Función que obtiene toda la información necesaria para mostrar el historial de reservas
+export async function getHistorialAdminModel() {
+  const connection = await getConnection();
+
+  const binds = {
+    p_reservas: { type: oracledb.CURSOR, dir: oracledb.BIND_OUT },
+    p_servicios: { type: oracledb.CURSOR, dir: oracledb.BIND_OUT },
+    p_salas: { type: oracledb.CURSOR, dir: oracledb.BIND_OUT }
+  };
+
+  try {
+    // llamamos un procedimiento PL/SQL que nos devuelve toda la información de las reservas en 3 cursores por separados
+    const result = await connection.execute(
+      `BEGIN 
+        CENTRO_EVENTOS.PKG_HIST_ADM_P.OBTENER_RESERVAS_HISTORICO(
+          :p_reservas,
+          :p_servicios,
+          :p_salas
+        ); 
+      END;`,
+      binds,
+      { outFormat: oracledb.OUT_FORMAT_OBJECT }
+    );
+
+    const reservasCursor = result.outBinds.p_reservas;
+    const serviciosCursor = result.outBinds.p_servicios;
+    const salasCursor = result.outBinds.p_salas;
+
+    const reservas = await reservasCursor.getRows();
+    const servicios = await serviciosCursor.getRows();
+    const salas = await salasCursor.getRows();
+
+    await reservasCursor.close();
+    await serviciosCursor.close();
+    await salasCursor.close();
+    // se devuelve un objeto con tres arreglos
+    return {
+      reservas: Array.isArray(reservas) ? reservas : [],
+      servicios: Array.isArray(servicios) ? servicios : [],
+      salas: Array.isArray(salas) ? salas : []
+    };
+  } catch (error) {
+    console.error("Error al obtener el histórico de reservaciones:", error);
+    throw new Error("No se pudo obtener el histórico de reservaciones.");
+  } finally {
+    await connection.close();
   }
 }
 

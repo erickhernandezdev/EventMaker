@@ -27,15 +27,26 @@ const EntityCard = ({ entity, type = "default", onView, onEdit, onDelete }) => {
             <p className="entity-email">{"Modelo: " + entity.modele}</p>
           </>
         )}
+        {(type === "reservaClientes") && (
+          <>
+            <p className="entity-email">{"Cliente: " + entity.nameUser + " " + entity.lastNameUser}</p>
+            <p className="entity-email">{"Correo electrónico: " + entity.email}</p>
+            <p className="entity-email">{"Horario: " + entity.date + " de " + entity.startTime + " a " + entity.endTime}</p>
+          </>
+        )}
       </div>
 
       <div className="entity-actions">
         <button className="btn-view" onClick={onView}>
           Ver
         </button>
-        <button className="btn-edit" onClick={onEdit}>
-          Editar
-        </button>
+        {type !== "reservaClientes" && (
+          <>
+            <button className="btn-edit" onClick={onEdit}>
+              Editar
+            </button>
+          </>
+        )}
         <button className="btn-delete" onClick={onDelete}>
           Eliminar
         </button>
