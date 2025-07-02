@@ -13,8 +13,12 @@ import routerTipo from "./routes/tipoEquipoRoutes.js";
 import getCentroRoutes from "./routes/getCentroRoutes.js"
 import getModeloRoutes from "./routes/getModeloRoutes.js"
 import routerModelo from "./routes/modeloEquipoRoutes.js";
+import routerHistorialAdmin from "./routes/historialAdminRoutes.js";
+import reservaRoutes from "./routes/reservaRoutes.js";
 
+import tipoEventoRoutes from "./routes/tipoEventoRoutes.js";
 import express from "express";
+import stripeRoutes from "./routes/stripeRoutes.js";
 import cors from 'cors';
 
 // Si la variable de entorno `PORT` no está definida, usar el 3000
@@ -35,12 +39,14 @@ async function runApp() {
     // Cuando se hagan solicitudes a "/", serán manejadas por routerRegister
     app.use("/api", routerRegister);
     app.use("/api", routerProfile);
+    app.use("/api/reservaClientes", routerHistorialAdmin)
 
     app.use("/api/modelosEquipo", routerModelo);
     // Cuando se hagan solicitudes a "/api/personas", serán manejadas por personaRoutes
     app.use("/api/personas", personasRoutes);
     app.use("/api/centros", getCentroRoutes);
     app.use("/api/modelo", getModeloRoutes);
+    app.use("/api/reserva", reservaRoutes);
     app.use("/api", centroRoutes);
     app.use("/api", adminRoutes);
     app.use("/api", salasRoutes);
@@ -48,9 +54,12 @@ async function runApp() {
     app.use("/api", serviciosRoutes);
     app.use("/api", equipoRoutes);
     app.use("/api", routerTipo);
+    app.use("/api", tipoEventoRoutes);
 
     app.use("/api/clients", routerClient);
     app.use("/api/modelosEquipo", routerModelo);
+
+    app.use("/api", stripeRoutes);
 
     // Evitar que Express comparta en HTTP el framework que se está utilizando
     app.disable('x-powered-by');
