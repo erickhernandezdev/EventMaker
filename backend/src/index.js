@@ -13,6 +13,7 @@ import routerTipo from "./routes/tipoEquipoRoutes.js";
 import getCentroRoutes from "./routes/getCentroRoutes.js"
 import getModeloRoutes from "./routes/getModeloRoutes.js"
 import routerModelo from "./routes/modeloEquipoRoutes.js";
+import tipoEventoRoutes from "./routes/tipoEventoRoutes.js";
 import express from "express";
 import stripeRoutes from "./routes/stripeRoutes.js";
 import cors from 'cors';
@@ -48,6 +49,7 @@ async function runApp() {
     app.use("/api", serviciosRoutes);
     app.use("/api", equipoRoutes);
     app.use("/api", routerTipo);
+    app.use("/api", tipoEventoRoutes);
 
     app.use("/api/clients", routerClient);
     app.use("/api/modelosEquipo", routerModelo);
