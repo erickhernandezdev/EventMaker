@@ -1,96 +1,99 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-
-// Mock axiosInstance antes de todo
-vi.mock("../../api/axiosInstance", () => {
-  return {
-    default: {
-      get: vi.fn(),
-      post: vi.fn(),
-      put: vi.fn(),
-      delete: vi.fn()
-    }
-  };
-});
-
-// Ahora que ya está mockeado, importamos el módulo y axiosInstance
 import axiosInstance from "../../api/axiosInstance";
+
 import {
   getAllModelosEquipo,
   insertModeloEquipo,
   updateModeloEquipo,
   deleteModeloEquipo,
   buscarModelos,
-  filtrarModelosEquipo
+  filtrarModelosEquipo,
 } from "../../api/modelosEquipo";
 
-describe("API modelosEquipo", () => {
+vi.mock("../../api/axiosInstance");
+
+describe("modelosEquipo API", () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
 
-  it("getAllModelosEquipo: debe hacer GET a /modelosEquipo", async () => {
-    const mockData = [{ id: 1, nombre: "Modelo X" }];
-    axiosInstance.get.mockResolvedValueOnce({ data: mockData });
+  it("getAllModelosEquipo realiza GET a /modelosEquipo y retorna data", async () => {
+    const mockResponse = { data: [{ id: 1, nombre: "Modelo X" }] };
+    axiosInstance.get.mockResolvedValue(mockResponse);
 
     const result = await getAllModelosEquipo();
 
     expect(axiosInstance.get).toHaveBeenCalledWith("/modelosEquipo");
-    expect(result).toEqual(mockData);
+    expect(result).toEqual(mockResponse.data);
   });
 
-  it("insertModeloEquipo: debe hacer POST a /modelosEquipo", async () => {
-    const input = { nombre: "Nuevo Modelo" };
-    const mockData = { id: 2, ...input };
-    axiosInstance.post.mockResolvedValueOnce({ data: mockData });
+  it("insertModeloEquipo realiza POST a /modelosEquipo con datos y retorna data", async () => {
+    const nuevoModelo = { nombre: "Modelo Y" };
+    const mockResponse = { data: { id: 2, ...nuevoModelo } };
+    axiosInstance.post.mockResolvedValue(mockResponse);
 
-    const result = await insertModeloEquipo(input);
+    const result = await insertModeloEquipo(nuevoModelo);
 
-    expect(axiosInstance.post).toHaveBeenCalledWith("/modelosEquipo", input);
-    expect(result).toEqual(mockData);
+    expect(axiosInstance.post).toHaveBeenCalledWith("/modelosEquipo", nuevoModelo);
+    expect(result).toEqual(mockResponse.data);
   });
 
-  it("updateModeloEquipo: debe hacer PUT a /modelosEquipo/:id", async () => {
-    const id = 3;
-    const nuevosDatos = { nombre: "Modelo actualizado" };
-    const mockData = { id, ...nuevosDatos };
-    axiosInstance.put.mockResolvedValueOnce({ data: mockData });
+  it("updateModeloEquipo realiza PUT a /modelosEquipo/:id con nuevos datos y retorna data", async () => {
+    const id = 2;
+    const nuevosDatos = { nombre: "Modelo Z" };
+    const mockResponse = { data: { success: true } };
+    axiosInstance.put.mockResolvedValue(mockResponse);
 
     const result = await updateModeloEquipo(id, nuevosDatos);
 
     expect(axiosInstance.put).toHaveBeenCalledWith(`/modelosEquipo/${id}`, nuevosDatos);
-    expect(result).toEqual(mockData);
+    expect(result).toEqual(mockResponse.data);
   });
 
-  it("deleteModeloEquipo: debe hacer DELETE a /modelosEquipo/:id", async () => {
-    const id = 4;
-    const mockData = { success: true };
-    axiosInstance.delete.mockResolvedValueOnce({ data: mockData });
+  it("deleteModeloEquipo realiza DELETE a /modelosEquipo/:id y retorna data", async () => {
+    const id = 2;
+    const mockResponse = { data: { deleted: true } };
+    axiosInstance.delete.mockResolvedValue(mockResponse);
 
     const result = await deleteModeloEquipo(id);
 
     expect(axiosInstance.delete).toHaveBeenCalledWith(`/modelosEquipo/${id}`);
-    expect(result).toEqual(mockData);
+    expect(result).toEqual(mockResponse.data);
   });
 
-  it("buscarModelos: debe hacer GET a /modelosEquipo/search?q=query", async () => {
-    const q = "X";
-    const mockData = [{ id: 5, nombre: "Modelo X" }];
-    axiosInstance.get.mockResolvedValueOnce({ data: mockData });
+  it("buscarModelos realiza GET con query y retorna data", async () => {
+    const q = "router";
+    const mockResponse = { data: [{ id: 3, nombre: "Router Modelo" }] };
+    axiosInstance.get.mockResolvedValue(mockResponse);
 
     const result = await buscarModelos(q);
 
     expect(axiosInstance.get).toHaveBeenCalledWith(`/modelosEquipo/search?q=${encodeURIComponent(q)}`);
-    expect(result).toEqual(mockData);
+    expect(result).toEqual(mockResponse.data);
   });
 
-  it("filtrarModelosEquipo: debe hacer GET a /modelosEquipo/filter?status=status", async () => {
-    const status = "activo";
-    const mockData = [{ id: 6, nombre: "Modelo activo" }];
-    axiosInstance.get.mockResolvedValueOnce({ data: mockData });
+  it("buscarModelos lanza error si axios falla", async () => {
+    const q = "error";
+    axiosInstance.get.mockRejectedValue(new Error("fallo"));
 
-    const result = await filtrarModelosEquipo(status);
+    await expect(() => buscarModelos(q)).rejects.toThrow("fallo");
+  });
 
-    expect(axiosInstance.get).toHaveBeenCalledWith(`/modelosEquipo/filter?status=${encodeURIComponent(status)}`);
-    expect(result).toEqual(mockData);
+  it("filtrarModelosEquipo realiza GET con filtro y retorna data", async () => {
+    const filtro = "A";
+    const mockResponse = { data: [{ id: 4, nombre: "Modelo A", estado: "A" }] };
+    axiosInstance.get.mockResolvedValue(mockResponse);
+
+    const result = await filtrarModelosEquipo(filtro);
+
+    expect(axiosInstance.get).toHaveBeenCalledWith(`/modelosEquipo/filter?status=${encodeURIComponent(filtro)}`);
+    expect(result).toEqual(mockResponse.data);
+  });
+
+  it("filtrarModelosEquipo lanza error si axios falla", async () => {
+    const filtro = "I";
+    axiosInstance.get.mockRejectedValue(new Error("fallo en filtro"));
+
+    await expect(() => filtrarModelosEquipo(filtro)).rejects.toThrow("fallo en filtro");
   });
 });
