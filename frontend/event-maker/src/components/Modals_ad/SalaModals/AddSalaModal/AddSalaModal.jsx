@@ -178,7 +178,7 @@ function AddSalaModal({ onClose, onCreate, isLoading }) {
                                     required: "Se requiere un precio base.",
                                     pattern: {
                                         value: precio_base_regex,
-                                        message: "Debe estar en 10 000 y 350 000."
+                                        message: "Debe estar en 10 000 y 35 000."
                                     }
                                 })}
                                 isInvalid={isSubmitted && !!errors.precio_base_hora}
