@@ -148,15 +148,15 @@ function PasoAdicionales({ avanzar, retroceder, datos, actualizar, tiposEvento, 
       )}
 
       {showTipoModal && (
-        <div className="modal">
-          <div className="modal-content">
-            <div className="modal-header">
+        <div className="modal-sv">
+          <div className="modal-content-sv">
+            <div className="modal-header-sv">
               <h5>Selecciona un tipo de evento</h5>
-              <button className="modal-close-btn" onClick={() => setShowTipoModal(false)}>&times;</button>
+              <button className="modal-close-btn-sv" onClick={() => setShowTipoModal(false)}>&times;</button>
             </div>
-            <div className="modal-scroll">
+            <div className="modal-scroll-sv">
               {tiposEvento.map(tipo => (
-                <div key={tipo.ID_TIPO_EVENTO} className="modal-option" onClick={() => seleccionarTipoEvento(tipo.ID_TIPO_EVENTO)}>
+                <div key={tipo.ID_TIPO_EVENTO} className="modal-option-sv" onClick={() => seleccionarTipoEvento(tipo.ID_TIPO_EVENTO)}>
                   + {tipo.NOMBRE}
                 </div>
               ))}
@@ -200,17 +200,17 @@ function PasoAdicionales({ avanzar, retroceder, datos, actualizar, tiposEvento, 
       )}
 
       {showAddSala && (
-        <div className="modal">
-          <div className="modal-content">
-            <div className="modal-header">
+        <div className="modal-sv">
+          <div className="modal-content-sv">
+            <div className="modal-header-sv">
               <h5>Selecciona una sala adicional</h5>
-              <button className="modal-close-btn" onClick={() => setShowAddSala(false)}>&times;</button>
+              <button className="modal-close-btn-sv" onClick={() => setShowAddSala(false)}>&times;</button>
             </div>
-            <div className="modal-scroll">
+            <div className="modal-scroll-sv">
               {salasDisponibles
                 .filter(s => s.ID_SALA !== salaPrincipal?.ID_SALA)
                 .map(sala => (
-                  <div key={sala.ID_SALA} className="modal-option" onClick={() => seleccionarSalaAdicional(sala.ID_SALA)}>
+                  <div key={sala.ID_SALA} className="modal-option-sv" onClick={() => seleccionarSalaAdicional(sala.ID_SALA)}>
                     + {sala.NOMBRE}
                   </div>
                 ))}

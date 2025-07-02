@@ -50,17 +50,17 @@ function PasoServicios({ avanzar, retroceder, actualizar, datos, salaInfo }) {
   };
 
   const SelectionModal = ({ title, items, onSelect, onClose, renderItem }) => (
-    <div className="modal">
-      <div className="modal-content">
-        <div className="modal-header">
+    <div className="modal-sv">
+      <div className="modal-content-sv">
+        <div className="modal-header-sv">
           <h5>{title}</h5>
-          <button className="modal-close-btn" onClick={onClose}>&times;</button>
+          <button className="modal-close-btn-sv" onClick={onClose}>&times;</button>
         </div>
-        <div className="modal-scroll">
+        <div className="modal-scroll-sv">
           {items.length > 0 ? items.map(item => (
             <div
               key={item.id}
-              className="modal-option"
+              className="modal-option-sv"
               onClick={() => onSelect(item)}
             >
               {renderItem(item)}

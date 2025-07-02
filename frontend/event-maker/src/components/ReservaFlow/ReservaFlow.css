@@ -332,8 +332,9 @@
   background-color: #35636a;
 }
 
-/* --- Modal Global --- */
-.modal {
+
+/* --- Modal --- */
+.modal-sv {
   position: fixed;
   top: 0;
   left: 0;
@@ -343,12 +344,10 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 1000;
-  backdrop-filter: blur(5px); /* Efecto de desenfoque para el fondo */
 }
 
 /* --- Contenido del Modal --- */
-.modal-content {
+.modal-content-sv {
   background: white;
   border-radius: 12px;
   padding: 1.5rem 2rem; /* Ajuste de padding */
@@ -361,7 +360,7 @@
 }
 
 /* --- Cabecera del Modal --- */
-.modal-header {
+.modal-header-sv {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -370,7 +369,7 @@
   margin-bottom: 1.5rem;
 }
 
-.modal-header h5 {
+.modal-header-sv h5 {
   font-size: 1.5rem;
   font-weight: 600;
   color: #333;
@@ -378,7 +377,7 @@
 }
 
 /* --- Botón para cerrar el modal --- */
-.modal-close-btn {
+.modal-close-btn-sv {
   background-color: #f0f0f0;
   color: #555;
   border: none;
@@ -391,13 +390,13 @@
   transition: all 0.2s ease;
 }
 
-.modal-close-btn:hover {
+.modal-close-btn-sv:hover {
   background-color: #e0e0e0;
   transform: rotate(90deg);
 }
 
 /* --- Lista con scroll --- */
-.modal-scroll {
+.modal-scroll-sv {
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -406,7 +405,7 @@
 }
 
 /* --- Nueva tarjeta de opción (reemplaza el botón) --- */
-.modal-option {
+.modal-option-sv {
   background-color: #fff;
   padding: 1rem 1.5rem;
   border-radius: 8px;
@@ -420,7 +419,7 @@
   border: 1px solid #f0f0f0;
 }
 
-.modal-option:hover {
+.modal-option-sv:hover {
   transform: translateY(-3px);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
   border-color: #417A83;
