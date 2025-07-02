@@ -1,4 +1,6 @@
 import { executeQueryGetAll } from '../config/databaseConfig.js';
+import oracledb from "oracledb";
+import { getConnection, executeQuery } from "../config/databaseConfig.js";
 
 export async function getUserById(idUser, roleUser = null) {
   let query = `
@@ -96,3 +98,54 @@ export async function getReservationsById(idUser) {
     FECHA_FINAL
   }));
 }
+
+// Función que obtiene toda la información necesaria para mostrar el historial de reservas
+export async function getReservationHistoryById(idUser) {
+  const connection = await getConnection();
+
+  const binds = {
+    p_id_persona: idUser,
+    p_reservas: { type: oracledb.CURSOR, dir: oracledb.BIND_OUT },
+    p_servicios: { type: oracledb.CURSOR, dir: oracledb.BIND_OUT },
+    p_salas: { type: oracledb.CURSOR, dir: oracledb.BIND_OUT }
+  };
+
+  try {
+    const result = await connection.execute(
+      `BEGIN 
+        CENTRO_EVENTOS.PKG_RESERVA_PERFIL.OBTENER_RESERVAS_USUARIO(
+          :p_id_persona,
+          :p_reservas,
+          :p_servicios,
+          :p_salas
+        ); 
+      END;`,
+      binds,
+      { outFormat: oracledb.OUT_FORMAT_OBJECT }
+    );
+
+    const reservas = await result.outBinds.p_reservas.getRows();
+    const servicios = await result.outBinds.p_servicios.getRows();
+    const salas = await result.outBinds.p_salas.getRows();
+
+    // Aquí logueamos los resultados para verlos en consola
+    console.log("Reservas obtenidas:", reservas);
+    console.log("Salas obtenidas:", salas);
+
+    await result.outBinds.p_reservas.close();
+    await result.outBinds.p_servicios.close();
+    await result.outBinds.p_salas.close();
+
+    return {
+      reservas: Array.isArray(reservas) ? reservas : [],
+      servicios: Array.isArray(servicios) ? servicios : [],
+      salas: Array.isArray(salas) ? salas : []
+    };
+  } catch (error) {
+    console.error("Error al obtener el histórico de reservaciones:", error);
+    throw new Error("No se pudo obtener el histórico de reservaciones.");
+  } finally {
+    await connection.close();
+  }
+}
+

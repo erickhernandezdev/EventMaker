@@ -11,26 +11,60 @@ const ReservationHistory = () => {
     const [loading, setLoading] = useState(true);
     const [ViewModalOpen, setViewModalOpen] = useState(false);
     const [SelectedEntity, setSelectedEntity] = useState(null);
+    const [serviciosMap, setServiciosMap] = useState(new Map());
+    const [salasMap, setSalasMap] = useState(new Map());
     const itemsPerPage = 5;
 
     useEffect(() => {
         const fetchData = async () => {
             try {
+
                 const data = await getReservations();
-                if (data.length === 0) {
-                    console.log("Esta vacio");
+                const { reservas = [], servicios = [], salas = [] } = data;
+
+                if (reservas.length === 0) {
+                    console.log("Está vacío");
                     setEntities([]);
                 } else {
-                    const mapped = data
-                        .map((t) => ({
-                            ...t,
-                            id: t.ID_RESERVACION,
-                            fecha_inicio: t.FECHA_INICIO,
-                            fecha_fin: t.FECHA_FINAL,
-                        }))
+                    const mapped = reservas.map((t) => ({
+                        ...t,
+                        id: t.ID_RESERVACION,
+                        fecha_inicio: new Date(t.FECHA_INICIO).toLocaleTimeString('en-US', {
+                            hour: '2-digit', minute: '2-digit', hour12: true
+                        }),
+                        fecha_fin: new Date(t.FECHA_FINAL).toLocaleTimeString('en-US', {
+                            hour: '2-digit', minute: '2-digit', hour12: true
+                        })
+                    }));
                     setEntities(mapped);
-
+                    console.log("MAPEO:", mapped);
                 }
+
+                // Mapear servicios por ID_RESERVACION
+                const serviciosMap = new Map();
+                servicios.forEach(servicio => {
+                    const id = servicio.ID_RESERVACION;
+                    if (!serviciosMap.has(id)) {
+                        serviciosMap.set(id, []);
+                    }
+                    serviciosMap.get(id).push(servicio);
+                });
+                setServiciosMap(serviciosMap);
+
+                // Mapear salas por ID_RESERVACION
+                console.log("SALAS:", salas);
+                const salasMap = new Map();
+                salas.forEach(sala => {
+                    const id = sala.ID_RESERVACION;
+                    if (!salasMap.has(id)) {
+                        salasMap.set(id, []);
+                    }
+                    salasMap.get(id).push(sala);
+                });
+                setSalasMap(salasMap);
+                console.log("SALAS MAP:", salasMap);
+                console.log("SALAS MAP GET:", salasMap.get(82));
+
             } catch (error) {
                 console.error("Error fetching reservations:", error);
                 setEntities([]);
@@ -63,45 +97,49 @@ const ReservationHistory = () => {
     };
 
     return (
-        <div className="reservation-history-container mt-4 mb-4">
-            <h2 className="entity-title">Historial de Reservaciones</h2>
-            <ul className="entity-list">
-                {currentItems.map((item) => (
-                    <ReservationCard
-                        entity={item}
-                        onView={() => openViewModal(item)}
-                    />
-                ))}
-            </ul>
-            <div className="entity-pagination">
-                <button
-                    className="btn-pagination"
-                    onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
-                    disabled={currentPage === 1}
-                >
-                    ← Anterior
-                </button>
-                <span className="pagination-info">
-                    Página {currentPage} de {totalPages}
-                </span>
-                <button
-                    className="btn-pagination"
-                    onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))}
-                    disabled={currentPage === totalPages}
-                >
-                    Siguiente →
-                </button>
-            </div>
+        <div className="w-40 p-4  rounded mt-3 mb-5">
+            <div className="reservation-history-container mt-4 mb-4">
+                <h2 className="entity-title">Historial de Reservaciones</h2>
+                <ul className="entity-list">
+                    {currentItems.map((item) => (
+                        <ReservationCard
+                            entity={item}
+                            onView={() => openViewModal(item)}
+                        />
+                    ))}
+                </ul>
+                <div className="entity-pagination">
+                    <button
+                        className="btn-pagination"
+                        onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
+                        disabled={currentPage === 1}
+                    >
+                        ← Anterior
+                    </button>
+                    <span className="pagination-info">
+                        Página {currentPage} de {totalPages}
+                    </span>
+                    <button
+                        className="btn-pagination"
+                        onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))}
+                        disabled={currentPage === totalPages}
+                    >
+                        Siguiente →
+                    </button>
+                </div>
 
-            {
-                ViewModalOpen && SelectedEntity && (
-                    <ReservationHistoryModal
-                        entity={SelectedEntity}
-                        onClose={() => setViewModalOpen(false)}
-                    />
-                )
-            }
-        </div>
+                {
+                    ViewModalOpen && SelectedEntity && (
+                        <ReservationHistoryModal
+                            entity={SelectedEntity}
+                            onClose={() => setViewModalOpen(false)}
+                            rooms={salasMap.get(SelectedEntity.id) || []}
+                            services={serviciosMap.get(SelectedEntity.id) || []}
+                        />
+                    )
+                }
+            </div>
+        </div >
     );
 
 };

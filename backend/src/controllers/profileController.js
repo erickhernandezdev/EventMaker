@@ -1,4 +1,4 @@
-import { getUserById, deactivateUser, updateUser, updateUserPassword, getReservationsById } from "../models/profileModel.js";
+import { getUserById, deactivateUser, updateUser, updateUserPassword, getReservationHistoryById } from "../models/profileModel.js";
 import { getPasswordHash } from "../models/loginModel.js";
 import bcrypt from "bcrypt";
 import { validateUserInformation } from "../utils/validators.js";
@@ -114,7 +114,7 @@ export async function putUpdatePassword(req, res) {
 }
 
 // Función que se usa para obtener la información de las reservas
-export async function getReservations(req, res) {
+export async function getReservation(req, res) {
     try {
         const userReservations = await getReservationsById(req.user.idUser);
         res.status(200).json(userReservations);
@@ -122,3 +122,15 @@ export async function getReservations(req, res) {
         res.status(500).json({ error: "Error del servidor", message: error.message });
     }
 }
+
+// Se encarga de obtener todos los tipos de equipo de la base de datos
+export const getReservations = async (req, res) => {
+    try {
+        const reservaciones = await getReservationHistoryById(req.user.idUser);
+
+        res.json(reservaciones);
+    } catch (error) {
+        console.error("Error en el controlador:", error);
+        res.status(500).json({ error: "Error al obtener el historial de reservaciones." });
+    }
+};

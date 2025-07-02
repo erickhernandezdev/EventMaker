@@ -33,6 +33,6 @@ export async function updateUserInf(body) {
 
 // Función que se utiliza para solicitarle al API la información del las reservaciones hechas por el usuario
 export async function getReservations() {
-  const response = await axiosInstance.get("/profile/reservations");
+  const response = await axiosInstance.get(`/profile/reservations`);
   return response.data;
 }
