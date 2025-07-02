@@ -6,7 +6,6 @@ export default function Services() {
     <section className="container my-5 our-services">
       <div className="d-flex justify-content-between align-items-center mb-4">
         <h4 className="fw-bold">Nuestros servicios</h4>
-        <a href="#" className="btn btn-outline-secondary btn-sm">Ver todo</a>
       </div>
 
       {/* Servicio 1 */}
@@ -19,7 +18,6 @@ export default function Services() {
           <p className="text-muted ms-2" style={{ minHeight: '120px' }}>
             Nos encargamos de brindar el mejor servicio para facilitar y cumplir con las expectativas de nuestros clientes, ofreciendo una variedad que se adapta según las peticiones y tipo de evento que lo necesite.
           </p>
-          <a href="#" className="btn btn-outline-secondary btn-sm ms-2">Ver más</a>
         </div>
       </div>
     </section>
