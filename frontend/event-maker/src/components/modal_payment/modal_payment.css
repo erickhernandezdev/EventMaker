@@ -1,0 +1,88 @@
+.pay-modal-body {
+  padding: 1.5rem !important;
+  margin-bottom: 0 !important;
+  width: 100% !important;
+}
+
+.pay-modal-header {
+  margin: 10px 30px 0 30px;
+}
+
+.pay-modal-header .modal-title {
+  font-weight: bolder !important;
+  font-size: 30px !important;
+}
+
+.pay-form-group {
+  margin-bottom: 1.5rem;
+}
+
+.pay-full-form {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  border: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.form-control {
+  width: 100% !important;
+}
+
+.pay-modal-buttons {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding-left: 45px;
+  padding-right: 45px;
+  margin-top: 0 !important;
+}
+
+.payment-status-logo {
+  max-width: 100%;
+  max-height: 200px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.pay-modal-buttons button {
+  height: 45px;
+  flex: 1;
+  color: white;
+}
+
+.link-pay-primary {
+  flex: 1;
+  text-align: center;
+  background-color: #15616D;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  height: 45px;
+  line-height: 45px;
+  transition: background-color 0.2s ease;
+  display: inline-block;
+}
+
+.btn-pay-primary {
+  margin-left: auto !important;
+  background-color: #15616D !important;
+  border: none !important;
+}
+
+.btn-pay-primary:hover {
+  background-color: #086b6b !important;
+  color: white !important;
+}
+
+.add-modal-message {
+  font-size: 24px;
+  font-weight: bold;
+  color: #000;
+  text-align: center;
+}

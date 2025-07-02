@@ -19,7 +19,8 @@
     "dotenv": "16.5.0",
     "express": "5.1.0",
     "jsonwebtoken": "9.0.2",
-    "oracledb": "6.8.0"
+    "oracledb": "6.8.0",
+    "stripe": "^18.3.0"
   },
   "devDependencies": {
     "@eslint/js": "9.25.1",
