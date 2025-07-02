@@ -145,14 +145,14 @@ import AddEquipoModal from "../../components/Modals_ad/Equipo/AddEquipoModal/Add
 
 // Import reserva modals
 import ViewHistoriaReservaModal from "../../components/Modals_ad/HistorialReservaModals/ViewHistorialReservaModal/ViewHistoriaReservaModal.jsx";
+import EliminarReservaModal from "../../components/Modals_ad/HistorialReservaModals/EliminarReservaModal/EliminarReservaModal.jsx";
+
 
 // Import tipo de equipo modals
 import EditTipoModal from "../../components/ModalsEquipo/EditTipoModal/EditTipoModal.jsx";
 import DeleteTipoModal from "../../components/ModalsEquipo/DeleteTipoModal/DeleteTipoModal.jsx";
 import ViewTipoModal from "../../components/ModalsEquipo/ViewTipoModal/ViewTipoModal.jsx";
 import AddTipoModal from "../../components/ModalsEquipo/AddTipoModal/AddTipoModal.jsx";
-
-// Import reserva historial de cliente
 
 
 // Importar la SearchBar
@@ -1102,6 +1102,9 @@ const EntitiesList = ({ entitie, title }) => {
       } else if (entitie === "tipoEquipo") {
         await deleteEquiposTipo(SelectedEntity.ID_TIPO_EQUIPO);
         setToastMessage("Tipo de equipo eliminado con éxito.");
+      } else if (entitie === "reservaClientes") {
+        await deleteReservaHistorial(SelectedEntity.ID_RESERVACION);
+        setToastMessage("Reserva eliminada con éxito.");
       }
       setToastType("success");
       setShowToast(true);
@@ -1571,6 +1574,14 @@ const EntitiesList = ({ entitie, title }) => {
       )}
       {DeleteModalOpen && entitie === "tiposServicios" && (
         <DeleteTipoServicioModal
+          onClose={() => setDeleteModalOpen(false)}
+          onConfirm={handleDeleteConfirm}
+          isLoading={isModifyingEntity}
+        />
+      )}
+
+      {DeleteModalOpen && entitie === "reservaClientes" && (
+        <EliminarReservaModal
           onClose={() => setDeleteModalOpen(false)}
           onConfirm={handleDeleteConfirm}
           isLoading={isModifyingEntity}

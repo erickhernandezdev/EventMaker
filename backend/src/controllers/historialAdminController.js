@@ -1,7 +1,7 @@
 import { getHistorialAdminModel } from "../models/historialAdminModel.js";
-import { deleteHistorialAdminModel } from "../models/historialAdminModel.js";
-import { searchHistorialAdminModel } from "../models/historialAdminModel.js";
-import { searchHistorialAdminByFilterModel } from "../models/historialAdminModel.js";
+import { deleteReservaModel } from "../models/historialAdminModel.js";
+//import { searchHistorialAdminModel } from "../models/historialAdminModel.js";
+//import { searchHistorialAdminByFilterModel } from "../models/historialAdminModel.js";
 
 // Se encarga de obtener todos los tipos de equipo de la base de datos
 export const getHistorialAdminController = async (req, res) => {
@@ -16,18 +16,17 @@ export const getHistorialAdminController = async (req, res) => {
   }
 };
 
-/*
 // Se encarga de eliminar de la base de datos
-export const deleteHistorialAdminController = async (req, res) => {
+export const deleteReservaController = async (req, res) => {
   try {
     // Se recibe el ID a eliminar
-    const { idReservacion } = req.params;
-    console.log("ID de la reservacion a eliminar (estamos en el controlador):", idReservacion);
-    if (isNaN(idReservacion)) {
+    const { idReserva } = req.params;
+
+    if (isNaN(idReserva)) {
       return res.status(400).json({ error: "ID de reservacion invalido" });
     }
     // Se llama a la función para eliminar el Tipo de equipo de la base de datos
-    const resultado = await deleteHistorialAdminModel(idReservacion);
+    const resultado = await deleteReservaModel(idReserva);
     // Se envia la respuesta en formato JSON con el mensaje de éxito
     res.status(200).json(resultado);
   } catch (error) {
@@ -36,6 +35,7 @@ export const deleteHistorialAdminController = async (req, res) => {
   }
 };
 
+/*
 // Controlador para búsqueda
 export async function searchHistorialAdminController(req, res) {
   const q = (req.query.q || "").toLowerCase();

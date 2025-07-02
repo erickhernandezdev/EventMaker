@@ -82,44 +82,24 @@ export async function getHistorialAdminModel() {
   }
 }
 
-// Función que elimina una reservación de la base de datos
-export async function deleteHistorialAdminModel(idReservacion) {
-  const connection = await getConnection();
-  try {
-    await connection.execute("BEGIN");
 
-    // Eliminar nietos
-    await executeQuery(`
-      DELETE FROM CENTRO_EVENTOS.PAGOS 
-      WHERE ID_FACTURA IN (
-        SELECT ID_FACTURA FROM CENTRO_EVENTOS.FACTURAS 
-        WHERE ID_RESERVACION = :1
-      )`, [idReservacion]);
+// Función que actualiza un modelo de equipo en la base de datos
+export async function deleteReservaModel(idReservacion) {
+  // Consulta SQL de actualización usando el ID del modelo de servicio
+  const query = `
+    UPDATE CENTRO_EVENTOS.RESERVACIONES
+      SET ESTADO = 0
+      WHERE ID_RESERVACION = :idReservacion`;
 
-    await executeQuery(`
-      DELETE FROM CENTRO_EVENTOS.DETALLE_FACTURAS 
-      WHERE ID_FACTURA IN (
-        SELECT ID_FACTURA FROM CENTRO_EVENTOS.FACTURAS 
-        WHERE ID_RESERVACION = :1
-      )`, [idReservacion]);
+  const values = [
+    idReservacion
+  ];
 
-    // Eliminación de los hijos
-    await executeQuery("DELETE FROM CENTRO_EVENTOS.FACTURAS WHERE ID_RESERVACION = :1", [idReservacion]);
-    await executeQuery("DELETE FROM CENTRO_EVENTOS.REGISTROS_SERVICIOS WHERE ID_RESERVACION = :1", [idReservacion]);
-    await executeQuery("DELETE FROM CENTRO_EVENTOS.REGISTRO_SALA WHERE ID_RESERVACION = :1", [idReservacion]);
+  // 'executeQuery' se encarga de enviar la consulta a la base de datos
+  await executeQuery(query, values);
 
-    // Eliminar reservación
-    await executeQuery("DELETE FROM CENTRO_EVENTOS.RESERVACIONES WHERE ID_RESERVACION = :1", [idReservacion]);
-
-    await connection.commit();
-    return { mensaje: `Reservación con ID ${idReservacion} y sus dependencias eliminadas.` };
-  } catch (error) {
-    await connection.rollback();
-    console.error("Error al eliminar reservación:", error);
-    throw error;
-  } finally {
-    await connection.close();
-  }
+  // Retornamos un mensaje que indica que la actualización fue ejecutada
+  return { message: "Reservación eliminada con éxito" };
 }
 
 // Función que busca tipo de equipo por nombre

@@ -13,10 +13,10 @@ export async function getAllReservasHistorial() {
 
 // Función que elimina un tipo de equipo físico de la base
 export async function deleteReservaHistorial(idReservacion) {
-  try {
-    console.log("Solicitud recibida: Eliminar reservación con ID:", idReservacion);
-    // Solicitud DELETE al endpoint `/reservaCliente` del backend
-    const response = await axiosInstance.delete(`/reservaCliente/${idReservacion}`);
+
+  console.log("LA id reservación es " + idReservacion)
+  try { // Solicitud DELETE al endpoint `/reservaCliente` del backend
+    const response = await axiosInstance.delete(`/reservaClientes/${idReservacion}`);
     // Se retornan los datos devueltos por el backend
     return response.data;
   } catch (err) {
