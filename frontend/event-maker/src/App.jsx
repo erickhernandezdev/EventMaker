@@ -11,6 +11,7 @@ import Profile from "./components/Profile/Profile";
 import SessionExpired from "./components/SessionExpired/SessionExpired";
 import NotAllowed from "./components/NotAllowed/NotAllowed";
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
+import SalaPage from "./pages/Salas/Sala.jsx";
 import { Elements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
 
@@ -28,13 +29,13 @@ function App() {
           <Route path="/registro" element={<Registro />} />
           <Route path="/login" element={<Login />} />
           <Route path="/profile" element={<Profile />} />
-
-          {/* Rutas exclusivas de clientes*/}
-          <Route element={<ProtectedRoute allowedRoles={["C"]} />}>
-            <Route path="/carrito" element={<Carrito />} />
-            <Route path="/contacto" element={<Contacto />} />
-            <Route path="/salas" element={<Salas />} />
-          </Route>
+        </Route>
+        {/* Rutas exclusivas de clientes*/}
+        <Route element={<ProtectedRoute allowedRoles={["C"]} />}>
+          <Route path="/carrito" element={<Carrito />} />
+          <Route path="/contacto" element={<Contacto />} />
+          <Route path="/salas" element={<Salas />} />
+          <Route path="/salas/:idSala" element={<SalaPage />} />
         </Route>
 
         {/* Rutas exclusivas de administradores */}
