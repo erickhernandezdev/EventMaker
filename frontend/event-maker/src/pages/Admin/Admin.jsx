@@ -30,6 +30,7 @@ export default function Admin() {
     { name: "Equipo", key: "equipo" },
     { name: "Tipos Equipos", key: "tipoEquipo" },
     { name: "Modelos Equipos", key: "modelosEquipo" },
+    { name: "Reserva de clientes", key: "reservaClientes" },
     { name: "Tipos de eventos", key: "tiposEventos" }
   ];
 
