@@ -5,6 +5,7 @@ import "./Profile.css";
 import DeleteProfile from './DeleteProfile.jsx';
 import ChangePassword from './ChangePassword.jsx';
 import EditProfile from './EditProfile.jsx';
+import ReservationHistory from '../ReservationHistory/ReservationHistory.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
 
 function Profile() {
@@ -48,12 +49,13 @@ function Profile() {
             <ListGroup variant="flush">
               <ListGroup.Item action onClick={() => setView('profile')}>Perfil de Usuario</ListGroup.Item>
               <ListGroup.Item action onClick={() => setView('changePassword')}>Cambiar Contraseña</ListGroup.Item>
-              <ListGroup.Item action onClick={() => setView('changePassword')}>Historial Reservaciones</ListGroup.Item>
-              {/*Solo mostrar la opción de eliminar cuenta cuando el usuario es un cliente*/}
+
+              {/*Solo mostrar la opción de eliminar cuenta e historial reservaciones cuando el usuario es un cliente*/}
               {userRole === 'C' && (
-                <ListGroup.Item action onClick={() => setView('delete')}>
-                  Eliminar Cuenta
-                </ListGroup.Item>
+                <>
+                  <ListGroup.Item action onClick={() => setView('reservationHistory')}>Historial Reservaciones</ListGroup.Item>
+                  <ListGroup.Item action onClick={() => setView('delete')}>Eliminar Cuenta</ListGroup.Item>
+                </>
               )}
               <ListGroup.Item action onClick={handleLogout}>Cerrar sesión</ListGroup.Item>
             </ListGroup>
@@ -72,6 +74,10 @@ function Profile() {
             {/* Vista para cambiar la contraseña. */}
             {view === 'changePassword' && (
               <ChangePassword />
+            )}
+            {/* Vista para ver el historial de reservaciones del usuario */}
+            {view === 'reservationHistory' && (
+              <ReservationHistory />
             )}
 
           </Col>

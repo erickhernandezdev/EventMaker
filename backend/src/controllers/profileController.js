@@ -116,8 +116,8 @@ export async function putUpdatePassword(req, res) {
 // Función que se usa para obtener la información de las reservas
 export async function getReservations(req, res) {
     try {
-        const userInformation = await getReservationsById({ idUser: req.user.idUser })
-        res.status(200).json({ profile: userInformation })
+        const userReservations = await getReservationsById(req.user.idUser);
+        res.status(200).json(userReservations);
     } catch (error) {
         res.status(500).json({ error: "Error del servidor", message: error.message });
     }
