@@ -15,7 +15,9 @@ import getModeloRoutes from "./routes/getModeloRoutes.js"
 import routerModelo from "./routes/modeloEquipoRoutes.js";
 import reservaRoutes from "./routes/reservaRoutes.js";
 
+import tipoEventoRoutes from "./routes/tipoEventoRoutes.js";
 import express from "express";
+import stripeRoutes from "./routes/stripeRoutes.js";
 import cors from 'cors';
 
 // Si la variable de entorno `PORT` no está definida, usar el 3000
@@ -50,9 +52,12 @@ async function runApp() {
     app.use("/api", serviciosRoutes);
     app.use("/api", equipoRoutes);
     app.use("/api", routerTipo);
+    app.use("/api", tipoEventoRoutes);
 
     app.use("/api/clients", routerClient);
     app.use("/api/modelosEquipo", routerModelo);
+
+    app.use("/api", stripeRoutes);
 
     // Evitar que Express comparta en HTTP el framework que se está utilizando
     app.disable('x-powered-by');
