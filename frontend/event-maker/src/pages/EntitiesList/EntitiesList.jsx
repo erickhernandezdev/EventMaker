@@ -1446,11 +1446,12 @@ const EntitiesList = ({ entitie, title }) => {
         <div className="title-and-controls">
           <h2 className="entity-title">{title}</h2>
 
-          {(entitie !== "clientes") && (
+          {(entitie !== "clientes" && entitie !== "reservaClientes") && (
             <button className="btn-add" onClick={() => setAddModalOpen(true)}>
               Agregar
             </button>
           )}
+
 
           {["administradores", "clientes", "salas", "tiposServicios", "servicios", "centros", "tipoEquipo", "equipo", "modelosEquipo", "tiposEventos"].includes(entitie) && (
             <DropdownFilter
@@ -1477,18 +1478,20 @@ const EntitiesList = ({ entitie, title }) => {
         </div>
 
 
-        <SearchBar
-          onSearch={handleSearch}
-          placeholder={
-            entitie === "tiposServicios"
-              ? "Buscar tipo de servicio..."
-              : entitie === "modelosEquipo"
-                ? "Buscar modelo de equipo..."
-                : entitie === "tipoEquipo"
-                  ? "Buscar tipo de equipo..."
-                  : `Buscar ${entitie}...`
-          }
-        />
+        {entitie !== "reservaClientes" && (
+          <SearchBar
+            onSearch={handleSearch}
+            placeholder={
+              entitie === "tiposServicios"
+                ? "Buscar tipo de servicio..."
+                : entitie === "modelosEquipo"
+                  ? "Buscar modelo de equipo..."
+                  : entitie === "tipoEquipo"
+                    ? "Buscar tipo de equipo..."
+                    : `Buscar ${entitie}...`
+            }
+          />
+        )}
 
       </div>
 
