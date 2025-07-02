@@ -23,7 +23,6 @@ const ReservationHistory = () => {
                 const { reservas = [], servicios = [], salas = [] } = data;
 
                 if (reservas.length === 0) {
-                    console.log("Está vacío");
                     setEntities([]);
                 } else {
                     const mapped = reservas.map((t) => ({
@@ -37,7 +36,6 @@ const ReservationHistory = () => {
                         })
                     }));
                     setEntities(mapped);
-                    console.log("MAPEO:", mapped);
                 }
 
                 // Mapear servicios por ID_RESERVACION
@@ -52,7 +50,6 @@ const ReservationHistory = () => {
                 setServiciosMap(serviciosMap);
 
                 // Mapear salas por ID_RESERVACION
-                console.log("SALAS:", salas);
                 const salasMap = new Map();
                 salas.forEach(sala => {
                     const id = sala.ID_RESERVACION;
@@ -62,8 +59,6 @@ const ReservationHistory = () => {
                     salasMap.get(id).push(sala);
                 });
                 setSalasMap(salasMap);
-                console.log("SALAS MAP:", salasMap);
-                console.log("SALAS MAP GET:", salasMap.get(82));
 
             } catch (error) {
                 console.error("Error fetching reservations:", error);
@@ -99,15 +94,15 @@ const ReservationHistory = () => {
     return (
         <div className="w-80 p-4 bg-light rounded shadow-sm mt-3 mb-5">
             <h2 className="fw-bold fs-3" style={{ paddingTop: "0rem" }}>Historial de Reservaciones</h2>
-            <div className="reservation-history-container mt-8 mb-8" style={{ width: "40rem", margin: "0 auto" }}>
-                <ul className="entity-list">
+            <div className="reservation-history-container mt-5 mb-5 ms-0" style={{ width: "55rem" }}>
+                <div className="entity-list m-0">
                     {currentItems.map((item) => (
                         <ReservationCard
                             entity={item}
                             onView={() => openViewModal(item)}
                         />
                     ))}
-                </ul>
+                </div>
                 <div className="entity-pagination">
                     <button
                         className="btn-pagination"

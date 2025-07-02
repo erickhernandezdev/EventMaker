@@ -5,9 +5,6 @@ import "../Modals_su/view_modal/view_modal.css";
 function ReservationHistoryModal({ entity, onClose, rooms, services }) {
     const nombresSalas = rooms.map(r => r.NOMBRE).join(', ');
     const nombresServicios = services.map(s => s.NOMBRE).join(', ');
-
-    console.log("ROOMS:", rooms);
-    console.log("SERVICES:", services);
     return (
         <Modal show onHide={onClose} backdrop="static" keyboard={false} centered>
             <Modal.Header closeButton>
