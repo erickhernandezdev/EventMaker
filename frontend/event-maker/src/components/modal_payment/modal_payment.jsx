@@ -141,7 +141,6 @@ function PaymentModal({ onClose }) {
 
     try {
       const clientSecret = await createPaymentIntent(5000);
-
       setPaymentLoaded(true);
 
       const confirmResult = await stripe.confirmCardPayment(clientSecret, {
@@ -150,18 +149,11 @@ function PaymentModal({ onClose }) {
         },
       });
 
-      setPaymentLoaded(false);
-
       if (confirmResult.error) {
         setSuccessfulPayment(false);
-        setFinalMessage(
-          `Error al confirmar pago: ${confirmResult.error.message}`
-        );
+        setFinalMessage(`Error al confirmar pago: ${confirmResult.error.message}`);
       } else if (confirmResult.paymentIntent.status === "succeeded") {
-        setSuccessfulPayment(true);
-        // llamar endpoint para guardar reserva en la base.
-        console.log(cartItems);
-        try{
+        try {
           const datosTransformados = transformarReservaParaAPI(cartItems);
           await postRealizarReserva(
             datosTransformados.idPersona,
@@ -172,22 +164,25 @@ function PaymentModal({ onClose }) {
             datosTransformados.idTipoEvento
           );
           clearCart();
-          console.log("Alerta. Exito.");
-        } catch(err){
-          console.log(err);
+          setSuccessfulPayment(true);
+          setFinalMessage("Pago realizado con éxito");
+        } catch (err) {
+          console.error(err);
+          setSuccessfulPayment(false);
+          setFinalMessage("El pago fue exitoso, pero ocurrió un error al guardar la reserva.");
         }
-        setFinalMessage("Pago realizado con éxito");
       } else {
         setSuccessfulPayment(false);
         setFinalMessage("El pago no fue completado.");
       }
     } catch (err) {
-      setPaymentLoaded(false);
+      console.error(err);
       setSuccessfulPayment(false);
       setFinalMessage("Error inesperado al procesar el pago.");
+    } finally {
+      setPaymentLoaded(false); 
+      setShowFinalMessage(true);
     }
-
-    setShowFinalMessage(true);D
   };
 
   return (
